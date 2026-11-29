@@ -3,7 +3,8 @@
 set -e
 cd "$(dirname "$0")/.."
 
-MODS="$HOME/.var/app/com.modrinth.ModrinthApp/data/ModrinthApp/profiles/NOX/mods"
+INST="$HOME/.var/app/org.prismlauncher.PrismLauncher/data/PrismLauncher/instances/NOX(1)/minecraft"
+MODS="$INST/mods"
 JAR=$(ls -t build/libs/nox-*.jar | grep -v sources | head -1)
 
 echo "== build =="
@@ -18,6 +19,8 @@ python3 tools/gen_guide.py || echo "guide regen failed (non-fatal)"
 echo "== deploy (atomic) =="
 [ -f "$JAR" ] || { echo "jar missing: $JAR"; exit 1; }
 cp "$JAR" "$MODS/.nox.jar.tmp" && sync
+# only ONE nox jar may live in mods/ — two versions both load and conflict
+find "$MODS" -maxdepth 1 -name 'nox-*.jar' -delete
 mv -f "$MODS/.nox.jar.tmp" "$MODS/$(basename "$JAR")" && sync
 python3 - "$JAR" "$MODS/$(basename "$JAR")" <<'EOF'
 import sys, hashlib, zipfile
@@ -32,8 +35,8 @@ echo "== changelog =="
 python3 tools/changelog.py || echo "changelog post failed (non-fatal)"
 
 echo "== latest nox log lines =="
-LOG="$HOME/.var/app/com.modrinth.ModrinthApp/data/ModrinthApp/profiles/NOX/logs/latest.log"
-CRASH=$(ls -t "$HOME/.var/app/com.modrinth.ModrinthApp/data/ModrinthApp/profiles/NOX/crash-reports/"*.txt 2>/dev/null | head -1)
+LOG="$INST/logs/latest.log"
+CRASH=$(ls -t "$INST/crash-reports/"*.txt 2>/dev/null | head -1)
 [ -f "$LOG" ] && grep -iE "nox|error|exception" "$LOG" | tail -15 || true
 [ -n "$CRASH" ] && echo "newest crash: $(basename "$CRASH")" && grep -A3 "^Description" "$CRASH" | head -4 || true
 echo "done."

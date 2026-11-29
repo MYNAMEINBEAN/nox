@@ -36,16 +36,12 @@ public final class ModuleSelfTest {
     public static volatile String summary = "not run";
 
     /** Enable-last: mass-disablers must run after everything else. */
-    private static final Set<String> LAST = Set.of("GhostMode", "Panic");
+    private static final Set<String> LAST = Set.of();
     /** Never enabled — not even on the title screen. */
-    private static final Set<String> NEVER = Set.of("SelfDestruct");
+    private static final Set<String> NEVER = Set.of();
     /** Side effects on a live server → settings/status only. */
     private static final Set<String> LIVE_UNSAFE = Set.of(
-        "SelfDestruct", "GhostMode", "Panic", "OpSec", "StaffNotifier",
-        "WaypointShare", "AutoReconnect", "AutoLog", "ChatTriggers",
-        "TwitchChat", "DonutWheel", "Announcer", "AutoTPAccept",
-        "SecurityAudit", "Replay", "MiddleClickExtra",
-        "SkinChanger", "StreamerMode", "NoInteract");
+        "SellAssistant", "TpaPulse", "RelogGuard", "CrosshairTrigger");
 
     private static boolean full;
     private static boolean safeLive(Module m, boolean live) {

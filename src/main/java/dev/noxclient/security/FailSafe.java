@@ -74,7 +74,5 @@ public final class FailSafe {
         if (p != null) p.sendSystemMessage(
             net.minecraft.network.chat.Component.literal(msg));
         dev.noxclient.gui.Toasts.push(msg.replaceAll("§.", ""), 0xFFFF6B6B);
-        if (level >= 2) dev.noxclient.module.render.Cosmetics.degrade();
-        if (level >= 3) dev.noxclient.module.misc.TamperWarner.engageLock();
     }
 }

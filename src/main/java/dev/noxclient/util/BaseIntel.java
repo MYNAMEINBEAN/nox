@@ -1,10 +1,6 @@
 package dev.noxclient.util;
 
 import dev.noxclient.NoxClient;
-import dev.noxclient.module.donutsmp.ActivityFind;
-import dev.noxclient.module.donutsmp.ChunkFinder;
-import dev.noxclient.module.donutsmp.EntityFind;
-import dev.noxclient.module.donutsmp.SusChunkFinder;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.ChunkPos;
@@ -187,20 +183,30 @@ public final class BaseIntel {
         // they must not create one. A dig flag +8 alone used to mint
         // "Unknown 24%" leads everywhere (the 85-nearby noise flood).
         if (score < 3) return null;
+        // corroboration rule: a lone weak signal family (e.g. exactly one
+        // hopper + misc BE, nothing else) may never mint a lead on its own —
+        // require either ≥2 evidence families or a strong single-family score.
+        int families = 0;
+        if (containers + shulkers + crafters > 0) families++;
+        if (hoppers + crafters + rsSec.size() > 0) families++;
+        if (!shaftSec.isEmpty() || !digSec.isEmpty()) families++;
+        if (beacons + beehives > 0) families++;
+        if (families < 2 && score < 12) return null;
 
         // cross-signals from the other finders — reuse their verdicts as evidence
-        var cf = NoxClient.INSTANCE.modules.get("ChunkFinder");
-        if (cf instanceof ChunkFinder f && f.flagged().contains(cp)) score += 10;
-        var sus = NoxClient.INSTANCE.modules.get("SusChunkFinder");
-        if (sus instanceof SusChunkFinder sf) {
-            Double s = sf.scores().get(cp);
-            if (s != null) score += s * 0.5;
-        }
-        long ck = ((long) cp.x() << 32) | (cp.z() & 0xFFFFFFFFL);
-        boolean activity = ActivityFind.flagged().contains(ck);
-        boolean entity = EntityFind.flagged().contains(ck);
+        long ck = cp.pack();
+        boolean growth = dev.noxclient.module.competitor.GrowthChunkScan.SCORES.containsKey(cp);
+        boolean activity = growth;
+        boolean entity = dev.noxclient.util.SimSignals.pins().containsKey(ck);
+        if (growth) score += 10;
         if (activity) score += 5;
         if (entity) score += 8;
+
+        // passive network intel — skylight/diff/leak signals amplify, never
+        // create a lead on their own (physical gate above already passed)
+        score += LightIntel.skyScore(cp) * 0.6;
+        if (SimSignals.pins().containsKey(ck)) score += 8;
+        score += PaletteLeak.chunkLeaks(cp).size() * 6;
 
         Entry e = new Entry();
         e.cp = cp; e.score = score; e.at = now;

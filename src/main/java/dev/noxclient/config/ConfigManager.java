@@ -62,8 +62,7 @@ public class ConfigManager {
     /** Visible starter set — a fresh install must look like NOX immediately,
      *  not vanilla. Only applied when no config exists (first launch ever). */
     private static final String[] FIRST_RUN = {
-        "Interface", "CustomSky", "StatsHud", "HudWidgets",
-        "Scoreboard", "Fullbright", "Cosmetics", "DiscordRPC"};
+        "ClientHud", "ThemeControl", "BrightWorld", "DonutRegionMap"};
 
     public void load() {
         boolean firstRun = !Files.exists(globalFile);
@@ -131,18 +130,17 @@ public class ConfigManager {
      *  list isn't empty and each profile actually does something visible. */
     private void ensureDefaultPresets() {
         writePresetIfMissing("donutsmp",
-            "Interface", "CustomSky", "StatsHud", "Scoreboard", "Fullbright",
-            "Cosmetics", "DiscordRPC", "StaffLive", "StaffNotifier",
-            "BaseSurvey", "RegionMap", "AutoEat", "Zoom");
+            "ClientHud", "ThemeControl", "BrightWorld", "DonutRegionMap", "StaffWatch",
+            "GrowthChunkScan", "BaseLightRadar", "RemotePresenceRadar", "ContainerESP",
+            "SellAssistant", "TpaPulse", "CoordCapture", "RelogGuard");
         writePresetIfMissing("pvp",
-            "Interface", "StatsHud", "Scoreboard", "Fullbright", "TargetHUD",
-            "Hitboxes", "LowTotemAlert", "DurabilityAlert", "PvpCoach", "Zoom");
+            "ClientHud", "ThemeControl", "BrightWorld", "LegitAim", "CrosshairTrigger",
+            "TotemGuard", "PlayerWallhack", "OpticZoom");
         writePresetIfMissing("legit",
-            "Interface", "StatsHud", "Scoreboard", "Fullbright", "Cosmetics");
+            "ClientHud", "ThemeControl", "BrightWorld", "OpticZoom", "ClipPrivacy");
         writePresetIfMissing("showcase",
-            "Interface", "CustomSky", "HudWidgets", "StatsHud", "Scoreboard",
-            "Cosmetics", "KillEffects", "Breadcrumbs", "Particles", "SpotifyHud",
-            "LyricsSky", "DiscordRPC", "Animations", "TimeChanger", "StreamerMode");
+            "ClientHud", "ThemeControl", "BrightWorld", "DonutRegionMap", "PlayerWallhack",
+            "ContainerESP", "StaffWatch", "GrowthChunkScan", "RemotePresenceRadar");
     }
 
     private void writePresetIfMissing(String name, String... enabled) {
@@ -151,8 +149,6 @@ public class ConfigManager {
         JsonObject root = new JsonObject();
         java.util.Set<String> on = new java.util.HashSet<>(java.util.Arrays.asList(enabled));
         for (Module m : NoxClient.INSTANCE.modules.all()) {
-            if (m.name.equals("TamperWarning") || m.name.equals("GhostMode")
-                || m.name.equals("SelfDestruct") || m.name.equals("Panic")) continue;
             JsonObject o = new JsonObject();
             o.addProperty("enabled", on.contains(m.name));
             JsonObject s = new JsonObject();
@@ -395,7 +391,6 @@ public class ConfigManager {
                 chat("§a[NOX] §f" + parts[1] + " §aconfig imported.");
                 return;
             }
-            if (dev.noxclient.module.misc.WaypointShare.importTag(payload)) return;
             if (!payload.startsWith("NOXCFG:")) { chat("§c[NOX] Clipboard has no NOXCFG:/NOXMOD:/NOXWP: string."); return; }
             JsonObject root = JsonParser.parseString(
                 new String(Base64.getDecoder().decode(payload.substring(7)))).getAsJsonObject();

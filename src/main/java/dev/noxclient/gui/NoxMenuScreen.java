@@ -206,11 +206,6 @@ public class NoxMenuScreen extends Screen {
         // lyrics overlay (feature parity with the old title)
         var inst = NoxClient.INSTANCE;
         if (inst != null && inst.modules != null) {
-            var lm = inst.modules.get("LyricsSky");
-            if (lm instanceof dev.noxclient.module.render.LyricsSky ls
-                && ls.isEnabled() && ls.titleScreen.on())
-                LyricsHud.render(g, width / 2, (int) (height * 0.78),
-                    (int) (double) ls.lines.get());
         }
     }
 

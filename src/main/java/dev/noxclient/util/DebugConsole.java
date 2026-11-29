@@ -182,10 +182,6 @@ public final class DebugConsole {
             case "char" -> {
                 if (s != null) s.charTyped(new CharacterEvent(p[1].codePointAt(0)));
             }
-            case "replay" -> {   // replay [file] → open playback screen
-                dev.noxclient.module.misc.ReplayMod.openPlayback(
-                    p.length > 1 ? java.nio.file.Path.of(p[1]) : null);
-            }
             case "resource" -> {   // resource <id> — resolve via ResourceManager
                 var id = net.minecraft.resources.Identifier.parse(p[1]);
                 var r = mc.getResourceManager().getResource(id);
@@ -194,12 +190,6 @@ public final class DebugConsole {
             }
             case "modtest" -> {   // cycle EVERY module + setting once → nox_selftest.log
                 return ModuleSelfTest.run(mc, p.length > 1 && p[1].equalsIgnoreCase("full"));
-            }
-            case "audit" -> {   // run the M29 self-check now, return findings
-                dev.noxclient.module.misc.SecurityAudit.run();
-                return "audit: " + (dev.noxclient.module.misc.SecurityAudit.lastFindings.isEmpty()
-                    ? "all checks pass"
-                    : String.join(" | ", dev.noxclient.module.misc.SecurityAudit.lastFindings));
             }
             case "tab" -> {
                 int i = Integer.parseInt(p[1]);
@@ -305,23 +295,6 @@ public final class DebugConsole {
                 return "guiscale=" + mc.getWindow().getGuiScale()
                     + " gui=" + mc.getWindow().getGuiScaledWidth()
                     + "x" + mc.getWindow().getGuiScaledHeight();
-            }
-            case "cape" -> {   // cape | cape reload | cape list
-                if (p.length > 1 && "list".equals(p[1])) {
-                    var files = dev.noxclient.gui.CustomCape.available();
-                    return "capes: " + files.stream().map(f -> f.getFileName().toString())
-                        .reduce("", (a, b) -> a.isEmpty() ? b : a + ", " + b)
-                        + " (dir=" + dev.noxclient.gui.CustomCape.dir() + ")";
-                }
-                if (p.length > 1 && "reload".equals(p[1])) {
-                    dev.noxclient.gui.CustomCape.reload();
-                    return "cape reload queued";
-                }
-                // bare `cape` = status only — do NOT trigger a reload
-                return "cape loaded=" + dev.noxclient.gui.CustomCape.loaded()
-                    + " from=" + dev.noxclient.gui.CustomCape.loadedFrom()
-                    + " err=" + dev.noxclient.gui.CustomCape.lastError()
-                    + " id=" + dev.noxclient.gui.CustomCape.id();
             }
             case "why" -> {   // why <module> — what is it doing right now / why idle
                 var m = NoxClient.INSTANCE.modules.get(p[1]);
@@ -472,12 +445,6 @@ public final class DebugConsole {
                 }
                 return "no player";
             }
-            case "orepos" -> {   // orepos — dump nearest simulated ore positions
-                var om = NoxClient.INSTANCE.modules.get("OreSim");
-                if (om instanceof dev.noxclient.module.donutsmp.OreSim o && mc.player != null)
-                    return o.nearest(mc.player.position(), 8);
-                return "oresim off";
-            }
             case "world" -> {   // world <folder> — load a singleplayer save
                 if (p.length > 1)
                     mc.createWorldOpenFlows().openWorld(raw.substring(6).trim(), () -> {});
@@ -497,22 +464,6 @@ public final class DebugConsole {
                         .getOrThrow(net.minecraft.world.level.levelgen.presets.WorldPresets.NORMAL)
                         .value().createWorldDimensions(), null);
                 return "creating seed=" + wseed;
-            }
-            case "smarks" -> {   // dump SoundFind + AntiESPBypass markers (detector verification)
-                var sb = new StringBuilder();
-                var sm = dev.noxclient.module.donutsmp.SoundFind.MARKS;
-                sb.append("soundfind=").append(sm.size());
-                for (var e : sm.entrySet()) {
-                    var m = e.getValue();
-                    sb.append(" | ").append(e.getKey()).append('@')
-                        .append((int) m.x).append(',').append((int) m.y).append(',').append((int) m.z)
-                        .append(" x").append(m.count).append(m.deep ? " DEEP" : "");
-                }
-                var am = dev.noxclient.util.EspMarks.MARKS;
-                sb.append(" || esp=").append(am.size());
-                for (var e : am.entrySet())
-                    sb.append(" | ").append(e.getKey());
-                return sb.toString();
             }
             case "findore" -> {   // findore <substr> — nearest REAL ore blocks in loaded chunks
                 if (mc.level == null || mc.player == null || p.length < 2) return "usage: findore gold_ore";
@@ -553,12 +504,6 @@ public final class DebugConsole {
                             new net.minecraft.core.BlockPos((int) d(p[1]), (int) d(p[2]), (int) d(p[3]))).getBlock())
                         .toString();
                 return "no level";
-            }
-            case "oresim" -> {   // oresim <cx> <cz> — dump module predictions inside chunk
-                if (mc.level == null || p.length < 3) return "usage: oresim -9 0";
-                var m = dev.noxclient.NoxClient.INSTANCE.modules.get("OreSim");
-                if (!(m instanceof dev.noxclient.module.donutsmp.OreSim os)) return "no OreSim";
-                return os.dumpChunk((int) d(p[1]), (int) d(p[2]));
             }
         }
         return null;

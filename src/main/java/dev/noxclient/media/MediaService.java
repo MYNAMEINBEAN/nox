@@ -27,6 +27,28 @@ public final class MediaService {
     private static final EnumSet<Consumer> consumers = EnumSet.noneOf(Consumer.class);
     private static volatile Playback playback = EMPTY;
     private static volatile Thread worker;
+    // Windows GSMTC persistent reader state: one long-lived powershell process
+    // emitting "artist\ttitle\tstatus\tposSec\tdurSec" lines every 2s.
+    private static Process gsmtcProc;
+    private static java.io.BufferedReader gsmtcOut;
+    private static String gsmtcLatest;
+
+    /** Windows Runtime media session query loop. Covers Spotify desktop, browser
+     *  tabs, and every other app publishing system media controls — the same
+     *  source Windows itself uses for the volume-overlay media card. */
+    private static final String GSMTC_PS =
+        "Add-Type -AssemblyName System.Runtime.WindowsRuntime;"
+        + "$m=[System.WindowsRuntimeSystemExtensions].GetMethods()|?{$_.Name -eq 'AsTask' -and $_.GetParameters().Count -eq 1 -and $_.GetParameters()[0].ParameterType.Name -eq 'IAsyncOperation`1'}|select -First 1;"
+        + "function Await($o,$t){$x=$m.MakeGenericMethod($t).Invoke($null,@($o));$x.Wait()|Out-Null;$x.Result};"
+        + "[void][Windows.Media.Control.GlobalSystemMediaTransportControlsSessionManager,Windows.Media.Control,ContentType=WindowsRuntime];"
+        + "$mgr=Await ([Windows.Media.Control.GlobalSystemMediaTransportControlsSessionManager]::RequestAsync()) ([Windows.Media.Control.GlobalSystemMediaTransportControlsSessionManager]);"
+        + "while($true){$s=$mgr.GetCurrentSession();"
+        + "if($s){try{"
+        + "$p=Await ($s.TryGetMediaPropertiesAsync()) ([Windows.Media.Control.GlobalSystemMediaTransportControlsSessionMediaProperties]);"
+        + "$i=$s.GetPlaybackInfo();$tl=$s.GetTimelineProperties();"
+        + "Write-Output ($p.Artist+\"`t\"+$p.Title+\"`t\"+[int]$i.PlaybackStatus+\"`t\"+[int]$tl.Position.TotalSeconds+\"`t\"+[int]$tl.EndTime.TotalSeconds)"
+        + "}catch{Write-Output ''}}else{Write-Output ''};"
+        + "Start-Sleep -Seconds 2}"
 
     public static synchronized void start(Consumer consumer) {
         consumers.add(consumer);
@@ -41,6 +63,7 @@ public final class MediaService {
         Thread t = worker;
         worker = null;
         playback = EMPTY;
+        closeGsmtc();
         if (t != null) t.interrupt();
     }
 
@@ -77,10 +100,47 @@ public final class MediaService {
     private static Playback pollWindows() {
         Playback mpris = parsePlayerctl(run("playerctl", "metadata", "--format", FORMAT));
         if (mpris.active()) return mpris;
+        Playback gsmtc = pollGsmtc();
+        if (gsmtc.active()) return gsmtc;
         return parseWindowTitle(run("powershell", "-NoProfile", "-Command",
             "(Get-Process -Name Spotify -ErrorAction SilentlyContinue "
             + "| Where-Object {$_.MainWindowTitle -ne ''} "
             + "| Select-Object -First 1 -ExpandProperty MainWindowTitle)"));
+    }
+
+    private static Playback pollGsmtc() {
+        try {
+            if (gsmtcProc == null || !gsmtcProc.isAlive()) {
+                closeGsmtc();
+                gsmtcProc = new ProcessBuilder("powershell", "-NoProfile",
+                    "-ExecutionPolicy", "Bypass", "-Command", GSMTC_PS)
+                    .redirectError(ProcessBuilder.Redirect.DISCARD).start();
+                gsmtcOut = new java.io.BufferedReader(new java.io.InputStreamReader(
+                    gsmtcProc.getInputStream(), StandardCharsets.UTF_8));
+                gsmtcLatest = null;
+                return EMPTY; // first line lands within ~2s, picked up next poll
+            }
+            while (gsmtcOut.ready()) {
+                String line = gsmtcOut.readLine();
+                if (line != null) gsmtcLatest = line;
+            }
+        } catch (IOException e) {
+            closeGsmtc();
+            return EMPTY;
+        }
+        if (gsmtcLatest == null) return EMPTY;
+        String[] f = gsmtcLatest.split("\t", -1);
+        if (f.length < 5 || f[1].isBlank()) return EMPTY;
+        int status = (int) positive(f[2]);
+        // GSMTC PlaybackStatus: 3 Stopped, 4 Playing, 5 Paused
+        if (status == 3) return EMPTY;
+        return new Playback(f[0].strip(), f[1].strip(), status == 4,
+            micros(f[3], 1_000_000), micros(f[4], 1_000_000));
+    }
+
+    private static void closeGsmtc() {
+        if (gsmtcProc != null && gsmtcProc.isAlive()) gsmtcProc.destroyForcibly();
+        gsmtcProc = null; gsmtcOut = null;
     }
 
     static Playback parsePlayerctl(String out) {

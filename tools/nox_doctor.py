@@ -43,7 +43,7 @@ def javap(jar, cls):
     except Exception as e:
         out = ""
     names = set(re.findall(r"\b(\w+)\s*\(", out))            # methods
-    names |= set(re.findall(r"^\s+(?:public|protected|private|final|static|volatile|transient|\s)+[\w<>\[\],.?]+\s+(\w+)\s*;", out, re.M))  # fields
+    names |= set(re.findall(r"^\s+(?:public|protected|private|final|static|volatile|transient|\s)+[\w<>\[\],.?$_]+\s+(\w+)\s*;", out, re.M))  # fields ($ = inner-class types)
     javap.cache[key] = names
     return names
 

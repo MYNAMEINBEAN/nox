@@ -1,0 +1,5015 @@
+{
+  "modules": [
+    {
+      "class": "AutoArmor",
+      "path": "src/main/java/dev/noxclient/module/combat/AutoArmor.java",
+      "name": "AutoArmor",
+      "desc": "Equips best armor",
+      "cat": "COMBAT",
+      "premium": false,
+      "risky": false,
+      "settings": [
+        {
+          "type": "Num",
+          "name": "Swap CPS",
+          "args": "\"Swap CPS\", 3, 1, 8)"
+        }
+      ],
+      "lines": 84,
+      "registered": true,
+      "suites": [
+        "Combat"
+      ]
+    },
+    {
+      "class": "AutoGap",
+      "path": "src/main/java/dev/noxclient/module/combat/AutoGap.java",
+      "name": "AutoGap",
+      "desc": "Eats gaps when low HP",
+      "cat": "COMBAT",
+      "premium": false,
+      "risky": false,
+      "settings": [
+        {
+          "type": "Num",
+          "name": "Health",
+          "args": "\"Health\", 14, 4, 20)"
+        },
+        {
+          "type": "Num",
+          "name": "CPS",
+          "args": "\"CPS\", 2, 1, 8)"
+        },
+        {
+          "type": "Bool",
+          "name": "Enchanted gaps too",
+          "args": "\"Enchanted gaps too\", false)"
+        }
+      ],
+      "lines": 39,
+      "registered": true,
+      "suites": [
+        "Combat"
+      ]
+    },
+    {
+      "class": "AutoPearl",
+      "path": "src/main/java/dev/noxclient/module/combat/AutoPearl.java",
+      "name": "AutoPearl",
+      "desc": "Emergency pearl escape",
+      "cat": "COMBAT",
+      "premium": false,
+      "risky": false,
+      "settings": [
+        {
+          "type": "Num",
+          "name": "Trigger HP",
+          "args": "\"Trigger HP\", 8, 1, 19)"
+        },
+        {
+          "type": "Mode",
+          "name": "Direction",
+          "args": "\"Direction\", \"Look\", \"Look\", \"Sky\")"
+        },
+        {
+          "type": "Num",
+          "name": "Cooldown (s)",
+          "args": "\"Cooldown (s)\", 10, 1, 60)"
+        }
+      ],
+      "lines": 48,
+      "registered": true,
+      "suites": [
+        "Combat"
+      ]
+    },
+    {
+      "class": "AutoSword",
+      "path": "src/main/java/dev/noxclient/module/combat/AutoSword.java",
+      "name": "AutoSword",
+      "desc": "Picks best hotbar weapon",
+      "cat": "COMBAT",
+      "premium": false,
+      "risky": false,
+      "settings": [
+        {
+          "type": "Bool",
+          "name": "Only over enemy",
+          "args": "\"Only over enemy\", true)"
+        }
+      ],
+      "lines": 46,
+      "registered": true,
+      "suites": [
+        "Combat"
+      ]
+    },
+    {
+      "class": "AutoTotem",
+      "path": "src/main/java/dev/noxclient/module/combat/AutoTotem.java",
+      "name": "AutoTotem",
+      "desc": "Restocks offhand totem",
+      "cat": "COMBAT",
+      "premium": false,
+      "risky": false,
+      "settings": [
+        {
+          "type": "Num",
+          "name": "Action CPS",
+          "args": "\"Action CPS\", 6, 1, 15)"
+        },
+        {
+          "type": "Bool",
+          "name": "Hotbar only",
+          "args": "\"Hotbar only\", false)"
+        },
+        {
+          "type": "Num",
+          "name": "Only below HP (0=always)",
+          "args": "\"Only below HP (0=always)\", 0, 0, 20)"
+        },
+        {
+          "type": "Bool",
+          "name": "Keep golden apple offhand",
+          "args": "\"Keep golden apple offhand\", false)"
+        },
+        {
+          "type": "Num",
+          "name": "Reaction (ms)",
+          "args": "\"Reaction (ms)\", 220, 0, 1500)"
+        },
+        {
+          "type": "Num",
+          "name": "Reaction jitter",
+          "args": "\"Reaction jitter\", 180, 0, 800)"
+        }
+      ],
+      "lines": 85,
+      "registered": true,
+      "suites": [
+        "Combat"
+      ]
+    },
+    {
+      "class": "Criticals",
+      "path": "src/main/java/dev/noxclient/module/combat/Criticals.java",
+      "name": "Criticals",
+      "desc": "Forces critical hits",
+      "cat": "COMBAT",
+      "premium": false,
+      "risky": true,
+      "settings": [
+        {
+          "type": "Num",
+          "name": "CPS",
+          "args": "\"CPS\", 8, 1, 15)"
+        }
+      ],
+      "lines": 45,
+      "registered": true,
+      "suites": [
+        "Combat"
+      ]
+    },
+    {
+      "class": "KillAura",
+      "path": "src/main/java/dev/noxclient/module/combat/KillAura.java",
+      "name": "KillAura",
+      "desc": "Attacks nearby entities like a player",
+      "cat": "COMBAT",
+      "premium": false,
+      "risky": false,
+      "settings": [
+        {
+          "type": "Num",
+          "name": "Range",
+          "args": "\"Range\", 3.0, 1.0, 6.0, \"Attack reach \u2014 stay <=3.0 to look legit\")"
+        },
+        {
+          "type": "Num",
+          "name": "CPS",
+          "args": "\"CPS\", 11, 1, 20, \"Clicks per second \u2014 higher risks GrimAC flags\")"
+        },
+        {
+          "type": "Num",
+          "name": "Rotation speed",
+          "args": "\"Rotation speed\", 12, 2, 40, \"How fast your view turns to the target\")"
+        },
+        {
+          "type": "Bool",
+          "name": "Players only",
+          "args": "\"Players only\", true)"
+        }
+      ],
+      "lines": 273,
+      "registered": true,
+      "suites": []
+    },
+    {
+      "class": "ShieldBreak",
+      "path": "src/main/java/dev/noxclient/module/combat/ShieldBreak.java",
+      "name": "ShieldBreak",
+      "desc": "Axe-swaps blocking enemies",
+      "cat": "COMBAT",
+      "premium": false,
+      "risky": false,
+      "settings": [
+        {
+          "type": "Bool",
+          "name": "Swap back",
+          "args": "\"Swap back\", true)"
+        }
+      ],
+      "lines": 47,
+      "registered": true,
+      "suites": [
+        "Combat"
+      ]
+    },
+    {
+      "class": "SprintReset",
+      "path": "src/main/java/dev/noxclient/module/combat/SprintReset.java",
+      "name": "SprintReset",
+      "desc": "Re-sprints after hits for max KB",
+      "cat": "COMBAT",
+      "premium": false,
+      "risky": false,
+      "settings": [
+        {
+          "type": "Bool",
+          "name": "Hit selecting",
+          "args": "\"Hit selecting\", true)"
+        }
+      ],
+      "lines": 45,
+      "registered": true,
+      "suites": [
+        "Combat"
+      ]
+    },
+    {
+      "class": "Triggerbot",
+      "path": "src/main/java/dev/noxclient/module/combat/Triggerbot.java",
+      "name": "Triggerbot",
+      "desc": "Clicks when crosshair is on target",
+      "cat": "COMBAT",
+      "premium": false,
+      "risky": true,
+      "settings": [
+        {
+          "type": "Num",
+          "name": "CPS",
+          "args": "\"CPS\", 11, 1, 20)"
+        },
+        {
+          "type": "Bool",
+          "name": "Players only",
+          "args": "\"Players only\", true)"
+        },
+        {
+          "type": "Bool",
+          "name": "Weapon only",
+          "args": "\"Weapon only\", false)"
+        },
+        {
+          "type": "Num",
+          "name": "Min charge",
+          "args": "\"Min charge\", 0.95, 0.5, 1.0)"
+        },
+        {
+          "type": "Num",
+          "name": "Dwell (ms)",
+          "args": "\"Dwell (ms)\", 110, 0, 600)"
+        },
+        {
+          "type": "Num",
+          "name": "Miss %",
+          "args": "\"Miss %\", 8, 0, 40)"
+        }
+      ],
+      "lines": 61,
+      "registered": true,
+      "suites": [
+        "Combat"
+      ]
+    },
+    {
+      "class": "Velocity",
+      "path": "src/main/java/dev/noxclient/module/combat/Velocity.java",
+      "name": "Velocity",
+      "desc": "Reduces knockback",
+      "cat": "COMBAT",
+      "premium": false,
+      "risky": true,
+      "settings": [
+        {
+          "type": "Num",
+          "name": "Horizontal %",
+          "args": "\"Horizontal %\", 0, 0, 100)"
+        },
+        {
+          "type": "Num",
+          "name": "Vertical %",
+          "args": "\"Vertical %\", 0, 0, 100)"
+        },
+        {
+          "type": "Num",
+          "name": "Chance %",
+          "args": "\"Chance %\", 100, 0, 100)"
+        }
+      ],
+      "lines": 49,
+      "registered": true,
+      "suites": [
+        "Combat"
+      ]
+    },
+    {
+      "class": "WTap",
+      "path": "src/main/java/dev/noxclient/module/combat/WTap.java",
+      "name": "WTap",
+      "desc": "W-taps after hits for knockback",
+      "cat": "COMBAT",
+      "premium": false,
+      "risky": false,
+      "settings": [
+        {
+          "type": "Num",
+          "name": "CPS",
+          "args": "\"CPS\", 8, 1, 20)"
+        },
+        {
+          "type": "Num",
+          "name": "Re-press ms",
+          "args": "\"Re-press ms\", 60, 20, 200)"
+        }
+      ],
+      "lines": 38,
+      "registered": true,
+      "suites": [
+        "Combat"
+      ]
+    },
+    {
+      "class": "ActivityFind",
+      "path": "src/main/java/dev/noxclient/module/donutsmp/ActivityFind.java",
+      "name": "ActivityFind",
+      "desc": "Live radar \u2014 digging, placing, looting, combat in tracked chunks",
+      "cat": "DONUTSMP",
+      "premium": false,
+      "risky": false,
+      "settings": [
+        {
+          "type": "Num",
+          "name": "Churn min",
+          "args": "\"Churn min\", 6, 2, 40)"
+        },
+        {
+          "type": "Bool",
+          "name": "Explosions",
+          "args": "\"Explosions\", true)"
+        },
+        {
+          "type": "Bool",
+          "name": "Sign writes",
+          "args": "\"Sign writes\", true)"
+        },
+        {
+          "type": "Num",
+          "name": "Ignore radius",
+          "args": "\"Ignore radius\", 12, 0, 64)"
+        },
+        {
+          "type": "Num",
+          "name": "Deep below",
+          "args": "\"Deep below\", 18, 5, 64)"
+        },
+        {
+          "type": "Num",
+          "name": "Marker TTL s",
+          "args": "\"Marker TTL s\", 300, 30, 1800)"
+        },
+        {
+          "type": "Bool",
+          "name": "Chat notify",
+          "args": "\"Chat notify\", true)"
+        }
+      ],
+      "lines": 529,
+      "registered": true,
+      "suites": []
+    },
+    {
+      "class": "Alerts",
+      "path": "src/main/java/dev/noxclient/module/donutsmp/Alerts.java",
+      "name": "Alerts",
+      "desc": "Totem/durability/creeper/raider/anchor/drop warnings",
+      "cat": "DONUTSMP",
+      "premium": false,
+      "risky": false,
+      "settings": [
+        {
+          "type": "Num",
+          "name": "Min totems",
+          "args": "\"Min totems\", 3, 1, 10)"
+        },
+        {
+          "type": "Num",
+          "name": "Durability %",
+          "args": "\"Durability %\", 10, 1, 50)"
+        },
+        {
+          "type": "Num",
+          "name": "Creeper range",
+          "args": "\"Creeper range\", 8, 3, 20)"
+        },
+        {
+          "type": "Num",
+          "name": "Raider range",
+          "args": "\"Raider range\", 48, 16, 128)"
+        },
+        {
+          "type": "Num",
+          "name": "Anchor range",
+          "args": "\"Anchor range\", 32, 8, 96)"
+        },
+        {
+          "type": "Num",
+          "name": "Party range",
+          "args": "\"Party range\", 24, 8, 64)"
+        },
+        {
+          "type": "Num",
+          "name": "Party items",
+          "args": "\"Party items\", 8, 3, 40)"
+        },
+        {
+          "type": "Bool",
+          "name": "Sounds",
+          "args": "\"Sounds\", true)"
+        }
+      ],
+      "lines": 156,
+      "registered": true,
+      "suites": [
+        "Intel"
+      ]
+    },
+    {
+      "class": "AmethystBaseFinder",
+      "path": "src/main/java/dev/noxclient/module/donutsmp/AmethystBaseFinder.java",
+      "name": "AmethystBaseFinder",
+      "desc": "Marks unharvested geodes",
+      "cat": "DONUTSMP",
+      "premium": false,
+      "risky": false,
+      "settings": [
+        {
+          "type": "Num",
+          "name": "Radius (chunks)",
+          "args": "\"Radius (chunks)\", 10, 2, 48)"
+        }
+      ],
+      "lines": 96,
+      "registered": true,
+      "suites": []
+    },
+    {
+      "class": "ArtificialLightFinder",
+      "path": "src/main/java/dev/noxclient/module/donutsmp/ArtificialLightFinder.java",
+      "name": "ArtificialLightFinder",
+      "desc": "Detects player light sources",
+      "cat": "DONUTSMP",
+      "premium": false,
+      "risky": false,
+      "settings": [
+        {
+          "type": "Num",
+          "name": "Radius",
+          "args": "\"Radius\", 64, 16, 256)"
+        },
+        {
+          "type": "Num",
+          "name": "Min light",
+          "args": "\"Min light\", 10, 1, 15)"
+        }
+      ],
+      "lines": 96,
+      "registered": true,
+      "suites": []
+    },
+    {
+      "class": "Auction",
+      "path": "src/main/java/dev/noxclient/module/donutsmp/Auction.java",
+      "name": "Auction",
+      "desc": "Timed /pay auction with animated HUD",
+      "cat": "DONUTSMP",
+      "premium": false,
+      "risky": false,
+      "settings": [
+        {
+          "type": "Num",
+          "name": "Minutes",
+          "args": "\"Minutes\", 2, 0.25, 60)"
+        },
+        {
+          "type": "Str",
+          "name": "Item",
+          "args": "\"Item\", \"Item\")"
+        },
+        {
+          "type": "Num",
+          "name": "Min Bid",
+          "args": "\"Min Bid\", 0, 0, 1e9)"
+        },
+        {
+          "type": "Bool",
+          "name": "Top 3",
+          "args": "\"Top 3\", true)"
+        }
+      ],
+      "lines": 152,
+      "registered": true,
+      "suites": []
+    },
+    {
+      "class": "AutoAuction",
+      "path": "src/main/java/dev/noxclient/module/donutsmp/AutoAuction.java",
+      "name": "AutoAuction",
+      "desc": "Auto-lists items on /ah",
+      "cat": "DONUTSMP",
+      "premium": false,
+      "risky": false,
+      "settings": [
+        {
+          "type": "Num",
+          "name": "Price",
+          "args": "\"Price\", 10000, 1, 100_000_000)"
+        },
+        {
+          "type": "Num",
+          "name": "Interval s",
+          "args": "\"Interval s\", 8, 2, 120)"
+        },
+        {
+          "type": "Str",
+          "name": "Item id contains",
+          "args": "\"Item id contains\", \"\")"
+        }
+      ],
+      "lines": 35,
+      "registered": true,
+      "suites": [
+        "Market"
+      ]
+    },
+    {
+      "class": "AutoBreed",
+      "path": "src/main/java/dev/noxclient/module/donutsmp/AutoBreed.java",
+      "name": "AutoBreed",
+      "desc": "Feed animals in reach with held food",
+      "cat": "DONUTSMP",
+      "premium": false,
+      "risky": false,
+      "settings": [
+        {
+          "type": "Num",
+          "name": "Range",
+          "args": "\"Range\", 4.5, 2, 6)"
+        },
+        {
+          "type": "Num",
+          "name": "Delay ticks",
+          "args": "\"Delay ticks\", 8, 2, 40)"
+        }
+      ],
+      "lines": 30,
+      "registered": false,
+      "suites": [
+        "Grind"
+      ]
+    },
+    {
+      "class": "AutoCommander",
+      "path": "src/main/java/dev/noxclient/module/donutsmp/AutoCommander.java",
+      "name": "AutoCommander",
+      "desc": "Scheduled server commands",
+      "cat": "DONUTSMP",
+      "premium": false,
+      "risky": false,
+      "settings": [
+        {
+          "type": "Str",
+          "name": "Commands",
+          "args": "\"Commands\", \"sellall\")"
+        },
+        {
+          "type": "Num",
+          "name": "Interval (s)",
+          "args": "\"Interval (s)\", 30, 5, 600)"
+        },
+        {
+          "type": "Bool",
+          "name": "Chat log",
+          "args": "\"Chat log\", true)"
+        }
+      ],
+      "lines": 46,
+      "registered": true,
+      "suites": [
+        "Auto"
+      ]
+    },
+    {
+      "class": "AutoEat",
+      "path": "src/main/java/dev/noxclient/module/donutsmp/AutoEat.java",
+      "name": "AutoEat",
+      "desc": "Eats best food when hungry",
+      "cat": "DONUTSMP",
+      "premium": false,
+      "risky": false,
+      "settings": [
+        {
+          "type": "Num",
+          "name": "Eat below",
+          "args": "\"Eat below\", 16, 1, 20)"
+        },
+        {
+          "type": "Bool",
+          "name": "Gapple priority",
+          "args": "\"Gapple priority\", true)"
+        },
+        {
+          "type": "Bool",
+          "name": "Use offhand",
+          "args": "\"Use offhand\", true)"
+        }
+      ],
+      "lines": 55,
+      "registered": true,
+      "suites": [
+        "Auto"
+      ]
+    },
+    {
+      "class": "AutoFish",
+      "path": "src/main/java/dev/noxclient/module/donutsmp/AutoFish.java",
+      "name": "AutoFish",
+      "desc": "AFK fishing \u2014 cast, detect bite, reel, repeat",
+      "cat": "DONUTSMP",
+      "premium": false,
+      "risky": false,
+      "settings": [],
+      "lines": 106,
+      "registered": true,
+      "suites": [
+        "Grind"
+      ]
+    },
+    {
+      "class": "AutoHarvest",
+      "path": "src/main/java/dev/noxclient/module/donutsmp/AutoHarvest.java",
+      "name": "AutoHarvest",
+      "desc": "Harvests + replants crops",
+      "cat": "DONUTSMP",
+      "premium": false,
+      "risky": false,
+      "settings": [
+        {
+          "type": "Num",
+          "name": "Range",
+          "args": "\"Range\", 4, 2, 6)"
+        },
+        {
+          "type": "Bool",
+          "name": "Replant",
+          "args": "\"Replant\", true)"
+        }
+      ],
+      "lines": 61,
+      "registered": true,
+      "suites": [
+        "Grind"
+      ]
+    },
+    {
+      "class": "AutoKit",
+      "path": "src/main/java/dev/noxclient/module/donutsmp/AutoKit.java",
+      "name": "AutoKit",
+      "desc": "Auto /kit after respawn",
+      "cat": "DONUTSMP",
+      "premium": false,
+      "risky": false,
+      "settings": [
+        {
+          "type": "Str",
+          "name": "Kit name",
+          "args": "\"Kit name\", \"pvp\")"
+        },
+        {
+          "type": "Num",
+          "name": "Delay s",
+          "args": "\"Delay s\", 2, 0, 15)"
+        }
+      ],
+      "lines": 27,
+      "registered": true,
+      "suites": [
+        "Grind"
+      ]
+    },
+    {
+      "class": "AutoLoot",
+      "path": "src/main/java/dev/noxclient/module/donutsmp/AutoLoot.java",
+      "name": "AutoLoot",
+      "desc": "Opens + drains every container in reach",
+      "cat": "DONUTSMP",
+      "premium": false,
+      "risky": false,
+      "settings": [
+        {
+          "type": "Num",
+          "name": "Reach",
+          "args": "\"Reach\", 4.2, 2.5, 6)"
+        },
+        {
+          "type": "Num",
+          "name": "Actions/s",
+          "args": "\"Actions/s\", 3, 1, 10)"
+        }
+      ],
+      "lines": 154,
+      "registered": true,
+      "suites": []
+    },
+    {
+      "class": "AutoMine",
+      "path": "src/main/java/dev/noxclient/module/donutsmp/AutoMine.java",
+      "name": "AutoMine",
+      "desc": "Mines the block you aim at",
+      "cat": "DONUTSMP",
+      "premium": false,
+      "risky": false,
+      "settings": [
+        {
+          "type": "Bool",
+          "name": "Only ores",
+          "args": "\"Only ores\", false)"
+        }
+      ],
+      "lines": 25,
+      "registered": true,
+      "suites": []
+    },
+    {
+      "class": "AutoPilot",
+      "path": "src/main/java/dev/noxclient/module/donutsmp/AutoPilot.java",
+      "name": "AutoPilot",
+      "desc": "Walk toward target coords",
+      "cat": "DONUTSMP",
+      "premium": false,
+      "risky": false,
+      "settings": [
+        {
+          "type": "Num",
+          "name": "Target X",
+          "args": "\"Target X\", 0, -30000000, 30000000)"
+        },
+        {
+          "type": "Num",
+          "name": "Target Z",
+          "args": "\"Target Z\", 0, -30000000, 30000000)"
+        },
+        {
+          "type": "Num",
+          "name": "Arrive radius",
+          "args": "\"Arrive radius\", 3, 1, 20)"
+        }
+      ],
+      "lines": 30,
+      "registered": false,
+      "suites": [
+        "Auto"
+      ]
+    },
+    {
+      "class": "AutoRTP",
+      "path": "src/main/java/dev/noxclient/module/donutsmp/AutoRTP.java",
+      "name": "AutoRTP",
+      "desc": "Periodic /rtp for scouting",
+      "cat": "DONUTSMP",
+      "premium": false,
+      "risky": false,
+      "settings": [
+        {
+          "type": "Str",
+          "name": "Command",
+          "args": "\"Command\", \"/rtp\")"
+        },
+        {
+          "type": "Num",
+          "name": "Interval s",
+          "args": "\"Interval s\", 60, 10, 600)"
+        },
+        {
+          "type": "Bool",
+          "name": "Only when idle",
+          "args": "\"Only when idle\", false)"
+        }
+      ],
+      "lines": 27,
+      "registered": true,
+      "suites": [
+        "Grind"
+      ]
+    },
+    {
+      "class": "AutoScout",
+      "path": "src/main/java/dev/noxclient/module/donutsmp/AutoScout.java",
+      "name": "AutoScout",
+      "desc": "Automated base hunting \u2014 RTP + finder stack",
+      "cat": "DONUTSMP",
+      "premium": false,
+      "risky": false,
+      "settings": [
+        {
+          "type": "Str",
+          "name": "RTP command",
+          "args": "\"RTP command\", \"rtp\")"
+        }
+      ],
+      "lines": 212,
+      "registered": true,
+      "suites": [
+        "Grind"
+      ]
+    },
+    {
+      "class": "AutoSell",
+      "path": "src/main/java/dev/noxclient/module/donutsmp/AutoSell.java",
+      "name": "AutoSell",
+      "desc": "Auto-sells items via /sell",
+      "cat": "DONUTSMP",
+      "premium": false,
+      "risky": false,
+      "settings": [
+        {
+          "type": "Mode",
+          "name": "Filter",
+          "args": "\"Filter\", \"Whitelist\", \"Whitelist\", \"Blacklist\")"
+        },
+        {
+          "type": "Str",
+          "name": "Items",
+          "args": "\"Items\", \"minecraft:cobblestone,minecraft:dirt\")"
+        },
+        {
+          "type": "Num",
+          "name": "Interval (s)",
+          "args": "\"Interval (s)\", 20, 3, 120)"
+        },
+        {
+          "type": "Bool",
+          "name": "Chat log",
+          "args": "\"Chat log\", true)"
+        },
+        {
+          "type": "Str",
+          "name": "Hand cmd",
+          "args": "\"Hand cmd\", \"sellhand\")"
+        },
+        {
+          "type": "Str",
+          "name": "All cmd",
+          "args": "\"All cmd\", \"sellall\")"
+        }
+      ],
+      "lines": 117,
+      "registered": true,
+      "suites": [
+        "Market"
+      ]
+    },
+    {
+      "class": "AutoShear",
+      "path": "src/main/java/dev/noxclient/module/donutsmp/AutoShear.java",
+      "name": "AutoShear",
+      "desc": "Shear sheep in reach with held shears",
+      "cat": "DONUTSMP",
+      "premium": false,
+      "risky": false,
+      "settings": [
+        {
+          "type": "Num",
+          "name": "Range",
+          "args": "\"Range\", 4.5, 2, 6)"
+        },
+        {
+          "type": "Num",
+          "name": "Delay ticks",
+          "args": "\"Delay ticks\", 6, 2, 40)"
+        }
+      ],
+      "lines": 29,
+      "registered": false,
+      "suites": [
+        "Grind"
+      ]
+    },
+    {
+      "class": "AutoStonks",
+      "path": "src/main/java/dev/noxclient/module/donutsmp/AutoStonks.java",
+      "name": "AutoStonks",
+      "desc": "Tracks AH price trends",
+      "cat": "DONUTSMP",
+      "premium": false,
+      "risky": false,
+      "settings": [
+        {
+          "type": "Bool",
+          "name": "Report on close",
+          "args": "\"Report on close\", true)"
+        }
+      ],
+      "lines": 107,
+      "registered": true,
+      "suites": [
+        "Market"
+      ]
+    },
+    {
+      "class": "AutoTPAccept",
+      "path": "src/main/java/dev/noxclient/module/donutsmp/AutoTPAccept.java",
+      "name": "AutoTPAccept",
+      "desc": "Accepts teleport requests",
+      "cat": "DONUTSMP",
+      "premium": false,
+      "risky": false,
+      "settings": [
+        {
+          "type": "Bool",
+          "name": "Friends only",
+          "args": "\"Friends only\", false)"
+        }
+      ],
+      "lines": 34,
+      "registered": true,
+      "suites": [
+        "Auto"
+      ]
+    },
+    {
+      "class": "AutoTool",
+      "path": "src/main/java/dev/noxclient/module/donutsmp/AutoTool.java",
+      "name": "AutoTool",
+      "desc": "Best tool for the block",
+      "cat": "DONUTSMP",
+      "premium": false,
+      "risky": false,
+      "settings": [
+        {
+          "type": "Bool",
+          "name": "Swap back",
+          "args": "\"Swap back\", true)"
+        }
+      ],
+      "lines": 47,
+      "registered": false,
+      "suites": [
+        "Auto"
+      ]
+    },
+    {
+      "class": "AutoVoiceConfirm",
+      "path": "src/main/java/dev/noxclient/module/donutsmp/AutoVoiceConfirm.java",
+      "name": "AutoVoiceConfirm",
+      "desc": "Auto-accepts the voice chat prompt",
+      "cat": "DONUTSMP",
+      "premium": false,
+      "risky": false,
+      "settings": [
+        {
+          "type": "Bool",
+          "name": "Accept",
+          "args": "\"Accept\", true)"
+        }
+      ],
+      "lines": 42,
+      "registered": true,
+      "suites": [
+        "Auto"
+      ]
+    },
+    {
+      "class": "BaitESP",
+      "path": "src/main/java/dev/noxclient/module/donutsmp/BaitESP.java",
+      "name": "BaitESP",
+      "desc": "Glowing outlines on bait/trap entities",
+      "cat": "DONUTSMP",
+      "premium": false,
+      "risky": false,
+      "settings": [
+        {
+          "type": "Bool",
+          "name": "Armor stands",
+          "args": "\"Armor stands\", true)"
+        },
+        {
+          "type": "Bool",
+          "name": "Minecarts",
+          "args": "\"Minecarts\", true)"
+        },
+        {
+          "type": "Bool",
+          "name": "Chest minecarts",
+          "args": "\"Chest minecarts\", true)"
+        },
+        {
+          "type": "Bool",
+          "name": "Hopper minecarts",
+          "args": "\"Hopper minecarts\", true)"
+        },
+        {
+          "type": "Bool",
+          "name": "Toast on bait",
+          "args": "\"Toast on bait\", true)"
+        }
+      ],
+      "lines": 68,
+      "registered": true,
+      "suites": []
+    },
+    {
+      "class": "BaseFinder",
+      "path": "src/main/java/dev/noxclient/module/donutsmp/BaseFinder.java",
+      "name": "BaseFinder",
+      "desc": "Marks chunks with signs of player activity",
+      "cat": "DONUTSMP",
+      "premium": false,
+      "risky": false,
+      "settings": [
+        {
+          "type": "Num",
+          "name": "Radius (chunks)",
+          "args": "\"Radius (chunks)\", 12, 4, 48)"
+        },
+        {
+          "type": "Num",
+          "name": "Scan per tick",
+          "args": "\"Scan per tick\", 2, 1, 8)"
+        },
+        {
+          "type": "Num",
+          "name": "Min confidence %",
+          "args": "\"Min confidence %\", 25, 1, 95)"
+        },
+        {
+          "type": "Num",
+          "name": "Panel rows",
+          "args": "\"Panel rows\", 5, 1, 10)"
+        },
+        {
+          "type": "Bool",
+          "name": "HUD panel",
+          "args": "\"HUD panel\", true)"
+        }
+      ],
+      "lines": 52,
+      "registered": true,
+      "suites": []
+    },
+    {
+      "class": "BaseRadar",
+      "path": "src/main/java/dev/noxclient/module/donutsmp/BaseRadar.java",
+      "name": "BaseRadar",
+      "desc": "One toggle \u2014 every base sensor armed and scoring",
+      "cat": "DONUTSMP",
+      "premium": false,
+      "risky": false,
+      "settings": [],
+      "lines": 59,
+      "registered": true,
+      "suites": []
+    },
+    {
+      "class": "BaseSurvey",
+      "path": "src/main/java/dev/noxclient/module/donutsmp/BaseSurvey.java",
+      "name": "BaseSurvey",
+      "desc": "DonutSMP: groups visible blocks into base candidates",
+      "cat": "DONUTSMP",
+      "premium": false,
+      "risky": false,
+      "settings": [
+        {
+          "type": "Bool",
+          "name": "Storage",
+          "args": "\"Storage\", true)"
+        },
+        {
+          "type": "Bool",
+          "name": "Machinery",
+          "args": "\"Machinery\", true)"
+        },
+        {
+          "type": "Bool",
+          "name": "Workstations",
+          "args": "\"Workstations\", true)"
+        },
+        {
+          "type": "Bool",
+          "name": "Lighting",
+          "args": "\"Lighting\", true)"
+        },
+        {
+          "type": "Num",
+          "name": "Min distinct blocks",
+          "args": "\"Min distinct blocks\", 3, 2, 16)"
+        },
+        {
+          "type": "Num",
+          "name": "Min families",
+          "args": "\"Min families\", 2, 1, 4)"
+        },
+        {
+          "type": "Num",
+          "name": "Group radius",
+          "args": "\"Group radius\", 12, 2, 32, \"3D distance in blocks from the first visible observation\")"
+        },
+        {
+          "type": "Num",
+          "name": "Look distance",
+          "args": "\"Look distance\", 32, 4, 64)"
+        },
+        {
+          "type": "Num",
+          "name": "Remember (s)",
+          "args": "\"Remember (s)\", 180, 10, 600)"
+        },
+        {
+          "type": "Bool",
+          "name": "Chat notify",
+          "args": "\"Chat notify\", true)"
+        },
+        {
+          "type": "Bool",
+          "name": "HUD panel",
+          "args": "\"HUD panel\", true)"
+        },
+        {
+          "type": "Num",
+          "name": "Panel rows",
+          "args": "\"Panel rows\", 3, 1, 6)"
+        }
+      ],
+      "lines": 129,
+      "registered": true,
+      "suites": []
+    },
+    {
+      "class": "BountyTracker",
+      "path": "src/main/java/dev/noxclient/module/donutsmp/BountyTracker.java",
+      "name": "BountyTracker",
+      "desc": "Parses bounty announcements + self-alarm",
+      "cat": "DONUTSMP",
+      "premium": false,
+      "risky": false,
+      "settings": [
+        {
+          "type": "Bool",
+          "name": "Alarm on self",
+          "args": "\"Alarm on self\", true)"
+        },
+        {
+          "type": "Bool",
+          "name": "Toast bounties",
+          "args": "\"Toast bounties\", true)"
+        }
+      ],
+      "lines": 75,
+      "registered": true,
+      "suites": [
+        "Intel"
+      ]
+    },
+    {
+      "class": "ChestStealer",
+      "path": "src/main/java/dev/noxclient/module/donutsmp/ChestStealer.java",
+      "name": "ChestStealer",
+      "desc": "Loots open chests fast",
+      "cat": "DONUTSMP",
+      "premium": false,
+      "risky": true,
+      "settings": [
+        {
+          "type": "Num",
+          "name": "CPS",
+          "args": "\"CPS\", 5, 1, 15)"
+        },
+        {
+          "type": "Bool",
+          "name": "Close when done",
+          "args": "\"Close when done\", false)"
+        },
+        {
+          "type": "Str",
+          "name": "Filter (empty=all)",
+          "args": "\"Filter (empty=all)\", \"\")"
+        }
+      ],
+      "lines": 40,
+      "registered": true,
+      "suites": [
+        "Grind"
+      ]
+    },
+    {
+      "class": "ChunkAger",
+      "path": "src/main/java/dev/noxclient/module/donutsmp/ChunkAger.java",
+      "name": "ChunkAger",
+      "desc": "Fresh vs old terrain \u2014 where bases can exist",
+      "cat": "DONUTSMP",
+      "premium": false,
+      "risky": false,
+      "settings": [
+        {
+          "type": "Num",
+          "name": "Radius (chunks)",
+          "args": "\"Radius (chunks)\", 12, 2, 48)"
+        },
+        {
+          "type": "Bool",
+          "name": "Chat notify",
+          "args": "\"Chat notify\", false)"
+        }
+      ],
+      "lines": 194,
+      "registered": true,
+      "suites": []
+    },
+    {
+      "class": "ChunkBELeak",
+      "path": "src/main/java/dev/noxclient/module/donutsmp/ChunkBELeak.java",
+      "name": "ChunkBELeak",
+      "desc": "Chunk-packet BE manifest: signs, names, hidden storage",
+      "cat": "DONUTSMP",
+      "premium": false,
+      "risky": false,
+      "settings": [
+        {
+          "type": "Bool",
+          "name": "Chat notify",
+          "args": "\"Chat notify\", true)"
+        },
+        {
+          "type": "Bool",
+          "name": "Leak sign text",
+          "args": "\"Leak sign text\", true)"
+        },
+        {
+          "type": "Bool",
+          "name": "Chests/hoppers",
+          "args": "\"Chests/hoppers\", true)"
+        },
+        {
+          "type": "Bool",
+          "name": "ESP marks",
+          "args": "\"ESP marks\", true)"
+        }
+      ],
+      "lines": 196,
+      "registered": true,
+      "suites": []
+    },
+    {
+      "class": "ChunkFinder",
+      "path": "src/main/java/dev/noxclient/module/donutsmp/ChunkFinder.java",
+      "name": "ChunkFinder",
+      "desc": "Detects player-built chunks",
+      "cat": "DONUTSMP",
+      "premium": false,
+      "risky": false,
+      "settings": [
+        {
+          "type": "Num",
+          "name": "Radius (chunks)",
+          "args": "\"Radius (chunks)\", 8, 2, 32)"
+        },
+        {
+          "type": "Bool",
+          "name": "Chat notify",
+          "args": "\"Chat notify\", true)"
+        }
+      ],
+      "lines": 81,
+      "registered": true,
+      "suites": []
+    },
+    {
+      "class": "CoordSnap",
+      "path": "src/main/java/dev/noxclient/module/donutsmp/CoordSnap.java",
+      "name": "CoordSnap",
+      "desc": "Copy coords to clipboard (+Discord ping)",
+      "cat": "DONUTSMP",
+      "premium": false,
+      "risky": false,
+      "settings": [
+        {
+          "type": "Bool",
+          "name": "Send webhook",
+          "args": "\"Send webhook\", false)"
+        },
+        {
+          "type": "Bool",
+          "name": "Chat confirm",
+          "args": "\"Chat confirm\", true)"
+        }
+      ],
+      "lines": 27,
+      "registered": false,
+      "suites": [
+        "Auto"
+      ]
+    },
+    {
+      "class": "DebrisFinder",
+      "path": "src/main/java/dev/noxclient/module/donutsmp/DebrisFinder.java",
+      "name": "DebrisFinder",
+      "desc": "Ancient debris areas + confirmed blocks",
+      "cat": "DONUTSMP",
+      "premium": false,
+      "risky": false,
+      "settings": [
+        {
+          "type": "Num",
+          "name": "Radius (chunks)",
+          "args": "\"Radius (chunks)\", 6, 1, 16)"
+        },
+        {
+          "type": "Num",
+          "name": "Scan per tick",
+          "args": "\"Scan per tick\", 2, 1, 8)"
+        },
+        {
+          "type": "Num",
+          "name": "Max areas",
+          "args": "\"Max areas\", 320, 16, 1200)"
+        },
+        {
+          "type": "Bool",
+          "name": "Chat notify",
+          "args": "\"Chat notify\", true)"
+        },
+        {
+          "type": "Num",
+          "name": "Y min",
+          "args": "\"Y min\", 8, 1, 60)"
+        },
+        {
+          "type": "Num",
+          "name": "Y max",
+          "args": "\"Y max\", 22, 8, 120)"
+        }
+      ],
+      "lines": 123,
+      "registered": true,
+      "suites": []
+    },
+    {
+      "class": "DigDown",
+      "path": "src/main/java/dev/noxclient/module/donutsmp/DigDown.java",
+      "name": "DigDown",
+      "desc": "Digs straight down to a set Y level",
+      "cat": "DONUTSMP",
+      "premium": false,
+      "risky": false,
+      "settings": [
+        {
+          "type": "Num",
+          "name": "Target Y",
+          "args": "\"Target Y\", 8, -59, 200)"
+        },
+        {
+          "type": "Bool",
+          "name": "Look down",
+          "args": "\"Look down\", true)"
+        },
+        {
+          "type": "Bool",
+          "name": "Stop at target",
+          "args": "\"Stop at target\", true)"
+        }
+      ],
+      "lines": 67,
+      "registered": true,
+      "suites": [
+        "Grind"
+      ]
+    },
+    {
+      "class": "DonutWheel",
+      "path": "src/main/java/dev/noxclient/module/donutsmp/DonutWheel.java",
+      "name": "DonutWheel",
+      "desc": "Radial quick-action wheel",
+      "cat": "DONUTSMP",
+      "premium": false,
+      "risky": false,
+      "settings": [
+        {
+          "type": "Str",
+          "name": "Slot 1",
+          "args": "\"Slot 1\", \"Sell hand|cmd:/sell hand\")"
+        },
+        {
+          "type": "Str",
+          "name": "Slot 2",
+          "args": "\"Slot 2\", \"Sell all|cmd:/sell all\")"
+        },
+        {
+          "type": "Str",
+          "name": "Slot 3",
+          "args": "\"Slot 3\", \"Panic|toggle:Panic\")"
+        },
+        {
+          "type": "Str",
+          "name": "Slot 4",
+          "args": "\"Slot 4\", \"AutoSell|toggle:AutoSell\")"
+        },
+        {
+          "type": "Str",
+          "name": "Slot 5",
+          "args": "\"Slot 5\", \"AutoScout|toggle:AutoScout\")"
+        },
+        {
+          "type": "Str",
+          "name": "Slot 6",
+          "args": "\"Slot 6\", \"BaseFinder|toggle:BaseFinder\")"
+        },
+        {
+          "type": "Str",
+          "name": "Slot 7",
+          "args": "\"Slot 7\", \"StorageESP|toggle:StorageESP\")"
+        },
+        {
+          "type": "Str",
+          "name": "Slot 8",
+          "args": "\"Slot 8\", \"Ghost|toggle:GhostMode\")"
+        }
+      ],
+      "lines": 97,
+      "registered": true,
+      "suites": [
+        "Intel"
+      ]
+    },
+    {
+      "class": "ElytraHunt",
+      "path": "src/main/java/dev/noxclient/module/donutsmp/ElytraHunt.java",
+      "name": "ElytraHunt",
+      "desc": "Flies and digs to search for bases",
+      "cat": "DONUTSMP",
+      "premium": false,
+      "risky": false,
+      "settings": [
+        {
+          "type": "Num",
+          "name": "Min confidence %",
+          "args": "\"Min confidence %\", 30, 5, 95)"
+        },
+        {
+          "type": "Num",
+          "name": "Arrive distance",
+          "args": "\"Arrive distance\", 48, 16, 200)"
+        },
+        {
+          "type": "Num",
+          "name": "Cruise pitch",
+          "args": "\"Cruise pitch\", -8, -30, 10)"
+        },
+        {
+          "type": "Bool",
+          "name": "Auto rockets",
+          "args": "\"Auto rockets\", true)"
+        },
+        {
+          "type": "Num",
+          "name": "Rockets/s",
+          "args": "\"Rockets/s\", 1.2, 0.3, 4)"
+        }
+      ],
+      "lines": 92,
+      "registered": true,
+      "suites": [
+        "Grind"
+      ]
+    },
+    {
+      "class": "ElytraSwap",
+      "path": "src/main/java/dev/noxclient/module/donutsmp/ElytraSwap.java",
+      "name": "ElytraSwap",
+      "desc": "Elytra when airborne, chestplate on ground",
+      "cat": "DONUTSMP",
+      "premium": false,
+      "risky": false,
+      "settings": [
+        {
+          "type": "Bool",
+          "name": "Auto firework",
+          "args": "\"Auto firework\", true)"
+        }
+      ],
+      "lines": 54,
+      "registered": false,
+      "suites": [
+        "Auto"
+      ]
+    },
+    {
+      "class": "EntityFind",
+      "path": "src/main/java/dev/noxclient/module/donutsmp/EntityFind.java",
+      "name": "EntityFind",
+      "desc": "Entity radar \u2014 named mobs, stands, frames, tamed, cart farms",
+      "cat": "DONUTSMP",
+      "premium": false,
+      "risky": false,
+      "settings": [
+        {
+          "type": "Bool",
+          "name": "Tamed/saddled",
+          "args": "\"Tamed/saddled\", true)"
+        },
+        {
+          "type": "Num",
+          "name": "NPC below Y",
+          "args": "\"NPC below Y\", 55, -64, 320)"
+        },
+        {
+          "type": "Num",
+          "name": "Scan every (t)",
+          "args": "\"Scan every (t)\", 20, 5, 100)"
+        },
+        {
+          "type": "Num",
+          "name": "Ignore radius",
+          "args": "\"Ignore radius\", 8, 0, 64)"
+        },
+        {
+          "type": "Bool",
+          "name": "Chat notify",
+          "args": "\"Chat notify\", true)"
+        }
+      ],
+      "lines": 417,
+      "registered": true,
+      "suites": []
+    },
+    {
+      "class": "EventTriangulator",
+      "path": "src/main/java/dev/noxclient/module/donutsmp/EventTriangulator.java",
+      "name": "EventTriangulator",
+      "desc": "Triangulates global events (wither/portal)",
+      "cat": "DONUTSMP",
+      "premium": false,
+      "risky": false,
+      "settings": [
+        {
+          "type": "Bool",
+          "name": "Chat notify",
+          "args": "\"Chat notify\", true)"
+        },
+        {
+          "type": "Num",
+          "name": "Min move dist",
+          "args": "\"Min move dist\", 48, 8, 256)"
+        },
+        {
+          "type": "Num",
+          "name": "Wedge expire min",
+          "args": "\"Wedge expire min\", 30, 5, 240)"
+        }
+      ],
+      "lines": 114,
+      "registered": true,
+      "suites": []
+    },
+    {
+      "class": "FakePay",
+      "path": "src/main/java/dev/noxclient/module/donutsmp/FakePay.java",
+      "name": "FakePay",
+      "desc": "Fake a /pay confirmation (client-side)",
+      "cat": "DONUTSMP",
+      "premium": false,
+      "risky": false,
+      "settings": [
+        {
+          "type": "Str",
+          "name": "Amount",
+          "args": "\"Amount\", \"1,000,000\")"
+        },
+        {
+          "type": "Str",
+          "name": "Target",
+          "args": "\"Target\", \"Steve\")"
+        }
+      ],
+      "lines": 21,
+      "registered": false,
+      "suites": [
+        "Market"
+      ]
+    },
+    {
+      "class": "FarmOptimizer",
+      "path": "src/main/java/dev/noxclient/module/donutsmp/FarmOptimizer.java",
+      "name": "FarmOptimizer",
+      "desc": "Reduces lag around farms",
+      "cat": "DONUTSMP",
+      "premium": false,
+      "risky": false,
+      "settings": [
+        {
+          "type": "Bool",
+          "name": "Items",
+          "args": "\"Items\", true, \"Hides dropped items\")"
+        },
+        {
+          "type": "Bool",
+          "name": "XP Orbs",
+          "args": "\"XP Orbs\", true, \"Hides experience orbs\")"
+        },
+        {
+          "type": "Bool",
+          "name": "TNT",
+          "args": "\"TNT\", true, \"Hides activated TNT\")"
+        }
+      ],
+      "lines": 112,
+      "registered": true,
+      "suites": [
+        "Grind"
+      ]
+    },
+    {
+      "class": "FastBreak",
+      "path": "src/main/java/dev/noxclient/module/donutsmp/FastBreak.java",
+      "name": "FastBreak",
+      "desc": "No break cooldown",
+      "cat": "DONUTSMP",
+      "premium": false,
+      "risky": true,
+      "settings": [
+        {
+          "type": "Num",
+          "name": "Delay ticks",
+          "args": "\"Delay ticks\", 0, 0, 5)"
+        }
+      ],
+      "lines": 25,
+      "registered": true,
+      "suites": [
+        "Grind"
+      ]
+    },
+    {
+      "class": "FastPlace",
+      "path": "src/main/java/dev/noxclient/module/donutsmp/FastPlace.java",
+      "name": "FastPlace",
+      "desc": "Places blocks without delay",
+      "cat": "DONUTSMP",
+      "premium": false,
+      "risky": true,
+      "settings": [
+        {
+          "type": "Num",
+          "name": "Place CPS",
+          "args": "\"Place CPS\", 12, 5, 20)"
+        }
+      ],
+      "lines": 40,
+      "registered": false,
+      "suites": [
+        "Grind"
+      ]
+    },
+    {
+      "class": "GhostRadar",
+      "path": "src/main/java/dev/noxclient/module/donutsmp/GhostRadar.java",
+      "name": "GhostRadar",
+      "desc": "Remote player radar \u2014 chunks ticking for someone else",
+      "cat": "DONUTSMP",
+      "premium": false,
+      "risky": false,
+      "settings": [
+        {
+          "type": "Num",
+          "name": "Radius (chunks)",
+          "args": "\"Radius (chunks)\", 24, 8, 64)"
+        },
+        {
+          "type": "Num",
+          "name": "Min signals",
+          "args": "\"Min signals\", 3, 1, 20)"
+        },
+        {
+          "type": "Bool",
+          "name": "ESP marks",
+          "args": "\"ESP marks\", true)"
+        },
+        {
+          "type": "Bool",
+          "name": "Chat notify",
+          "args": "\"Chat notify\", true)"
+        }
+      ],
+      "lines": 56,
+      "registered": true,
+      "suites": []
+    },
+    {
+      "class": "InvCleaner",
+      "path": "src/main/java/dev/noxclient/module/donutsmp/InvCleaner.java",
+      "name": "InvCleaner",
+      "desc": "Auto-drop junk from hotbar",
+      "cat": "DONUTSMP",
+      "premium": false,
+      "risky": false,
+      "settings": [
+        {
+          "type": "Str",
+          "name": "Junk ids",
+          "args": "\"Junk ids\", \"minecraft:dirt,minecraft:gravel,minecraft:andesite,minecraft:diorite,minecraft:granite,minecraft:tuff,minecraft:cobblestone\")"
+        },
+        {
+          "type": "Num",
+          "name": "Delay ticks",
+          "args": "\"Delay ticks\", 6, 2, 40)"
+        }
+      ],
+      "lines": 39,
+      "registered": false,
+      "suites": [
+        "Grind"
+      ]
+    },
+    {
+      "class": "KeyPearl",
+      "path": "src/main/java/dev/noxclient/module/donutsmp/KeyPearl.java",
+      "name": "KeyPearl",
+      "desc": "Throw an ender pearl on toggle",
+      "cat": "DONUTSMP",
+      "premium": false,
+      "risky": false,
+      "settings": [
+        {
+          "type": "Bool",
+          "name": "Swap back",
+          "args": "\"Swap back\", true)"
+        }
+      ],
+      "lines": 30,
+      "registered": false,
+      "suites": [
+        "Auto"
+      ]
+    },
+    {
+      "class": "LightHunter",
+      "path": "src/main/java/dev/noxclient/module/donutsmp/LightHunter.java",
+      "name": "LightHunter",
+      "desc": "Server-light base signals \u2014 skylight, diffs, hidden buds",
+      "cat": "DONUTSMP",
+      "premium": false,
+      "risky": false,
+      "settings": [
+        {
+          "type": "Num",
+          "name": "Radius (chunks)",
+          "args": "\"Radius (chunks)\", 12, 2, 48)"
+        },
+        {
+          "type": "Bool",
+          "name": "Skylight sig",
+          "args": "\"Skylight sig\", true)"
+        },
+        {
+          "type": "Bool",
+          "name": "Light diffs",
+          "args": "\"Light diffs\", true)"
+        },
+        {
+          "type": "Bool",
+          "name": "Hidden buds",
+          "args": "\"Hidden buds\", true)"
+        },
+        {
+          "type": "Bool",
+          "name": "ESP marks",
+          "args": "\"ESP marks\", true)"
+        },
+        {
+          "type": "Bool",
+          "name": "Chat notify",
+          "args": "\"Chat notify\", true)"
+        },
+        {
+          "type": "Num",
+          "name": "Min score",
+          "args": "\"Min score\", 10, 4, 60)"
+        }
+      ],
+      "lines": 99,
+      "registered": true,
+      "suites": []
+    },
+    {
+      "class": "NightGrind",
+      "path": "src/main/java/dev/noxclient/module/donutsmp/NightGrind.java",
+      "name": "NightGrind",
+      "desc": "Overnight AFK stack \u2014 safe money while you sleep",
+      "cat": "DONUTSMP",
+      "premium": false,
+      "risky": false,
+      "settings": [
+        {
+          "type": "Num",
+          "name": "Sell every (s)",
+          "args": "\"Sell every (s)\", 120, 15, 900)"
+        }
+      ],
+      "lines": 106,
+      "registered": true,
+      "suites": [
+        "Grind"
+      ]
+    },
+    {
+      "class": "Nuker",
+      "path": "src/main/java/dev/noxclient/module/donutsmp/Nuker.java",
+      "name": "Nuker",
+      "desc": "Mass-break around you",
+      "cat": "DONUTSMP",
+      "premium": false,
+      "risky": true,
+      "settings": [
+        {
+          "type": "Str",
+          "name": "Block contains",
+          "args": "\"Block contains\", \"\")"
+        },
+        {
+          "type": "Num",
+          "name": "Range",
+          "args": "\"Range\", 4, 2, 6)"
+        },
+        {
+          "type": "Bool",
+          "name": "Swing arm",
+          "args": "\"Swing arm\", true)"
+        },
+        {
+          "type": "Num",
+          "name": "Blocks/s",
+          "args": "\"Blocks/s\", 4, 1, 12)"
+        }
+      ],
+      "lines": 52,
+      "registered": true,
+      "suites": [
+        "Grind"
+      ]
+    },
+    {
+      "class": "OreESP",
+      "path": "src/main/java/dev/noxclient/module/donutsmp/OreESP.java",
+      "name": "OreESP",
+      "desc": "Shows cave-visible ores through walls",
+      "cat": "RENDER",
+      "premium": false,
+      "risky": false,
+      "settings": [
+        {
+          "type": "Str",
+          "name": "Block id contains",
+          "args": "\"Block id contains\", \"diamond_ore\")"
+        },
+        {
+          "type": "Num",
+          "name": "Radius (chunks)",
+          "args": "\"Radius (chunks)\", 4, 1, 10)"
+        },
+        {
+          "type": "Num",
+          "name": "Y range",
+          "args": "\"Y range\", 32, 8, 64)"
+        },
+        {
+          "type": "Col",
+          "name": "Color",
+          "args": "\"Color\", 0xFF40E0FF)"
+        }
+      ],
+      "lines": 61,
+      "registered": true,
+      "suites": []
+    },
+    {
+      "class": "OreSim",
+      "path": "src/main/java/dev/noxclient/module/donutsmp/OreSim.java",
+      "name": "OreSim",
+      "desc": "Seed-based ore prediction \u2014 needs the world seed",
+      "cat": "DONUTSMP",
+      "premium": false,
+      "risky": false,
+      "settings": [
+        {
+          "type": "Num",
+          "name": "Range (chunks)",
+          "args": "\"Range (chunks)\", 5, 1, 10)"
+        },
+        {
+          "type": "Bool",
+          "name": "Coal",
+          "args": "\"Coal\", false)"
+        },
+        {
+          "type": "Bool",
+          "name": "Iron",
+          "args": "\"Iron\", false)"
+        },
+        {
+          "type": "Bool",
+          "name": "Gold",
+          "args": "\"Gold\", true)"
+        },
+        {
+          "type": "Bool",
+          "name": "Redstone",
+          "args": "\"Redstone\", true)"
+        },
+        {
+          "type": "Bool",
+          "name": "Diamond",
+          "args": "\"Diamond\", true)"
+        },
+        {
+          "type": "Bool",
+          "name": "Lapis",
+          "args": "\"Lapis\", false)"
+        },
+        {
+          "type": "Bool",
+          "name": "Copper",
+          "args": "\"Copper\", false)"
+        },
+        {
+          "type": "Bool",
+          "name": "Emerald",
+          "args": "\"Emerald\", true)"
+        },
+        {
+          "type": "Bool",
+          "name": "Nether quartz",
+          "args": "\"Nether quartz\", true)"
+        },
+        {
+          "type": "Bool",
+          "name": "Ancient debris",
+          "args": "\"Ancient debris\", true)"
+        }
+      ],
+      "lines": 548,
+      "registered": true,
+      "suites": []
+    },
+    {
+      "class": "PortalLink",
+      "path": "src/main/java/dev/noxclient/module/donutsmp/PortalLink.java",
+      "name": "PortalLink",
+      "desc": "Nether portals \u2192 projected partner coords = base pointers",
+      "cat": "DONUTSMP",
+      "premium": false,
+      "risky": false,
+      "settings": [
+        {
+          "type": "Num",
+          "name": "Scan radius",
+          "args": "\"Scan radius\", 24, 8, 64)"
+        },
+        {
+          "type": "Bool",
+          "name": "ESP marks",
+          "args": "\"ESP marks\", true)"
+        },
+        {
+          "type": "Bool",
+          "name": "Chat notify",
+          "args": "\"Chat notify\", true)"
+        }
+      ],
+      "lines": 109,
+      "registered": true,
+      "suites": []
+    },
+    {
+      "class": "Refill",
+      "path": "src/main/java/dev/noxclient/module/donutsmp/Refill.java",
+      "name": "Refill",
+      "desc": "Refills hotbar stacks",
+      "cat": "DONUTSMP",
+      "premium": false,
+      "risky": false,
+      "settings": [
+        {
+          "type": "Num",
+          "name": "Refill below",
+          "args": "\"Refill below\", 2, 1, 16)"
+        },
+        {
+          "type": "Bool",
+          "name": "Totems",
+          "args": "\"Totems\", true)"
+        },
+        {
+          "type": "Bool",
+          "name": "Pearls",
+          "args": "\"Pearls\", true)"
+        },
+        {
+          "type": "Bool",
+          "name": "Blocks",
+          "args": "\"Blocks\", true)"
+        },
+        {
+          "type": "Bool",
+          "name": "Food",
+          "args": "\"Food\", true)"
+        },
+        {
+          "type": "Num",
+          "name": "Actions/s",
+          "args": "\"Actions/s\", 4, 1, 10)"
+        }
+      ],
+      "lines": 67,
+      "registered": true,
+      "suites": [
+        "Auto"
+      ]
+    },
+    {
+      "class": "RegionMap",
+      "path": "src/main/java/dev/noxclient/module/donutsmp/RegionMap.java",
+      "name": "RegionMap",
+      "desc": "DonutSMP shard grid map",
+      "cat": "DONUTSMP",
+      "premium": false,
+      "risky": false,
+      "settings": [
+        {
+          "type": "Num",
+          "name": "Columns",
+          "args": "\"Columns\", 9, 3, 20)"
+        },
+        {
+          "type": "Num",
+          "name": "Rows",
+          "args": "\"Rows\", 9, 3, 20)"
+        },
+        {
+          "type": "Num",
+          "name": "Cell size (k)",
+          "args": "\"Cell size (k)\", 50, 10, 200)"
+        },
+        {
+          "type": "Num",
+          "name": "Cell px",
+          "args": "\"Cell px\", 11, 6, 20)"
+        },
+        {
+          "type": "Num",
+          "name": "First region id",
+          "args": "\"First region id\", 1, 0, 500)"
+        }
+      ],
+      "lines": 86,
+      "registered": true,
+      "suites": []
+    },
+    {
+      "class": "RelogRefresh",
+      "path": "src/main/java/dev/noxclient/module/donutsmp/RelogRefresh.java",
+      "name": "RelogRefresh",
+      "desc": "Relog to force a fresh chunk+light data dump",
+      "cat": "DONUTSMP",
+      "premium": false,
+      "risky": false,
+      "settings": [
+        {
+          "type": "Bool",
+          "name": "Toast",
+          "args": "\"Toast\", true)"
+        }
+      ],
+      "lines": 88,
+      "registered": true,
+      "suites": [
+        "Auto"
+      ]
+    },
+    {
+      "class": "RevealProbe",
+      "path": "src/main/java/dev/noxclient/module/donutsmp/RevealProbe.java",
+      "name": "RevealProbe",
+      "desc": "Forces the server to reveal hidden blocks",
+      "cat": "DONUTSMP",
+      "premium": false,
+      "risky": true,
+      "settings": [
+        {
+          "type": "Num",
+          "name": "Probes/sec",
+          "args": "\"Probes/sec\", 4, 1, 20)"
+        },
+        {
+          "type": "Bool",
+          "name": "Probe near marks",
+          "args": "\"Probe near marks\", true)"
+        },
+        {
+          "type": "Num",
+          "name": "Probe radius",
+          "args": "\"Probe radius\", 1, 1, 3)"
+        },
+        {
+          "type": "Bool",
+          "name": "Chat notify",
+          "args": "\"Chat notify\", true)"
+        }
+      ],
+      "lines": 143,
+      "registered": true,
+      "suites": []
+    },
+    {
+      "class": "RoomFinder",
+      "path": "src/main/java/dev/noxclient/module/donutsmp/RoomFinder.java",
+      "name": "RoomFinder",
+      "desc": "Finds sealed underground rooms",
+      "cat": "DONUTSMP",
+      "premium": false,
+      "risky": false,
+      "settings": [
+        {
+          "type": "Num",
+          "name": "Radius (chunks)",
+          "args": "\"Radius (chunks)\", 8, 2, 32)"
+        },
+        {
+          "type": "Num",
+          "name": "Max Y",
+          "args": "\"Max Y\", 40, -60, 200)"
+        },
+        {
+          "type": "Num",
+          "name": "Min room cells",
+          "args": "\"Min room cells\", 8, 3, 40)"
+        },
+        {
+          "type": "Bool",
+          "name": "Chat notify",
+          "args": "\"Chat notify\", true)"
+        }
+      ],
+      "lines": 124,
+      "registered": true,
+      "suites": []
+    },
+    {
+      "class": "Routines",
+      "path": "src/main/java/dev/noxclient/module/donutsmp/Routines.java",
+      "name": "Routines",
+      "desc": "Respawn/reconnect/vote/daily automation",
+      "cat": "DONUTSMP",
+      "premium": false,
+      "risky": false,
+      "settings": [
+        {
+          "type": "Num",
+          "name": "Respawn delay s",
+          "args": "\"Respawn delay s\", 1.0, 0, 10)"
+        },
+        {
+          "type": "Num",
+          "name": "Reconnect delay s",
+          "args": "\"Reconnect delay s\", 15, 5, 120)"
+        },
+        {
+          "type": "Num",
+          "name": "Vote every (h)",
+          "args": "\"Vote every (h)\", 6, 1, 24)"
+        },
+        {
+          "type": "Str",
+          "name": "Daily commands",
+          "args": "\"Daily commands\", \"daily,claim\")"
+        },
+        {
+          "type": "Num",
+          "name": "Daily delay s",
+          "args": "\"Daily delay s\", 8, 2, 60)"
+        }
+      ],
+      "lines": 104,
+      "registered": true,
+      "suites": [
+        "Grind"
+      ]
+    },
+    {
+      "class": "SellWand",
+      "path": "src/main/java/dev/noxclient/module/donutsmp/SellWand.java",
+      "name": "SellWand",
+      "desc": "Auto sell-wand chests",
+      "cat": "DONUTSMP",
+      "premium": false,
+      "risky": false,
+      "settings": [
+        {
+          "type": "Num",
+          "name": "Range",
+          "args": "\"Range\", 4, 2, 5)"
+        },
+        {
+          "type": "Num",
+          "name": "Clicks/s",
+          "args": "\"Clicks/s\", 4, 1, 10)"
+        }
+      ],
+      "lines": 44,
+      "registered": true,
+      "suites": [
+        "Market"
+      ]
+    },
+    {
+      "class": "SessionStats",
+      "path": "src/main/java/dev/noxclient/module/donutsmp/SessionStats.java",
+      "name": "SessionStats",
+      "desc": "Money/kills deltas from the sidebar",
+      "cat": "DONUTSMP",
+      "premium": false,
+      "risky": false,
+      "settings": [
+        {
+          "type": "Num",
+          "name": "X",
+          "args": "\"X\", 4, 0, 4000)"
+        },
+        {
+          "type": "Num",
+          "name": "Y",
+          "args": "\"Y\", 60, 0, 2000)"
+        },
+        {
+          "type": "Bool",
+          "name": "Deltas",
+          "args": "\"Deltas\", true)"
+        }
+      ],
+      "lines": 98,
+      "registered": true,
+      "suites": [
+        "Intel"
+      ]
+    },
+    {
+      "class": "ShulkerPeek",
+      "path": "src/main/java/dev/noxclient/module/donutsmp/ShulkerPeek.java",
+      "name": "ShulkerPeek",
+      "desc": "Hover a shulker \u2192 see its contents",
+      "cat": "DONUTSMP",
+      "premium": false,
+      "risky": false,
+      "settings": [
+        {
+          "type": "Bool",
+          "name": "Preview on hover",
+          "args": "\"Preview on hover\", true)"
+        },
+        {
+          "type": "Num",
+          "name": "Preview scale",
+          "args": "\"Preview scale\", 1.0, 0.5, 2.0)"
+        }
+      ],
+      "lines": 22,
+      "registered": true,
+      "suites": [
+        "Auto"
+      ]
+    },
+    {
+      "class": "SilentHome",
+      "path": "src/main/java/dev/noxclient/module/donutsmp/SilentHome.java",
+      "name": "SilentHome",
+      "desc": "Reset a home quietly (delhome+sethome)",
+      "cat": "DONUTSMP",
+      "premium": false,
+      "risky": false,
+      "settings": [
+        {
+          "type": "Num",
+          "name": "Home slot",
+          "args": "\"Home slot\", 1, 1, 10)"
+        }
+      ],
+      "lines": 25,
+      "registered": false,
+      "suites": [
+        "Auto"
+      ]
+    },
+    {
+      "class": "SoundFind",
+      "path": "src/main/java/dev/noxclient/module/donutsmp/SoundFind.java",
+      "name": "SoundFind",
+      "desc": "Marks storage/redstone events in tracked chunks \u2014 even 60+ blocks below",
+      "cat": "DONUTSMP",
+      "premium": false,
+      "risky": false,
+      "settings": [
+        {
+          "type": "Bool",
+          "name": "Chat notify",
+          "args": "\"Chat notify\", true)"
+        },
+        {
+          "type": "Num",
+          "name": "Marker TTL s",
+          "args": "\"Marker TTL s\", 300, 30, 1800)"
+        }
+      ],
+      "lines": 415,
+      "registered": true,
+      "suites": []
+    },
+    {
+      "class": "SpawnerProtect",
+      "path": "src/main/java/dev/noxclient/module/donutsmp/SpawnerProtect.java",
+      "name": "SpawnerProtect",
+      "desc": "Enemy nearby \u2192 mines all spawners, stashes them, optional logout",
+      "cat": "DONUTSMP",
+      "premium": false,
+      "risky": false,
+      "settings": [
+        {
+          "type": "Num",
+          "name": "Spawner radius",
+          "args": "\"Spawner radius\", 5, 3, 12)"
+        }
+      ],
+      "lines": 255,
+      "registered": true,
+      "suites": [
+        "Grind"
+      ]
+    },
+    {
+      "class": "StaffLive",
+      "path": "src/main/java/dev/noxclient/module/donutsmp/StaffLive.java",
+      "name": "StaffLive",
+      "desc": "Shows which staff are online",
+      "cat": "DONUTSMP",
+      "premium": false,
+      "risky": false,
+      "settings": [
+        {
+          "type": "Bool",
+          "name": "Panel",
+          "args": "\"Panel\", true)"
+        },
+        {
+          "type": "Bool",
+          "name": "Show offline",
+          "args": "\"Show offline\", false)"
+        },
+        {
+          "type": "Bool",
+          "name": "Join/leave toasts",
+          "args": "\"Join/leave toasts\", true)"
+        },
+        {
+          "type": "Bool",
+          "name": "Sound",
+          "args": "\"Sound\", true)"
+        },
+        {
+          "type": "Num",
+          "name": "Poll interval",
+          "args": "\"Poll interval\", 3, 1, 15, \"s\")"
+        }
+      ],
+      "lines": 91,
+      "registered": false,
+      "suites": [
+        "Intel"
+      ]
+    },
+    {
+      "class": "StashLogger",
+      "path": "src/main/java/dev/noxclient/module/donutsmp/StashLogger.java",
+      "name": "StashLogger",
+      "desc": "Logs found stashes to file",
+      "cat": "DONUTSMP",
+      "premium": false,
+      "risky": false,
+      "settings": [
+        {
+          "type": "Num",
+          "name": "Log interval s",
+          "args": "\"Log interval s\", 15, 5, 120)"
+        }
+      ],
+      "lines": 64,
+      "registered": true,
+      "suites": []
+    },
+    {
+      "class": "StorageESP",
+      "path": "src/main/java/dev/noxclient/module/donutsmp/StorageESP.java",
+      "name": "StorageESP",
+      "desc": "Storage blocks through walls",
+      "cat": "RENDER",
+      "premium": false,
+      "risky": false,
+      "settings": [
+        {
+          "type": "Num",
+          "name": "Radius (chunks)",
+          "args": "\"Radius (chunks)\", 6, 1, 16)"
+        },
+        {
+          "type": "Bool",
+          "name": "Chests",
+          "args": "\"Chests\", true)"
+        },
+        {
+          "type": "Bool",
+          "name": "Shulkers",
+          "args": "\"Shulkers\", true)"
+        },
+        {
+          "type": "Bool",
+          "name": "Barrels",
+          "args": "\"Barrels\", false)"
+        },
+        {
+          "type": "Bool",
+          "name": "Furnaces",
+          "args": "\"Furnaces\", false)"
+        }
+      ],
+      "lines": 137,
+      "registered": true,
+      "suites": []
+    },
+    {
+      "class": "SusChunkFinder",
+      "path": "src/main/java/dev/noxclient/module/donutsmp/SusChunkFinder.java",
+      "name": "SusChunkFinder",
+      "desc": "BaseRadar \u2014 weighted base signals",
+      "cat": "DONUTSMP",
+      "premium": false,
+      "risky": false,
+      "settings": [
+        {
+          "type": "Num",
+          "name": "Radius (chunks)",
+          "args": "\"Radius (chunks)\", 12, 2, 48)"
+        },
+        {
+          "type": "Num",
+          "name": "Rescan (s)",
+          "args": "\"Rescan (s)\", 45, 10, 300)"
+        },
+        {
+          "type": "Num",
+          "name": "Min dist from 0,0",
+          "args": "\"Min dist from 0,0\", 256, 0, 10000)"
+        },
+        {
+          "type": "Num",
+          "name": "Merge radius (ch)",
+          "args": "\"Merge radius (ch)\", 3, 0, 10)"
+        },
+        {
+          "type": "Num",
+          "name": "Settle ticks",
+          "args": "\"Settle ticks\", 40, 0, 400)"
+        },
+        {
+          "type": "Num",
+          "name": "Min score",
+          "args": "\"Min score\", 8, 1, 50)"
+        },
+        {
+          "type": "Bool",
+          "name": "Shulker instant-hit",
+          "args": "\"Shulker instant-hit\", true)"
+        },
+        {
+          "type": "Bool",
+          "name": "Crafter instant-hit",
+          "args": "\"Crafter instant-hit\", true)"
+        },
+        {
+          "type": "Bool",
+          "name": "Chat notify",
+          "args": "\"Chat notify\", true)"
+        },
+        {
+          "type": "Bool",
+          "name": "Disable on teleport",
+          "args": "\"Disable on teleport\", false)"
+        }
+      ],
+      "lines": 598,
+      "registered": true,
+      "suites": []
+    },
+    {
+      "class": "SusMap",
+      "path": "src/main/java/dev/noxclient/module/donutsmp/SusMap.java",
+      "name": "SusMap",
+      "desc": "Top-down sus chunk radar map",
+      "cat": "DONUTSMP",
+      "premium": false,
+      "risky": false,
+      "settings": [
+        {
+          "type": "Num",
+          "name": "Radius chunks",
+          "args": "\"Radius chunks\", 8, 3, 16)"
+        },
+        {
+          "type": "Num",
+          "name": "Cell px",
+          "args": "\"Cell px\", 6, 4, 10)"
+        },
+        {
+          "type": "Bool",
+          "name": "Tracers",
+          "args": "\"Tracers\", true)"
+        },
+        {
+          "type": "Bool",
+          "name": "Axis labels",
+          "args": "\"Axis labels\", false)"
+        }
+      ],
+      "lines": 17,
+      "registered": false,
+      "suites": []
+    },
+    {
+      "class": "TotemRestock",
+      "path": "src/main/java/dev/noxclient/module/donutsmp/TotemRestock.java",
+      "name": "TotemRestock",
+      "desc": "Always a totem in offhand",
+      "cat": "DONUTSMP",
+      "premium": false,
+      "risky": false,
+      "settings": [
+        {
+          "type": "Num",
+          "name": "Delay ticks",
+          "args": "\"Delay ticks\", 4, 1, 20)"
+        }
+      ],
+      "lines": 34,
+      "registered": false,
+      "suites": [
+        "Auto"
+      ]
+    },
+    {
+      "class": "TradeChecker",
+      "path": "src/main/java/dev/noxclient/module/donutsmp/TradeChecker.java",
+      "name": "TradeChecker",
+      "desc": "Reports visible menu contents and changes before you trade",
+      "cat": "DONUTSMP",
+      "premium": false,
+      "risky": false,
+      "settings": [
+        {
+          "type": "Bool",
+          "name": "Only trade GUIs",
+          "args": "\"Only trade GUIs\", true)"
+        },
+        {
+          "type": "Num",
+          "name": "Max items shown",
+          "args": "\"Max items shown\", 12, 3, 30)"
+        },
+        {
+          "type": "Bool",
+          "name": "Show totals",
+          "args": "\"Show totals\", true)"
+        }
+      ],
+      "lines": 106,
+      "registered": true,
+      "suites": [
+        "Market"
+      ]
+    },
+    {
+      "class": "VanishSense",
+      "path": "src/main/java/dev/noxclient/module/donutsmp/VanishSense.java",
+      "name": "VanishSense",
+      "desc": "Detects vanished players via door/chest/mechanism events",
+      "cat": "DONUTSMP",
+      "premium": false,
+      "risky": false,
+      "settings": [
+        {
+          "type": "Num",
+          "name": "Sensor range",
+          "args": "\"Sensor range\", 48, 16, 128)"
+        },
+        {
+          "type": "Num",
+          "name": "Hits to alert",
+          "args": "\"Hits to alert\", 2, 1, 8)"
+        },
+        {
+          "type": "Num",
+          "name": "Window (s)",
+          "args": "\"Window (s)\", 15, 5, 60)"
+        },
+        {
+          "type": "Num",
+          "name": "Alert cd (s)",
+          "args": "\"Alert cd (s)\", 60, 10, 300)"
+        }
+      ],
+      "lines": 110,
+      "registered": true,
+      "suites": [
+        "Intel"
+      ]
+    },
+    {
+      "class": "VisualRange",
+      "path": "src/main/java/dev/noxclient/module/donutsmp/VisualRange.java",
+      "name": "VisualRange",
+      "desc": "Alerts on players in range",
+      "cat": "DONUTSMP",
+      "premium": false,
+      "risky": false,
+      "settings": [
+        {
+          "type": "Bool",
+          "name": "Toast",
+          "args": "\"Toast\", true)"
+        },
+        {
+          "type": "Bool",
+          "name": "Sound",
+          "args": "\"Sound\", true)"
+        },
+        {
+          "type": "Bool",
+          "name": "Ignore friends",
+          "args": "\"Ignore friends\", false)"
+        }
+      ],
+      "lines": 39,
+      "registered": true,
+      "suites": [
+        "Intel"
+      ]
+    },
+    {
+      "class": "VoidRescue",
+      "path": "src/main/java/dev/noxclient/module/donutsmp/VoidRescue.java",
+      "name": "VoidRescue",
+      "desc": "Void/bedrock-trap escape \u2014 fires a home/rtp command ladder below Y",
+      "cat": "DONUTSMP",
+      "premium": false,
+      "risky": false,
+      "settings": [
+        {
+          "type": "Num",
+          "name": "Cmd delay (ms)",
+          "args": "\"Cmd delay (ms)\", 800, 200, 5000)"
+        }
+      ],
+      "lines": 110,
+      "registered": true,
+      "suites": [
+        "Movement"
+      ]
+    },
+    {
+      "class": "WeatherNotifier",
+      "path": "src/main/java/dev/noxclient/module/donutsmp/WeatherNotifier.java",
+      "name": "WeatherNotifier",
+      "desc": "Ping on weather changes",
+      "cat": "DONUTSMP",
+      "premium": false,
+      "risky": false,
+      "settings": [],
+      "lines": 22,
+      "registered": false,
+      "suites": [
+        "Intel"
+      ]
+    },
+    {
+      "class": "XrayRadar",
+      "path": "src/main/java/dev/noxclient/module/donutsmp/XrayRadar.java",
+      "name": "XrayRadar",
+      "desc": "Maps where anti-xray is hiding blocks",
+      "cat": "DONUTSMP",
+      "premium": false,
+      "risky": false,
+      "settings": [
+        {
+          "type": "Num",
+          "name": "Scan radius (chunks)",
+          "args": "\"Scan radius (chunks)\", 10, 2, 32)"
+        },
+        {
+          "type": "Num",
+          "name": "Fake-ore cluster min",
+          "args": "\"Fake-ore cluster min\", 3, 1, 20)"
+        },
+        {
+          "type": "Num",
+          "name": "Max scan Y",
+          "args": "\"Max scan Y\", 60, -64, 256)"
+        },
+        {
+          "type": "Bool",
+          "name": "Chat notify",
+          "args": "\"Chat notify\", true)"
+        },
+        {
+          "type": "Bool",
+          "name": "ESP marks",
+          "args": "\"ESP marks\", true)"
+        }
+      ],
+      "lines": 210,
+      "registered": true,
+      "suites": []
+    },
+    {
+      "class": "AntiAFK",
+      "path": "src/main/java/dev/noxclient/module/misc/AntiAFK.java",
+      "name": "AntiAFK",
+      "desc": "Prevents AFK kicks",
+      "cat": "MISC",
+      "premium": false,
+      "risky": false,
+      "settings": [
+        {
+          "type": "Num",
+          "name": "Interval (s)",
+          "args": "\"Interval (s)\", 20, 5, 120)"
+        },
+        {
+          "type": "Mode",
+          "name": "Action",
+          "args": "\"Action\", \"Rotate\", \"Rotate\", \"Jump\", \"Sneak\", \"Random\")"
+        },
+        {
+          "type": "Bool",
+          "name": "Only on servers",
+          "args": "\"Only on servers\", true)"
+        }
+      ],
+      "lines": 44,
+      "registered": true,
+      "suites": []
+    },
+    {
+      "class": "AntiBlind",
+      "path": "src/main/java/dev/noxclient/module/misc/AntiBlind.java",
+      "name": "AntiBlind",
+      "desc": "Clears blindness effects",
+      "cat": "MISC",
+      "premium": false,
+      "risky": false,
+      "settings": [
+        {
+          "type": "Bool",
+          "name": "Darkness too",
+          "args": "\"Darkness too\", true)"
+        },
+        {
+          "type": "Bool",
+          "name": "Nausea too",
+          "args": "\"Nausea too\", false)"
+        }
+      ],
+      "lines": 21,
+      "registered": true,
+      "suites": [
+        "Visual"
+      ]
+    },
+    {
+      "class": "AntiFire",
+      "path": "src/main/java/dev/noxclient/module/misc/AntiFire.java",
+      "name": "AntiFire",
+      "desc": "Puts out fire instantly",
+      "cat": "MISC",
+      "premium": false,
+      "risky": false,
+      "settings": [],
+      "lines": 19,
+      "registered": true,
+      "suites": [
+        "Visual"
+      ]
+    },
+    {
+      "class": "AutoLog",
+      "path": "src/main/java/dev/noxclient/module/misc/AutoLog.java",
+      "name": "AutoLog",
+      "desc": "Auto-disconnect at low HP",
+      "cat": "MISC",
+      "premium": false,
+      "risky": false,
+      "settings": [
+        {
+          "type": "Num",
+          "name": "Logout HP",
+          "args": "\"Logout HP\", 6, 2, 19)"
+        },
+        {
+          "type": "Bool",
+          "name": "Also on player <12m",
+          "args": "\"Also on player <12m\", false)"
+        },
+        {
+          "type": "Bool",
+          "name": "Ignore if totem in offhand",
+          "args": "\"Ignore if totem in offhand\", true)"
+        }
+      ],
+      "lines": 33,
+      "registered": true,
+      "suites": [
+        "Auto"
+      ]
+    },
+    {
+      "class": "AutoLogin",
+      "path": "src/main/java/dev/noxclient/module/misc/AutoLogin.java",
+      "name": "AutoLogin",
+      "desc": "Auto /login on join",
+      "cat": "MISC",
+      "premium": false,
+      "risky": false,
+      "settings": [
+        {
+          "type": "Str",
+          "name": "Password",
+          "args": "\"Password\", \"\")"
+        },
+        {
+          "type": "Num",
+          "name": "Delay s",
+          "args": "\"Delay s\", 1.5, 0, 10)"
+        }
+      ],
+      "lines": 32,
+      "registered": true,
+      "suites": [
+        "Auto"
+      ]
+    },
+    {
+      "class": "AutoTP",
+      "path": "src/main/java/dev/noxclient/module/misc/AutoTP.java",
+      "name": "AutoTP",
+      "desc": "Queued auto-teleports",
+      "cat": "DONUTSMP",
+      "premium": false,
+      "risky": false,
+      "settings": [
+        {
+          "type": "Num",
+          "name": "Interval (s)",
+          "args": "\"Interval (s)\", 6, 2, 30)"
+        }
+      ],
+      "lines": 37,
+      "registered": true,
+      "suites": [
+        "Auto"
+      ]
+    },
+    {
+      "class": "ClipMarker",
+      "path": "src/main/java/dev/noxclient/module/misc/ClipMarker.java",
+      "name": "ClipMarker",
+      "desc": "Timestamps deaths + !clip for VOD scrubbing",
+      "cat": "MISC",
+      "premium": false,
+      "risky": false,
+      "settings": [
+        {
+          "type": "Bool",
+          "name": "Mark on death",
+          "args": "\"Mark on death\", true)"
+        }
+      ],
+      "lines": 76,
+      "registered": false,
+      "suites": []
+    },
+    {
+      "class": "CoordFinder",
+      "path": "src/main/java/dev/noxclient/module/misc/CoordFinder.java",
+      "name": "CoordFinder",
+      "desc": "Extracts coords from chat/clipboard \u2192 waypoint",
+      "cat": "MISC",
+      "premium": false,
+      "risky": false,
+      "settings": [
+        {
+          "type": "Bool",
+          "name": "Watch chat",
+          "args": "\"Watch chat\", true)"
+        },
+        {
+          "type": "Bool",
+          "name": "Waypoints",
+          "args": "\"Waypoints\", true)"
+        }
+      ],
+      "lines": 79,
+      "registered": false,
+      "suites": []
+    },
+    {
+      "class": "DeathWaypoint",
+      "path": "src/main/java/dev/noxclient/module/misc/DeathWaypoint.java",
+      "name": "DeathWaypoint",
+      "desc": "Marks your death spot",
+      "cat": "MISC",
+      "premium": false,
+      "risky": false,
+      "settings": [
+        {
+          "type": "Col",
+          "name": "Marker color",
+          "args": "\"Marker color\", 0xFFFF3030)"
+        },
+        {
+          "type": "Num",
+          "name": "Clear within (m)",
+          "args": "\"Clear within (m)\", 5, 2, 20)"
+        },
+        {
+          "type": "Bool",
+          "name": "Beam column",
+          "args": "\"Beam column\", true)"
+        }
+      ],
+      "lines": 48,
+      "registered": true,
+      "suites": [
+        "HUD"
+      ]
+    },
+    {
+      "class": "DiscordNotifier",
+      "path": "src/main/java/dev/noxclient/module/misc/DiscordNotifier.java",
+      "name": "DiscordNotifier",
+      "desc": "Webhook on deaths/joins",
+      "cat": "MISC",
+      "premium": false,
+      "risky": false,
+      "settings": [
+        {
+          "type": "Str",
+          "name": "Webhook URL",
+          "args": "\"Webhook URL\", \"\")"
+        },
+        {
+          "type": "Bool",
+          "name": "Deaths",
+          "args": "\"Deaths\", true)"
+        },
+        {
+          "type": "Bool",
+          "name": "Server joins",
+          "args": "\"Server joins\", true)"
+        }
+      ],
+      "lines": 33,
+      "registered": true,
+      "suites": []
+    },
+    {
+      "class": "DiscordRPCModule",
+      "path": "src/main/java/dev/noxclient/module/misc/DiscordRPCModule.java",
+      "name": "DiscordRPC",
+      "desc": "Discord Rich Presence",
+      "cat": "MISC",
+      "premium": false,
+      "risky": false,
+      "settings": [],
+      "lines": 14,
+      "registered": true,
+      "suites": []
+    },
+    {
+      "class": "Friends",
+      "path": "src/main/java/dev/noxclient/module/misc/Friends.java",
+      "name": "Friends",
+      "desc": "Friend list for ESP/alerts",
+      "cat": "MISC",
+      "premium": false,
+      "risky": false,
+      "settings": [
+        {
+          "type": "Str",
+          "name": "Friends (csv)",
+          "args": "\"Friends (csv)\", \"\")"
+        }
+      ],
+      "lines": 34,
+      "registered": true,
+      "suites": [
+        "Social"
+      ]
+    },
+    {
+      "class": "GhostMode",
+      "path": "src/main/java/dev/noxclient/module/misc/GhostMode.java",
+      "name": "GhostMode",
+      "desc": "Instant legit profile",
+      "cat": "MISC",
+      "premium": false,
+      "risky": false,
+      "settings": [],
+      "lines": 31,
+      "registered": true,
+      "suites": []
+    },
+    {
+      "class": "Hitboxes",
+      "path": "src/main/java/dev/noxclient/module/misc/Hitboxes.java",
+      "name": "Hitboxes",
+      "desc": "Entity hitbox markers",
+      "cat": "MISC",
+      "premium": false,
+      "risky": false,
+      "settings": [
+        {
+          "type": "Num",
+          "name": "Range",
+          "args": "\"Range\", 24, 8, 64)"
+        }
+      ],
+      "lines": 35,
+      "registered": true,
+      "suites": [
+        "ESP"
+      ]
+    },
+    {
+      "class": "ModSpoofer",
+      "path": "src/main/java/dev/noxclient/module/misc/ModSpoofer.java",
+      "name": "ModSpoofer",
+      "desc": "Client fingerprint hidden (always on)",
+      "cat": "MISC",
+      "premium": false,
+      "risky": false,
+      "settings": [],
+      "lines": 27,
+      "registered": true,
+      "suites": [
+        "Security"
+      ]
+    },
+    {
+      "class": "NoHurtCam",
+      "path": "src/main/java/dev/noxclient/module/misc/NoHurtCam.java",
+      "name": "NoHurtCam",
+      "desc": "Removes hurt cam",
+      "cat": "MISC",
+      "premium": false,
+      "risky": false,
+      "settings": [
+        {
+          "type": "Bool",
+          "name": "No red flash",
+          "args": "\"No red flash\", false)"
+        }
+      ],
+      "lines": 18,
+      "registered": true,
+      "suites": [
+        "Visual"
+      ]
+    },
+    {
+      "class": "NoWeather",
+      "path": "src/main/java/dev/noxclient/module/misc/NoWeather.java",
+      "name": "NoWeather",
+      "desc": "Removes rain + thunder",
+      "cat": "MISC",
+      "premium": false,
+      "risky": false,
+      "settings": [
+        {
+          "type": "Bool",
+          "name": "Also kill thunder",
+          "args": "\"Also kill thunder\", true)"
+        }
+      ],
+      "lines": 18,
+      "registered": true,
+      "suites": [
+        "Visual"
+      ]
+    },
+    {
+      "class": "OpSec",
+      "path": "src/main/java/dev/noxclient/module/misc/OpSec.java",
+      "name": "OpSec",
+      "desc": "Hides client visuals",
+      "cat": "MISC",
+      "premium": false,
+      "risky": false,
+      "settings": [],
+      "lines": 17,
+      "registered": true,
+      "suites": [
+        "Security"
+      ]
+    },
+    {
+      "class": "Panic",
+      "path": "src/main/java/dev/noxclient/module/misc/Panic.java",
+      "name": "Panic",
+      "desc": "Disables all modules instantly",
+      "cat": "MISC",
+      "premium": false,
+      "risky": false,
+      "settings": [
+        {
+          "type": "Str",
+          "name": "Keep",
+          "args": "\"Keep\", \"AntiAFK,StaffNotifier\")"
+        },
+        {
+          "type": "Bool",
+          "name": "Close NOX window",
+          "args": "\"Close NOX window\", true)"
+        },
+        {
+          "type": "Bool",
+          "name": "Toast",
+          "args": "\"Toast\", true)"
+        },
+        {
+          "type": "Bool",
+          "name": "Profile swap",
+          "args": "\"Profile swap\", true)"
+        }
+      ],
+      "lines": 84,
+      "registered": true,
+      "suites": [
+        "Security"
+      ]
+    },
+    {
+      "class": "ReplayMod",
+      "path": "src/main/java/dev/noxclient/module/misc/ReplayMod.java",
+      "name": "Replay",
+      "desc": "Records .donutreplay (entities/events) 10min buffer",
+      "cat": "MISC",
+      "premium": false,
+      "risky": false,
+      "settings": [
+        {
+          "type": "Bool",
+          "name": "Record",
+          "args": "\"Record\", true)"
+        },
+        {
+          "type": "Bool",
+          "name": "Autosave on death",
+          "args": "\"Autosave on death\", true)"
+        },
+        {
+          "type": "Bool",
+          "name": "Autosave on kill",
+          "args": "\"Autosave on kill\", false)"
+        }
+      ],
+      "lines": 117,
+      "registered": false,
+      "suites": []
+    },
+    {
+      "class": "SecurityAudit",
+      "path": "src/main/java/dev/noxclient/module/misc/SecurityAudit.java",
+      "name": "SecurityAudit",
+      "desc": "Self-check of hardening layers",
+      "cat": "MISC",
+      "premium": false,
+      "risky": false,
+      "settings": [],
+      "lines": 81,
+      "registered": false,
+      "suites": []
+    },
+    {
+      "class": "SelfDestruct",
+      "path": "src/main/java/dev/noxclient/module/misc/SelfDestruct.java",
+      "name": "SelfDestruct",
+      "desc": "Removes NOX from RAM and disk",
+      "cat": "MISC",
+      "premium": false,
+      "risky": false,
+      "settings": [],
+      "lines": 28,
+      "registered": true,
+      "suites": [
+        "Security"
+      ]
+    },
+    {
+      "class": "SkinChanger",
+      "path": "src/main/java/dev/noxclient/module/misc/SkinChanger.java",
+      "name": "SkinChanger",
+      "desc": "Local skin/cape from nox/skins",
+      "cat": "MISC",
+      "premium": false,
+      "risky": false,
+      "settings": [
+        {
+          "type": "Bool",
+          "name": "Apply to others",
+          "args": "\"Apply to others\", false)"
+        }
+      ],
+      "lines": 61,
+      "registered": false,
+      "suites": []
+    },
+    {
+      "class": "StaffNotifier",
+      "path": "src/main/java/dev/noxclient/module/misc/StaffNotifier.java",
+      "name": "StaffNotifier",
+      "desc": "Alerts when staff are online",
+      "cat": "DONUTSMP",
+      "premium": false,
+      "risky": false,
+      "settings": [
+        {
+          "type": "Bool",
+          "name": "Quiet (no sound)",
+          "args": "\"Quiet (no sound)\", false)"
+        }
+      ],
+      "lines": 142,
+      "registered": true,
+      "suites": []
+    },
+    {
+      "class": "StreamerMode",
+      "path": "src/main/java/dev/noxclient/module/misc/StreamerMode.java",
+      "name": "StreamerMode",
+      "desc": "Masks identity on stream",
+      "cat": "MISC",
+      "premium": false,
+      "risky": false,
+      "settings": [
+        {
+          "type": "Bool",
+          "name": "Hide name",
+          "args": "\"Hide name\", true)"
+        },
+        {
+          "type": "Bool",
+          "name": "All player names",
+          "args": "\"All player names\", false)"
+        },
+        {
+          "type": "Str",
+          "name": "Fake name",
+          "args": "\"Fake name\", \"Steve\")"
+        },
+        {
+          "type": "Bool",
+          "name": "Hide coords",
+          "args": "\"Hide coords\", true)"
+        },
+        {
+          "type": "Bool",
+          "name": "Hide server IP",
+          "args": "\"Hide server IP\", true)"
+        },
+        {
+          "type": "Bool",
+          "name": "Hide skin",
+          "args": "\"Hide skin\", false)"
+        }
+      ],
+      "lines": 43,
+      "registered": true,
+      "suites": [
+        "Security"
+      ]
+    },
+    {
+      "class": "TamperWarner",
+      "path": "src/main/java/dev/noxclient/module/misc/TamperWarner.java",
+      "name": "TamperWarner",
+      "desc": "Integrity + injection monitor",
+      "cat": "MISC",
+      "premium": false,
+      "risky": false,
+      "settings": [],
+      "lines": 96,
+      "registered": true,
+      "suites": [
+        "Security"
+      ]
+    },
+    {
+      "class": "TimeChanger",
+      "path": "src/main/java/dev/noxclient/module/misc/TimeChanger.java",
+      "name": "TimeChanger",
+      "desc": "Client-side world time",
+      "cat": "MISC",
+      "premium": false,
+      "risky": false,
+      "settings": [],
+      "lines": 24,
+      "registered": true,
+      "suites": [
+        "Visual"
+      ]
+    },
+    {
+      "class": "WaypointShare",
+      "path": "src/main/java/dev/noxclient/module/misc/WaypointShare.java",
+      "name": "WaypointShare",
+      "desc": "Share your coords",
+      "cat": "MISC",
+      "premium": false,
+      "risky": false,
+      "settings": [
+        {
+          "type": "Str",
+          "name": "Label",
+          "args": "\"Label\", \"base\")"
+        },
+        {
+          "type": "Str",
+          "name": "Webhook URL",
+          "args": "\"Webhook URL\", \"\")"
+        },
+        {
+          "type": "Bool",
+          "name": "To clipboard",
+          "args": "\"To clipboard\", true)"
+        }
+      ],
+      "lines": 49,
+      "registered": true,
+      "suites": [
+        "Social"
+      ]
+    },
+    {
+      "class": "WebUI",
+      "path": "src/main/java/dev/noxclient/module/misc/WebUI.java",
+      "name": "WebUI",
+      "desc": "Web console + REST API on localhost",
+      "cat": "MISC",
+      "premium": false,
+      "risky": false,
+      "settings": [
+        {
+          "type": "Num",
+          "name": "Port",
+          "args": "\"Port\", 7331, 1024, 65535)"
+        }
+      ],
+      "lines": 36,
+      "registered": true,
+      "suites": [
+        "Misc"
+      ]
+    },
+    {
+      "class": "YawLock",
+      "path": "src/main/java/dev/noxclient/module/misc/YawLock.java",
+      "name": "YawLock",
+      "desc": "Snap yaw to angles",
+      "cat": "MISC",
+      "premium": false,
+      "risky": false,
+      "settings": [
+        {
+          "type": "Num",
+          "name": "Snap",
+          "args": "\"Snap\", 45, 15, 90)"
+        }
+      ],
+      "lines": 18,
+      "registered": true,
+      "suites": [
+        "Movement"
+      ]
+    },
+    {
+      "class": "AntiVoid",
+      "path": "src/main/java/dev/noxclient/module/movement/AntiVoid.java",
+      "name": "AntiVoid",
+      "desc": "Rescues you from the void",
+      "cat": "MOVEMENT",
+      "premium": false,
+      "risky": true,
+      "settings": [
+        {
+          "type": "Num",
+          "name": "Min Y",
+          "args": "\"Min Y\", -64, -64, 60)"
+        }
+      ],
+      "lines": 40,
+      "registered": true,
+      "suites": [
+        "Movement"
+      ]
+    },
+    {
+      "class": "AutoMLG",
+      "path": "src/main/java/dev/noxclient/module/movement/AutoMLG.java",
+      "name": "AutoMLG",
+      "desc": "Water clutch on falls",
+      "cat": "MOVEMENT",
+      "premium": false,
+      "risky": false,
+      "settings": [
+        {
+          "type": "Num",
+          "name": "Min fall",
+          "args": "\"Min fall\", 4, 3, 10)"
+        },
+        {
+          "type": "Bool",
+          "name": "Look down",
+          "args": "\"Look down\", true)"
+        }
+      ],
+      "lines": 54,
+      "registered": true,
+      "suites": [
+        "Movement"
+      ]
+    },
+    {
+      "class": "AutoRocket",
+      "path": "src/main/java/dev/noxclient/module/movement/AutoRocket.java",
+      "name": "AutoRocket",
+      "desc": "Elytra boost rockets",
+      "cat": "MOVEMENT",
+      "premium": false,
+      "risky": false,
+      "settings": [
+        {
+          "type": "Num",
+          "name": "Rockets/s",
+          "args": "\"Rockets/s\", 1.5, 0.5, 5)"
+        },
+        {
+          "type": "Bool",
+          "name": "Only while gliding",
+          "args": "\"Only while gliding\", true)"
+        },
+        {
+          "type": "Num",
+          "name": "Min speed",
+          "args": "\"Min speed\", 0.8, 0, 3)"
+        }
+      ],
+      "lines": 34,
+      "registered": true,
+      "suites": [
+        "Movement"
+      ]
+    },
+    {
+      "class": "AutoSprint",
+      "path": "src/main/java/dev/noxclient/module/movement/AutoSprint.java",
+      "name": "AutoSprint",
+      "desc": "Always sprint",
+      "cat": "MOVEMENT",
+      "premium": false,
+      "risky": false,
+      "settings": [
+        {
+          "type": "Bool",
+          "name": "Only forward",
+          "args": "\"Only forward\", false)"
+        }
+      ],
+      "lines": 19,
+      "registered": true,
+      "suites": [
+        "Movement"
+      ]
+    },
+    {
+      "class": "AutoWalk",
+      "path": "src/main/java/dev/noxclient/module/movement/AutoWalk.java",
+      "name": "AutoWalk",
+      "desc": "Walks forward for you",
+      "cat": "MOVEMENT",
+      "premium": false,
+      "risky": false,
+      "settings": [
+        {
+          "type": "Bool",
+          "name": "Sprint",
+          "args": "\"Sprint\", true)"
+        },
+        {
+          "type": "Bool",
+          "name": "Auto jump",
+          "args": "\"Auto jump\", false)"
+        }
+      ],
+      "lines": 24,
+      "registered": true,
+      "suites": [
+        "Movement"
+      ]
+    },
+    {
+      "class": "BunnyHop",
+      "path": "src/main/java/dev/noxclient/module/movement/BunnyHop.java",
+      "name": "BunnyHop",
+      "desc": "Auto-jump while moving",
+      "cat": "MOVEMENT",
+      "premium": false,
+      "risky": false,
+      "settings": [
+        {
+          "type": "Bool",
+          "name": "Only while sprinting",
+          "args": "\"Only while sprinting\", true)"
+        },
+        {
+          "type": "Bool",
+          "name": "Only moving forward",
+          "args": "\"Only moving forward\", true)"
+        }
+      ],
+      "lines": 20,
+      "registered": true,
+      "suites": [
+        "Movement"
+      ]
+    },
+    {
+      "class": "ElytraGlide",
+      "path": "src/main/java/dev/noxclient/module/movement/ElytraGlide.java",
+      "name": "ElytraGlide",
+      "desc": "Smooth elytra control + swap",
+      "cat": "MOVEMENT",
+      "premium": false,
+      "risky": false,
+      "settings": [
+        {
+          "type": "Num",
+          "name": "Glide pitch",
+          "args": "\"Glide pitch\", -3, -30, 30)"
+        },
+        {
+          "type": "Bool",
+          "name": "Auto equip elytra",
+          "args": "\"Auto equip elytra\", true)"
+        }
+      ],
+      "lines": 76,
+      "registered": true,
+      "suites": [
+        "Movement"
+      ]
+    },
+    {
+      "class": "FastLadder",
+      "path": "src/main/java/dev/noxclient/module/movement/FastLadder.java",
+      "name": "FastLadder",
+      "desc": "Climbs ladders faster",
+      "cat": "MOVEMENT",
+      "premium": false,
+      "risky": true,
+      "settings": [
+        {
+          "type": "Num",
+          "name": "Speed",
+          "args": "\"Speed\", 0.3, 0.1, 1.0)"
+        }
+      ],
+      "lines": 22,
+      "registered": true,
+      "suites": [
+        "Movement"
+      ]
+    },
+    {
+      "class": "Flight",
+      "path": "src/main/java/dev/noxclient/module/movement/Flight.java",
+      "name": "Flight",
+      "desc": "Fly",
+      "cat": "MOVEMENT",
+      "premium": false,
+      "risky": true,
+      "settings": [
+        {
+          "type": "Mode",
+          "name": "Mode",
+          "args": "\"Mode\", \"Glide\", \"Vanilla\", \"Glide\", \"Ghost\")"
+        },
+        {
+          "type": "Num",
+          "name": "Speed",
+          "args": "\"Speed\", 0.4, 0.1, 3.0)"
+        },
+        {
+          "type": "Num",
+          "name": "Glide fall",
+          "args": "\"Glide fall\", 0.04, 0.0, 0.5)"
+        },
+        {
+          "type": "Bool",
+          "name": "Disable on damage",
+          "args": "\"Disable on damage\", true)"
+        }
+      ],
+      "lines": 50,
+      "registered": true,
+      "suites": []
+    },
+    {
+      "class": "HighJump",
+      "path": "src/main/java/dev/noxclient/module/movement/HighJump.java",
+      "name": "HighJump",
+      "desc": "Jump higher",
+      "cat": "MOVEMENT",
+      "premium": false,
+      "risky": true,
+      "settings": [
+        {
+          "type": "Num",
+          "name": "Boost",
+          "args": "\"Boost\", 0.4, 0.1, 1.5)"
+        }
+      ],
+      "lines": 25,
+      "registered": true,
+      "suites": [
+        "Movement"
+      ]
+    },
+    {
+      "class": "InventoryMove",
+      "path": "src/main/java/dev/noxclient/module/movement/InventoryMove.java",
+      "name": "InventoryMove",
+      "desc": "Move with screens open",
+      "cat": "MOVEMENT",
+      "premium": false,
+      "risky": true,
+      "settings": [],
+      "lines": 33,
+      "registered": true,
+      "suites": [
+        "Movement"
+      ]
+    },
+    {
+      "class": "NoFall",
+      "path": "src/main/java/dev/noxclient/module/movement/NoFall.java",
+      "name": "NoFall",
+      "desc": "Prevents fall damage (Packet mode may kick on strict AC)",
+      "cat": "MOVEMENT",
+      "premium": false,
+      "risky": true,
+      "settings": [
+        {
+          "type": "Mode",
+          "name": "Mode",
+          "args": "\"Mode\", \"Packet\", \"Packet\", \"Reset\")"
+        },
+        {
+          "type": "Num",
+          "name": "Min fall blocks",
+          "args": "\"Min fall blocks\", 3, 2, 20)"
+        }
+      ],
+      "lines": 42,
+      "registered": true,
+      "suites": [
+        "Movement"
+      ]
+    },
+    {
+      "class": "NoSlow",
+      "path": "src/main/java/dev/noxclient/module/movement/NoSlow.java",
+      "name": "NoSlow",
+      "desc": "No item/web slowdown",
+      "cat": "MOVEMENT",
+      "premium": false,
+      "risky": true,
+      "settings": [
+        {
+          "type": "Num",
+          "name": "Speed factor",
+          "args": "\"Speed factor\", 1.0, 0.3, 1.0)"
+        }
+      ],
+      "lines": 24,
+      "registered": true,
+      "suites": [
+        "Movement"
+      ]
+    },
+    {
+      "class": "RiptideDash",
+      "path": "src/main/java/dev/noxclient/module/movement/RiptideDash.java",
+      "name": "RiptideDash",
+      "desc": "Auto riptide dashes \u2014 server-authoritative velocity",
+      "cat": "MOVEMENT",
+      "premium": false,
+      "risky": false,
+      "settings": [
+        {
+          "type": "Num",
+          "name": "Charge ticks",
+          "args": "\"Charge ticks\", 10, 9, 20)"
+        }
+      ],
+      "lines": 90,
+      "registered": false,
+      "suites": [
+        "Movement"
+      ]
+    },
+    {
+      "class": "SafeWalk",
+      "path": "src/main/java/dev/noxclient/module/movement/SafeWalk.java",
+      "name": "SafeWalk",
+      "desc": "Sneaks at block edges",
+      "cat": "MOVEMENT",
+      "premium": false,
+      "risky": false,
+      "settings": [
+        {
+          "type": "Bool",
+          "name": "Sneak only at edge",
+          "args": "\"Sneak only at edge\", true)"
+        }
+      ],
+      "lines": 32,
+      "registered": true,
+      "suites": [
+        "Movement"
+      ]
+    },
+    {
+      "class": "Scaffold",
+      "path": "src/main/java/dev/noxclient/module/movement/Scaffold.java",
+      "name": "Scaffold",
+      "desc": "Bridges under your feet",
+      "cat": "MOVEMENT",
+      "premium": false,
+      "risky": true,
+      "settings": [
+        {
+          "type": "Num",
+          "name": "CPS",
+          "args": "\"CPS\", 8, 1, 20)"
+        },
+        {
+          "type": "Bool",
+          "name": "Tower on jump",
+          "args": "\"Tower on jump\", true)"
+        },
+        {
+          "type": "Bool",
+          "name": "Stay at Y",
+          "args": "\"Stay at Y\", false)"
+        },
+        {
+          "type": "Bool",
+          "name": "Down on sneak",
+          "args": "\"Down on sneak\", false)"
+        }
+      ],
+      "lines": 96,
+      "registered": true,
+      "suites": [
+        "Movement"
+      ]
+    },
+    {
+      "class": "Sneak",
+      "path": "src/main/java/dev/noxclient/module/movement/Sneak.java",
+      "name": "Sneak",
+      "desc": "Holds shift for you",
+      "cat": "MOVEMENT",
+      "premium": false,
+      "risky": false,
+      "settings": [
+        {
+          "type": "Bool",
+          "name": "Legit (no sprint reset)",
+          "args": "\"Legit (no sprint reset)\", true)"
+        }
+      ],
+      "lines": 18,
+      "registered": true,
+      "suites": [
+        "Movement"
+      ]
+    },
+    {
+      "class": "Speed",
+      "path": "src/main/java/dev/noxclient/module/movement/Speed.java",
+      "name": "Speed",
+      "desc": "Move faster",
+      "cat": "MOVEMENT",
+      "premium": false,
+      "risky": true,
+      "settings": [
+        {
+          "type": "Mode",
+          "name": "Mode",
+          "args": "\"Mode\", \"Legit\", \"Legit\", \"Strafe\", \"BHop\")"
+        },
+        {
+          "type": "Num",
+          "name": "Multiplier",
+          "args": "\"Multiplier\", 1.08, 1.0, 2.0, \"Speed multiplier on top of vanilla\")"
+        }
+      ],
+      "lines": 44,
+      "registered": true,
+      "suites": [
+        "Movement"
+      ]
+    },
+    {
+      "class": "StepAssist",
+      "path": "src/main/java/dev/noxclient/module/movement/StepAssist.java",
+      "name": "StepAssist",
+      "desc": "Auto-jump at ledges",
+      "cat": "MOVEMENT",
+      "premium": false,
+      "risky": false,
+      "settings": [
+        {
+          "type": "Bool",
+          "name": "Only sprinting",
+          "args": "\"Only sprinting\", true)"
+        }
+      ],
+      "lines": 26,
+      "registered": true,
+      "suites": [
+        "Movement"
+      ]
+    },
+    {
+      "class": "Animations",
+      "path": "src/main/java/dev/noxclient/module/render/Animations.java",
+      "name": "Animations",
+      "desc": "Procedural poses, hands and secondary motion",
+      "cat": "RENDER",
+      "premium": false,
+      "risky": false,
+      "settings": [
+        {
+          "type": "Bool",
+          "name": "Camera roll",
+          "args": "\"Camera roll\", false)"
+        },
+        {
+          "type": "Bool",
+          "name": "Camera breathing",
+          "args": "\"Camera breathing\", false)"
+        },
+        {
+          "type": "Bool",
+          "name": "Camera landing",
+          "args": "\"Camera landing\", false)"
+        },
+        {
+          "type": "Num",
+          "name": "Camera intensity",
+          "args": "\"Camera intensity\", .3, 0, 1)"
+        },
+        {
+          "type": "Num",
+          "name": "Spring stiffness",
+          "args": "\"Spring stiffness\", 100, 10, 300)"
+        },
+        {
+          "type": "Num",
+          "name": "Spring damping ratio",
+          "args": "\"Spring damping ratio\", .9, .5, 2)"
+        },
+        {
+          "type": "Num",
+          "name": "Animation distance",
+          "args": "\"Animation distance\", 32, 8, 64)"
+        },
+        {
+          "type": "Num",
+          "name": " intensity",
+          "args": "name + \" intensity\", intensity, 0, 1))"
+        }
+      ],
+      "lines": 38,
+      "registered": true,
+      "suites": [
+        "Visual"
+      ]
+    },
+    {
+      "class": "AntiAim",
+      "path": "src/main/java/dev/noxclient/module/render/AntiAim.java",
+      "name": "AntiAim",
+      "desc": "Spinning head",
+      "cat": "RENDER",
+      "premium": false,
+      "risky": true,
+      "settings": [
+        {
+          "type": "Num",
+          "name": "Speed",
+          "args": "\"Speed\", 45, 10, 180)"
+        }
+      ],
+      "lines": 29,
+      "registered": true,
+      "suites": [
+        "Visual"
+      ]
+    },
+    {
+      "class": "BlockInfo",
+      "path": "src/main/java/dev/noxclient/module/render/BlockInfo.java",
+      "name": "BlockInfo",
+      "desc": "Highlights looked-at block",
+      "cat": "RENDER",
+      "premium": false,
+      "risky": false,
+      "settings": [
+        {
+          "type": "Bool",
+          "name": "Highlight",
+          "args": "\"Highlight\", true)"
+        },
+        {
+          "type": "Bool",
+          "name": "Log looked-at block",
+          "args": "\"Log looked-at block\", false)"
+        }
+      ],
+      "lines": 33,
+      "registered": true,
+      "suites": [
+        "ESP"
+      ]
+    },
+    {
+      "class": "Breadcrumbs",
+      "path": "src/main/java/dev/noxclient/module/render/Breadcrumbs.java",
+      "name": "Breadcrumbs",
+      "desc": "Shows your recent route on foot or in flight",
+      "cat": "RENDER",
+      "premium": false,
+      "risky": false,
+      "settings": [
+        {
+          "type": "Num",
+          "name": "Max points",
+          "args": "\"Max points\", 200, 50, 1000)"
+        },
+        {
+          "type": "Num",
+          "name": "Spacing",
+          "args": "\"Spacing\", 3, 1, 10)"
+        },
+        {
+          "type": "Num",
+          "name": "Draw distance",
+          "args": "\"Draw distance\", 96, 16, 256)"
+        }
+      ],
+      "lines": 108,
+      "registered": true,
+      "suites": [
+        "ESP"
+      ]
+    },
+    {
+      "class": "ChatTriggers",
+      "path": "src/main/java/dev/noxclient/module/render/ChatTriggers.java",
+      "name": "ChatTriggers",
+      "desc": "Twitch chat runs whitelisted client commands",
+      "cat": "RENDER",
+      "premium": false,
+      "risky": false,
+      "settings": [
+        {
+          "type": "Num",
+          "name": "User cooldown (s)",
+          "args": "\"User cooldown (s)\", 15, 3, 120)"
+        }
+      ],
+      "lines": 90,
+      "registered": false,
+      "suites": []
+    },
+    {
+      "class": "ChunkBorders",
+      "path": "src/main/java/dev/noxclient/module/render/ChunkBorders.java",
+      "name": "ChunkBorders",
+      "desc": "Marks chunk corners",
+      "cat": "RENDER",
+      "premium": false,
+      "risky": false,
+      "settings": [
+        {
+          "type": "Num",
+          "name": "Chunk radius",
+          "args": "\"Chunk radius\", 0, 0, 2)"
+        },
+        {
+          "type": "Num",
+          "name": "Density",
+          "args": "\"Density\", 4, 2, 8)"
+        }
+      ],
+      "lines": 39,
+      "registered": true,
+      "suites": [
+        "ESP"
+      ]
+    },
+    {
+      "class": "Cosmetics",
+      "path": "src/main/java/dev/noxclient/module/render/Cosmetics.java",
+      "name": "Cosmetics",
+      "desc": "Trails & capes (client-side)",
+      "cat": "RENDER",
+      "premium": false,
+      "risky": false,
+      "settings": [
+        {
+          "type": "Num",
+          "name": "Density",
+          "args": "\"Density\", 1, 1, 5)"
+        },
+        {
+          "type": "Bool",
+          "name": "Burst on jump",
+          "args": "\"Burst on jump\", true)"
+        },
+        {
+          "type": "Bool",
+          "name": "NOX cape",
+          "args": "\"NOX cape\", true, \"Your cape \u2014 shop styles or custom PNG\")"
+        },
+        {
+          "type": "Num",
+          "name": "Cape wind",
+          "args": "\"Cape wind\", 0.6, 0.0, 2.0)"
+        },
+        {
+          "type": "Num",
+          "name": "Cape flex",
+          "args": "\"Cape flex\", 1.0, 0.3, 2.0)"
+        },
+        {
+          "type": "Str",
+          "name": "Cape file",
+          "args": "\"Cape file\", \"\")"
+        },
+        {
+          "type": "Str",
+          "name": "Cape URL",
+          "args": "\"Cape URL\", \"\", \"Remote PNG \u2014 async load, disk-cached\")"
+        },
+        {
+          "type": "Num",
+          "name": "Cape distance",
+          "args": "\"Cape distance\", 32, 8, 64, \"Max render/sim distance for capes\")"
+        },
+        {
+          "type": "Num",
+          "name": "Pet size",
+          "args": "\"Pet size\", 0.9, 0.4, 2.0)"
+        },
+        {
+          "type": "Num",
+          "name": "Hat size",
+          "args": "\"Hat size\", 1.0, 0.5, 2.0)"
+        },
+        {
+          "type": "Num",
+          "name": "Hat height",
+          "args": "\"Hat height\", -8.5, -14, 0)"
+        },
+        {
+          "type": "Num",
+          "name": "Aura size",
+          "args": "\"Aura size\", 1.0, 0.4, 2.5)"
+        },
+        {
+          "type": "Num",
+          "name": "Aura spin",
+          "args": "\"Aura spin\", 0.8, 0.0, 4.0)"
+        },
+        {
+          "type": "Num",
+          "name": "Aura alpha",
+          "args": "\"Aura alpha\", 0.55, 0.1, 1.0)"
+        }
+      ],
+      "lines": 403,
+      "registered": true,
+      "suites": [
+        "Visual"
+      ]
+    },
+    {
+      "class": "CustomSky",
+      "path": "src/main/java/dev/noxclient/module/render/CustomSky.java",
+      "name": "CustomSky",
+      "desc": "Custom + shader skies",
+      "cat": "RENDER",
+      "premium": false,
+      "risky": false,
+      "settings": [
+        {
+          "type": "Num",
+          "name": "Star density",
+          "args": "\"Star density\", 1.2, 0, 2)"
+        },
+        {
+          "type": "Num",
+          "name": "Nebula/Aurora",
+          "args": "\"Nebula/Aurora\", 1.0, 0, 2)"
+        },
+        {
+          "type": "Num",
+          "name": "Galaxy band",
+          "args": "\"Galaxy band\", 1.0, 0, 2)"
+        },
+        {
+          "type": "Num",
+          "name": "Exposure",
+          "args": "\"Exposure\", 1.0, 0.2, 3)"
+        },
+        {
+          "type": "Num",
+          "name": "Custom R",
+          "args": "\"Custom R\", 0.5, 0, 1)"
+        },
+        {
+          "type": "Num",
+          "name": "Custom G",
+          "args": "\"Custom G\", 0.1, 0, 1)"
+        },
+        {
+          "type": "Num",
+          "name": "Custom B",
+          "args": "\"Custom B\", 0.8, 0, 1)"
+        }
+      ],
+      "lines": 76,
+      "registered": true,
+      "suites": [
+        "Media"
+      ]
+    },
+    {
+      "class": "ESP",
+      "path": "src/main/java/dev/noxclient/module/render/ESP.java",
+      "name": "ESP",
+      "desc": "See entities through walls",
+      "cat": "RENDER",
+      "premium": false,
+      "risky": false,
+      "settings": [
+        {
+          "type": "Bool",
+          "name": "Players",
+          "args": "\"Players\", true, \"Draw boxes around other players\")"
+        },
+        {
+          "type": "Bool",
+          "name": "Mobs",
+          "args": "\"Mobs\", false)"
+        },
+        {
+          "type": "Bool",
+          "name": "HostileOnly",
+          "args": "\"HostileOnly\", true, \"Skip passive mobs \u2014 only hostiles marked\")"
+        },
+        {
+          "type": "Bool",
+          "name": "Items",
+          "args": "\"Items\", false)"
+        },
+        {
+          "type": "Col",
+          "name": "Color",
+          "args": "\"Color\", 0x66FF4040)"
+        }
+      ],
+      "lines": 27,
+      "registered": true,
+      "suites": []
+    },
+    {
+      "class": "Freecam",
+      "path": "src/main/java/dev/noxclient/module/render/Freecam.java",
+      "name": "Freecam",
+      "desc": "Detached camera",
+      "cat": "RENDER",
+      "premium": false,
+      "risky": false,
+      "settings": [
+        {
+          "type": "Num",
+          "name": "Speed",
+          "args": "\"Speed\", 1.0, 0.2, 5.0)"
+        }
+      ],
+      "lines": 53,
+      "registered": true,
+      "suites": [
+        "ESP"
+      ]
+    },
+    {
+      "class": "Fullbright",
+      "path": "src/main/java/dev/noxclient/module/render/Fullbright.java",
+      "name": "Fullbright",
+      "desc": "Max brightness",
+      "cat": "RENDER",
+      "premium": false,
+      "risky": false,
+      "settings": [
+        {
+          "type": "Num",
+          "name": "Brightness %",
+          "args": "\"Brightness %\", 100, 10, 100)"
+        },
+        {
+          "type": "Bool",
+          "name": "Fade in",
+          "args": "\"Fade in\", true)"
+        }
+      ],
+      "lines": 24,
+      "registered": true,
+      "suites": []
+    },
+    {
+      "class": "HudWidgets",
+      "path": "src/main/java/dev/noxclient/module/render/HudWidgets.java",
+      "name": "HudWidgets",
+      "desc": "NOX HUD widgets",
+      "cat": "RENDER",
+      "premium": false,
+      "risky": false,
+      "settings": [
+        {
+          "type": "Bool",
+          "name": "Watermark",
+          "args": "\"Watermark\", true)"
+        },
+        {
+          "type": "Bool",
+          "name": "Module list",
+          "args": "\"Module list\", true, \"Enabled modules \u2014 slides in/out with easing\")"
+        },
+        {
+          "type": "Bool",
+          "name": "Coords",
+          "args": "\"Coords\", true)"
+        },
+        {
+          "type": "Bool",
+          "name": "FPS",
+          "args": "\"FPS\", false)"
+        },
+        {
+          "type": "Bool",
+          "name": "Ping",
+          "args": "\"Ping\", false)"
+        },
+        {
+          "type": "Bool",
+          "name": "Armor",
+          "args": "\"Armor\", true)"
+        },
+        {
+          "type": "Bool",
+          "name": "Totem counter",
+          "args": "\"Totem counter\", true)"
+        },
+        {
+          "type": "Bool",
+          "name": "Nether coords",
+          "args": "\"Nether coords\", true)"
+        },
+        {
+          "type": "Bool",
+          "name": "Facing",
+          "args": "\"Facing\", true)"
+        },
+        {
+          "type": "Bool",
+          "name": "Speed (bps)",
+          "args": "\"Speed (bps)\", false)"
+        },
+        {
+          "type": "Bool",
+          "name": "Potion effects",
+          "args": "\"Potion effects\", false)"
+        },
+        {
+          "type": "Bool",
+          "name": "Server TPS",
+          "args": "\"Server TPS\", false)"
+        },
+        {
+          "type": "Bool",
+          "name": "Session time",
+          "args": "\"Session time\", false)"
+        },
+        {
+          "type": "Bool",
+          "name": "Clock",
+          "args": "\"Clock\", false, \"System time on the HUD\")"
+        },
+        {
+          "type": "Bool",
+          "name": "Keystrokes",
+          "args": "\"Keystrokes\", false, \"WASD + mouse CPS cluster\")"
+        },
+        {
+          "type": "Bool",
+          "name": "FPS graph",
+          "args": "\"FPS graph\", false, \"Rolling framerate sparkline\")"
+        },
+        {
+          "type": "Bool",
+          "name": "Compass",
+          "args": "\"Compass\", true, \"Cardinal direction bar at the top\")"
+        }
+      ],
+      "lines": 55,
+      "registered": true,
+      "suites": []
+    },
+    {
+      "class": "Interface",
+      "path": "src/main/java/dev/noxclient/module/render/Interface.java",
+      "name": "Interface",
+      "desc": "Customize the whole NOX GUI",
+      "cat": "RENDER",
+      "premium": false,
+      "risky": false,
+      "settings": [
+        {
+          "type": "Col",
+          "name": "Window accent",
+          "args": "\"Window accent\", 0xFF7A2BE2)"
+        },
+        {
+          "type": "Col",
+          "name": "Card accent",
+          "args": "\"Card accent\", 0xFF7A2BE2)"
+        },
+        {
+          "type": "Col",
+          "name": "Window",
+          "args": "\"Window\", 0xFF141821)"
+        },
+        {
+          "type": "Col",
+          "name": "Card top",
+          "args": "\"Card top\", 0xFF1C222E)"
+        },
+        {
+          "type": "Col",
+          "name": "Card bottom",
+          "args": "\"Card bottom\", 0xFF161B26)"
+        },
+        {
+          "type": "Col",
+          "name": "Header",
+          "args": "\"Header\", 0xFF10141C)"
+        },
+        {
+          "type": "Col",
+          "name": "Backdrop",
+          "args": "\"Backdrop\", 0xEE0D0F14)"
+        },
+        {
+          "type": "Col",
+          "name": "Text",
+          "args": "\"Text\", 0xFFE8E8F0)"
+        },
+        {
+          "type": "Num",
+          "name": "Corner radius",
+          "args": "\"Corner radius\", 12, 0, 24)"
+        },
+        {
+          "type": "Num",
+          "name": "HUD scale",
+          "args": "\"HUD scale\", 1.0, 0.5, 2.0)"
+        },
+        {
+          "type": "Bool",
+          "name": "Reduced motion",
+          "args": "\"Reduced motion\", false)"
+        },
+        {
+          "type": "Bool",
+          "name": "Large text",
+          "args": "\"Large text\", false)"
+        }
+      ],
+      "lines": 152,
+      "registered": true,
+      "suites": []
+    },
+    {
+      "class": "KillEffects",
+      "path": "src/main/java/dev/noxclient/module/render/KillEffects.java",
+      "name": "KillEffects",
+      "desc": "Particles on nearby kills",
+      "cat": "RENDER",
+      "premium": false,
+      "risky": false,
+      "settings": [
+        {
+          "type": "Bool",
+          "name": "Sound",
+          "args": "\"Sound\", true)"
+        }
+      ],
+      "lines": 121,
+      "registered": true,
+      "suites": [
+        "Visual"
+      ]
+    },
+    {
+      "class": "LyricsSky",
+      "path": "src/main/java/dev/noxclient/module/render/LyricsSky.java",
+      "name": "LyricsSky",
+      "desc": "Synced lyrics over the sky",
+      "cat": "RENDER",
+      "premium": false,
+      "risky": false,
+      "settings": [
+        {
+          "type": "Bool",
+          "name": "In-game strip",
+          "args": "\"In-game strip\", true)"
+        },
+        {
+          "type": "Bool",
+          "name": "On title sky",
+          "args": "\"On title sky\", true)"
+        },
+        {
+          "type": "Num",
+          "name": "Sky scale",
+          "args": "\"Sky scale\", 2.2, 0.5, 6)"
+        },
+        {
+          "type": "Num",
+          "name": "Context lines",
+          "args": "\"Context lines\", 1, 0, 3)"
+        }
+      ],
+      "lines": 82,
+      "registered": true,
+      "suites": [
+        "Media"
+      ]
+    },
+    {
+      "class": "PlayerESP",
+      "path": "src/main/java/dev/noxclient/module/render/PlayerESP.java",
+      "name": "PlayerESP",
+      "desc": "Players through walls",
+      "cat": "RENDER",
+      "premium": false,
+      "risky": false,
+      "settings": [
+        {
+          "type": "Bool",
+          "name": "Box",
+          "args": "\"Box\", true)"
+        },
+        {
+          "type": "Bool",
+          "name": "Nametag",
+          "args": "\"Nametag\", true)"
+        },
+        {
+          "type": "Bool",
+          "name": "Distance",
+          "args": "\"Distance\", true)"
+        },
+        {
+          "type": "Bool",
+          "name": "Health",
+          "args": "\"Health\", true)"
+        },
+        {
+          "type": "Num",
+          "name": "Max distance",
+          "args": "\"Max distance\", 256, 32, 1024)"
+        }
+      ],
+      "lines": 16,
+      "registered": true,
+      "suites": [
+        "ESP"
+      ]
+    },
+    {
+      "class": "Scoreboard",
+      "path": "src/main/java/dev/noxclient/module/render/Scoreboard.java",
+      "name": "Scoreboard",
+      "desc": "Restyle or hide the sidebar",
+      "cat": "RENDER",
+      "premium": false,
+      "risky": false,
+      "settings": [
+        {
+          "type": "Mode",
+          "name": "Mode",
+          "args": "\"Mode\", \"Styled\", \"Vanilla\", \"Styled\", \"Hidden\")"
+        },
+        {
+          "type": "Bool",
+          "name": "Title",
+          "args": "\"Title\", true)"
+        },
+        {
+          "type": "Bool",
+          "name": "Numbers",
+          "args": "\"Numbers\", true)"
+        },
+        {
+          "type": "Num",
+          "name": "Max Lines",
+          "args": "\"Max Lines\", 15, 3, 30)"
+        }
+      ],
+      "lines": 63,
+      "registered": true,
+      "suites": [
+        "HUD"
+      ]
+    },
+    {
+      "class": "SpotifyHud",
+      "path": "src/main/java/dev/noxclient/module/render/SpotifyHud.java",
+      "name": "SpotifyHud",
+      "desc": "Spotify now-playing widget",
+      "cat": "RENDER",
+      "premium": false,
+      "risky": false,
+      "settings": [
+        {
+          "type": "Bool",
+          "name": "Progress bar",
+          "args": "\"Progress bar\", true)"
+        },
+        {
+          "type": "Bool",
+          "name": "Show when paused",
+          "args": "\"Show when paused\", true)"
+        },
+        {
+          "type": "Num",
+          "name": "X",
+          "args": "\"X\", 4, 0, 2000)"
+        },
+        {
+          "type": "Num",
+          "name": "Y",
+          "args": "\"Y\", 60, 0, 1200)"
+        }
+      ],
+      "lines": 24,
+      "registered": true,
+      "suites": []
+    },
+    {
+      "class": "StatsHud",
+      "path": "src/main/java/dev/noxclient/module/render/StatsHud.java",
+      "name": "StatsHud",
+      "desc": "Live stats panel \u2014 draggable via HUD editor",
+      "cat": "RENDER",
+      "premium": false,
+      "risky": false,
+      "settings": [
+        {
+          "type": "Bool",
+          "name": "Header",
+          "args": "\"Header\", true, \"'STATS' title bar\")"
+        },
+        {
+          "type": "Bool",
+          "name": "Kills/min",
+          "args": "\"Kills/min\", true, \"Sparkline of kills per minute\")"
+        },
+        {
+          "type": "Bool",
+          "name": "K/D ratio",
+          "args": "\"K/D ratio\", true, \"Radial K/D gauge\")"
+        },
+        {
+          "type": "Bool",
+          "name": "Money/hour",
+          "args": "\"Money/hour\", true, \"Earnings bar chart\")"
+        },
+        {
+          "type": "Bool",
+          "name": "Accent edge",
+          "args": "\"Accent edge\", true)"
+        },
+        {
+          "type": "Num",
+          "name": "Background",
+          "args": "\"Background\", 75, 0, 100)"
+        },
+        {
+          "type": "Num",
+          "name": "Spacing",
+          "args": "\"Spacing\", 4, 0, 12)"
+        }
+      ],
+      "lines": 26,
+      "registered": true,
+      "suites": [
+        "HUD"
+      ]
+    },
+    {
+      "class": "TargetHUD",
+      "path": "src/main/java/dev/noxclient/module/render/TargetHUD.java",
+      "name": "TargetHUD",
+      "desc": "Shows your current combat target",
+      "cat": "RENDER",
+      "premium": false,
+      "risky": false,
+      "settings": [
+        {
+          "type": "Num",
+          "name": "X",
+          "args": "\"X\", 300, 0, 4000)"
+        },
+        {
+          "type": "Num",
+          "name": "Y",
+          "args": "\"Y\", 160, 0, 2000)"
+        },
+        {
+          "type": "Bool",
+          "name": "Armor",
+          "args": "\"Armor\", true)"
+        },
+        {
+          "type": "Bool",
+          "name": "Players only",
+          "args": "\"Players only\", false)"
+        }
+      ],
+      "lines": 17,
+      "registered": true,
+      "suites": []
+    },
+    {
+      "class": "Tracers",
+      "path": "src/main/java/dev/noxclient/module/render/Tracers.java",
+      "name": "Tracers",
+      "desc": "Lines to entities",
+      "cat": "RENDER",
+      "premium": false,
+      "risky": false,
+      "settings": [
+        {
+          "type": "Bool",
+          "name": "Players",
+          "args": "\"Players\", true)"
+        },
+        {
+          "type": "Bool",
+          "name": "Hostiles",
+          "args": "\"Hostiles\", false)"
+        },
+        {
+          "type": "Bool",
+          "name": "Passives",
+          "args": "\"Passives\", false)"
+        },
+        {
+          "type": "Bool",
+          "name": "Items",
+          "args": "\"Items\", false)"
+        },
+        {
+          "type": "Bool",
+          "name": "Name tags",
+          "args": "\"Name tags\", false)"
+        },
+        {
+          "type": "Bool",
+          "name": "Distance fade",
+          "args": "\"Distance fade\", true)"
+        },
+        {
+          "type": "Num",
+          "name": "Max distance",
+          "args": "\"Max distance\", 256, 16, 1024)"
+        },
+        {
+          "type": "Num",
+          "name": "Width",
+          "args": "\"Width\", 1.5, 0.5, 6)"
+        },
+        {
+          "type": "Col",
+          "name": "Player color",
+          "args": "\"Player color\", 0xFFFFAA00)"
+        },
+        {
+          "type": "Col",
+          "name": "Hostile color",
+          "args": "\"Hostile color\", 0xFFFF5555)"
+        },
+        {
+          "type": "Col",
+          "name": "Passive color",
+          "args": "\"Passive color\", 0xFF5AC8FF)"
+        },
+        {
+          "type": "Col",
+          "name": "Item color",
+          "args": "\"Item color\", 0xFF55E0FF)"
+        },
+        {
+          "type": "Col",
+          "name": "Friend color",
+          "args": "\"Friend color\", 0xFF4ADE80)"
+        }
+      ],
+      "lines": 92,
+      "registered": true,
+      "suites": [
+        "ESP"
+      ]
+    },
+    {
+      "class": "TwitchChat",
+      "path": "src/main/java/dev/noxclient/module/render/TwitchChat.java",
+      "name": "TwitchChat",
+      "desc": "Twitch chat overlay",
+      "cat": "RENDER",
+      "premium": false,
+      "risky": false,
+      "settings": [
+        {
+          "type": "Str",
+          "name": "Channel",
+          "args": "\"Channel\", \"shroud\")"
+        },
+        {
+          "type": "Num",
+          "name": "Lines",
+          "args": "\"Lines\", 5, 2, 10)"
+        },
+        {
+          "type": "Bool",
+          "name": "Live indicator",
+          "args": "\"Live indicator\", true)"
+        },
+        {
+          "type": "Num",
+          "name": "X",
+          "args": "\"X\", 4, 0, 2000)"
+        },
+        {
+          "type": "Num",
+          "name": "Y",
+          "args": "\"Y\", 300, 0, 1200)"
+        }
+      ],
+      "lines": 28,
+      "registered": true,
+      "suites": [
+        "Media"
+      ]
+    },
+    {
+      "class": "Zoom",
+      "path": "src/main/java/dev/noxclient/module/render/Zoom.java",
+      "name": "Zoom",
+      "desc": "FOV zoom (hold C)",
+      "cat": "RENDER",
+      "premium": false,
+      "risky": false,
+      "settings": [
+        {
+          "type": "Num",
+          "name": "Factor",
+          "args": "\"Factor\", 4, 2, 10, \"Zoom strength \u2014 lower zooms further\")"
+        },
+        {
+          "type": "Bool",
+          "name": "Smooth cam",
+          "args": "\"Smooth cam\", true, \"Cinematic-style smoothed camera\")"
+        }
+      ],
+      "lines": 34,
+      "registered": true,
+      "suites": [
+        "ESP"
+      ]
+    }
+  ],
+  "suites": {
+    "Combat": [
+      "Triggerbot",
+      "Velocity",
+      "Criticals",
+      "WTap",
+      "SprintReset",
+      "ShieldBreak",
+      "AutoArmor",
+      "AutoGap",
+      "AutoPearl",
+      "AutoSword",
+      "AutoTotem"
+    ],
+    "Movement": [
+      "Speed",
+      "AutoSprint",
+      "AutoWalk",
+      "BunnyHop",
+      "ElytraGlide",
+      "AutoRocket",
+      "FastLadder",
+      "HighJump",
+      "InventoryMove",
+      "NoFall",
+      "NoSlow",
+      "RiptideDash",
+      "SafeWalk",
+      "Scaffold",
+      "Sneak",
+      "StepAssist",
+      "AutoMLG",
+      "AntiVoid",
+      "VoidRescue",
+      "YawLock"
+    ],
+    "Auto": [
+      "AutoEat",
+      "AutoTool",
+      "Refill",
+      "AutoTP",
+      "AutoTPAccept",
+      "AutoVoiceConfirm",
+      "AutoCommander",
+      "AutoLog",
+      "AutoLogin",
+      "RelogRefresh",
+      "ShulkerPeek",
+      "CoordSnap",
+      "ElytraSwap",
+      "KeyPearl",
+      "SilentHome",
+      "TotemRestock",
+      "AutoPilot"
+    ],
+    "Grind": [
+      "AutoFish",
+      "AutoHarvest",
+      "AutoKit",
+      "AutoRTP",
+      "AutoScout",
+      "Nuker",
+      "FastBreak",
+      "FastPlace",
+      "DigDown",
+      "FarmOptimizer",
+      "NightGrind",
+      "Routines",
+      "ElytraHunt",
+      "ChestStealer",
+      "SpawnerProtect",
+      "AutoBreed",
+      "AutoShear",
+      "InvCleaner"
+    ],
+    "Market": [
+      "AutoAuction",
+      "AutoStonks",
+      "AutoSell",
+      "SellWand",
+      "TradeChecker",
+      "FakePay"
+    ],
+    "Intel": [
+      "StaffLive",
+      "BountyTracker",
+      "VanishSense",
+      "VisualRange",
+      "DonutWheel",
+      "Alerts",
+      "SessionStats",
+      "WeatherNotifier"
+    ],
+    "ESP": [
+      "PlayerESP",
+      "Tracers",
+      "BlockInfo",
+      "ChunkBorders",
+      "Breadcrumbs",
+      "Freecam",
+      "Zoom",
+      "Hitboxes"
+    ],
+    "Visual": [
+      "Animations",
+      "AntiAim",
+      "KillEffects",
+      "Cosmetics",
+      "NoWeather",
+      "TimeChanger",
+      "NoHurtCam",
+      "AntiBlind",
+      "AntiFire"
+    ],
+    "Media": [
+      "TwitchChat",
+      "LyricsSky",
+      "CustomSky"
+    ],
+    "HUD": [
+      "StatsHud",
+      "Scoreboard",
+      "DeathWaypoint"
+    ],
+    "Social": [
+      "WaypointShare",
+      "Friends"
+    ],
+    "Security": [
+      "OpSec",
+      "Panic",
+      "SelfDestruct",
+      "TamperWarner",
+      "StreamerMode",
+      "ModSpoofer"
+    ],
+    "Misc": [
+      "WebUI"
+    ],
+    "BaseRadar": []
+  }
+}

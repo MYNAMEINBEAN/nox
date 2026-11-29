@@ -3,7 +3,7 @@ package dev.noxclient.gui;
 import dev.noxclient.NoxClient;
 import dev.noxclient.gui.theme.Theme;
 import dev.noxclient.module.Module;
-import dev.noxclient.module.render.Interface;
+import dev.noxclient.module.competitor.ThemeControl;
 import dev.noxclient.setting.Setting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -24,25 +24,16 @@ public class HudEditorScreen extends Screen {
     /** id → label, owning module name (may be null → always HudWidgets). */
     private record El(String id, String label, String module, int dw, int dh) {}
     private static final El[] ELS = {
-        new El("info",         "Info column",   "HudWidgets",   90, 44),
-        new El("arraylist",    "Module list",   "HudWidgets",   90, 52),
-        new El("compass",      "Compass",       "HudWidgets",  220, 16),
-        new El("coords",       "Coords card",   "HudWidgets",  150, 22),
-        new El("gear",         "Armor",         "HudWidgets",   92, 18),
-        new El("totems",       "Totems",        "HudWidgets",   40, 16),
-        new El("targethud",    "TargetHUD",     "TargetHUD",   148, 46),
-        new El("sessionstats", "Session stats", "SessionStats",110, 50),
-        new El("stats",        "Stats panel",   "StatsHud",    120, 70),
-        new El("spotify",      "Spotify",       "SpotifyHud",  160, 22),
-        new El("lyrics",       "Lyrics",        "LyricsSky",   200, 12),
-        new El("twitch",       "Twitch chat",   "TwitchChat",  200, 60),
-        new El("scoreboard",   "Scoreboard",    "Scoreboard",  120, 80),
-        new El("auction",      "Auction",       "Auction",     190, 44),
-        new El("basefinder",   "Base finder",   "BaseFinder",  170, 64),
-        new El("basesurvey", "Base survey", "BaseSurvey", 200, 48),
-        new El("regionmap",    "Region map",    "RegionMap",   108, 108),
-        new El("debrisfinder", "Debris",        "DebrisFinder",150, 34),
-        new El("stafflive",    "Staff live",    "StaffLive",   150, 60),
+        new El("info",         "Info column",   "ClientHud",       90, 44),
+        new El("arraylist",    "Module list",   "ClientHud",       90, 52),
+        new El("compass",      "Compass",       "ClientHud",      220, 16),
+        new El("coords",       "Coords card",   "ClientHud",      150, 22),
+        new El("gear",         "Armor",         "ClientHud",       92, 18),
+        new El("totems",       "Totems",        "ClientHud",       40, 16),
+        new El("staffwatch",   "Staff watch",   "StaffWatch",     150, 60),
+        new El("regionmap",    "Region map",    "DonutRegionMap", 108, 108),
+        new El("growthscan",   "Growth scan",   "GrowthChunkScan",170, 64),
+        new El("remoteradar",  "Remote radar",  "RemotePresenceRadar",150, 44),
     };
 
     private final Screen parent;
@@ -110,8 +101,8 @@ public class HudEditorScreen extends Screen {
         // top hint + GUI layout cycle
         Gui.text(g, font, "HUD EDITOR", 12, 12, UICustom.accent);
         Gui.text(g, font, "drag to move · right-click resets · esc saves", 88, 12, UICustom.textDim);
-        Module ifcM = NoxClient.INSTANCE.modules.get("Interface");
-        String style = ifcM instanceof Interface ifc ? ifc.clickStyle.get() : UICustom.clickStyle;
+        Module ifcM = NoxClient.INSTANCE.modules.get("ThemeControl");
+        String style = ifcM instanceof ThemeControl ifc ? ifc.clickStyle.get() : UICustom.clickStyle;
         String lbl = "GUI layout: " + style;
         int lw = Gui.width(font, lbl) + 16;
         guiX = width - lw - 12;
@@ -160,7 +151,7 @@ public class HudEditorScreen extends Screen {
             int bw1 = Gui.width(font, "↺ Reset layout") + 20;
             int bw2 = Gui.width(font, "✓ Done") + 20;
             if (ModuleCard.inside(mx, my, settingsX, barY, bw0, 20)) {
-                Module hw = NoxClient.INSTANCE.modules.get("HudWidgets");
+                Module hw = NoxClient.INSTANCE.modules.get("ClientHud");
                 if (hw != null) popup = new SettingsPopup(hw, (int) mx, (int) my, width, height);
                 return true;
             }
@@ -172,8 +163,8 @@ public class HudEditorScreen extends Screen {
         // GUI layout cycle (top-right pill)
         int lw = Gui.width(font, "GUI layout: x") + 40;
         if (ModuleCard.inside(mx, my, guiX, 6, width - guiX - 6, 16)) {
-            Module ifcM = NoxClient.INSTANCE.modules.get("Interface");
-            if (ifcM instanceof Interface ifc) {
+            Module ifcM = NoxClient.INSTANCE.modules.get("ThemeControl");
+            if (ifcM instanceof ThemeControl ifc) {
                 Setting.Mode s = ifc.clickStyle;
                 int i = java.util.Arrays.asList(s.modes).indexOf(s.get());
                 s.set(s.modes[(i + 1) % s.modes.length]);

@@ -27,9 +27,12 @@ public final class Opsec {
         if (!"minecraft".equals(id.getNamespace())) return true;   // mod/fabric channel
         if (stripAll) {
             // vanilla clients only ever send brand + a handful of login/game
-            // payloads — whitelist the safe set, drop the rest
+            // payloads — whitelist the safe set, drop the rest.
+            // register/unregister are NOT safe: fabric's RegistrationPayload
+            // rides the minecraft:register channel and carries the full mod
+            // channel list — a vanilla client never sends register at all.
             String path = id.getPath();
-            return !(path.equals("brand") || path.equals("register") || path.equals("unregister")
+            return !(path.equals("brand")
                 || path.startsWith("debug/") || path.startsWith("login/"));
         }
         return false;

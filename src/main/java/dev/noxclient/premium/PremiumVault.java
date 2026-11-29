@@ -41,21 +41,8 @@ public final class PremiumVault {
      *  In dev runs they're on the classpath; in prod they exist only inside
      *  the decrypted pack. Keep in sync with the premium source tree. */
     private static final String[] PREMIUM_CLASSES = {
-        "dev.noxclient.module.combat.AntiTrap",
-        "dev.noxclient.module.combat.AutoMace",
-        "dev.noxclient.module.combat.AutoPot",
-        "dev.noxclient.module.combat.AutoWeb",
-        "dev.noxclient.module.donutsmp.AHSniper",
-        "dev.noxclient.module.donutsmp.AntiESPBypass",
-        "dev.noxclient.module.donutsmp.AntiVanish",
-        "dev.noxclient.module.donutsmp.AutoFlip",
-        "dev.noxclient.module.donutsmp.AutoTotemOrder",
-        "dev.noxclient.module.donutsmp.RTPBaseFinder",
-        "dev.noxclient.module.donutsmp.TunnelBaseFinder",
-        "dev.noxclient.module.misc.FriendSync",
-        "dev.noxclient.module.misc.PvpCoach",
-        "dev.noxclient.module.movement.Blink",
-        "dev.noxclient.module.movement.FlyBypass",
+        // First-party premium modules were removed in the competitor rebuild.
+        // Future premium entries must be fresh competitor-derived implementations.
     };
 
     /** Decrypt + register all premium modules. No-op without verified premium. */

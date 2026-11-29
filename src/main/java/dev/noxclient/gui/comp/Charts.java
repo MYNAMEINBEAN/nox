@@ -5,7 +5,6 @@ import dev.noxclient.NoxClient;
 import dev.noxclient.gui.Gui;
 import dev.noxclient.gui.ds.DS;
 import dev.noxclient.module.Module;
-import dev.noxclient.module.donutsmp.SessionStats;
 import dev.noxclient.stats.Stats;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
@@ -56,10 +55,7 @@ public final class Charts {
         catch (Exception e) { return 0; }
     }
     private static double moneyPerHour() {
-        Module m = NoxClient.INSTANCE.modules.get("SessionStats");
-        if (!(m instanceof SessionStats ss)) return 0;
-        double el = ss.elapsedSeconds();
-        return el < 60 ? 0 : ss.delta("Money") * 3600.0 / el;
+        return 0;
     }
 
     private static float[] ring(float[] r, int pos) {

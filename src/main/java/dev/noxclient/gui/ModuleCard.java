@@ -171,6 +171,7 @@ public class ModuleCard {
         }
         if (inside(mx, my, gearX(), gearY(), 16, 16)) { click(); return 2; }
         if (btn == 0) { module.toggle(); Favorites.markUsed(module); click(); return 1; }
+        if (btn == 1 && module instanceof dev.noxclient.module.SuiteModule) return 3; // RMB opens folder
         if (btn == 1 && !module.settings.isEmpty()) return 2; // RMB opens settings
         if (btn == 2) { listening = !listening; return 1; }
         return 1;

@@ -218,15 +218,14 @@ public class NoxRPC {
     }
 
     private void sendActivity() throws IOException {
-        String state = "on DonutSMP";
-        String server = currentServer();
-        if (server != null) state = "playing " + server;
+        String state = dev.noxclient.module.competitor.DiscordPresence.stateLine(currentServer());
         // no "buttons" — arRPC (Vesktop/WebCord) rejects SET_ACTIVITY with it
         // ("Origin is not allowed"). type/name/instance keep strict parsers happy.
         String json = "{\"cmd\":\"SET_ACTIVITY\",\"args\":{\"pid\":"
             + ProcessHandle.current().pid() + ",\"activity\":{\"type\":0,"
-            + "\"name\":\"NOX Client\",\"instance\":true,\"details\":\"NOX "
-            + NoxClient.VERSION + "\",\"state\":\"" + state
+            + "\"name\":\"NOX Client\",\"instance\":true,\"details\":\""
+            + (dev.noxclient.module.competitor.DiscordPresence.versionShown() ? "NOX " + NoxClient.VERSION : "NOX Client")
+            + "\",\"state\":\"" + state
             + "\",\"assets\":{\"large_image\":\"nox\",\"large_text\":\"NOX Client\"}"
             + "}},\"nonce\":\"" + UUID.randomUUID() + "\"}";
         if (ws != null) { ws.sendText(json, true); return; }
@@ -249,7 +248,6 @@ public class NoxRPC {
     }
 
     private String currentServer() {
-        if (dev.noxclient.module.misc.StreamerMode.serverHidden()) return null;
         var d = Minecraft.getInstance().getCurrentServer();
         return d == null ? null : d.ip;
     }

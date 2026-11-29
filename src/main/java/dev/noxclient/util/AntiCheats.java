@@ -63,6 +63,23 @@ public final class AntiCheats {
         };
     }
 
+    /** S12 fallback matrix — per-surface AC-mode rules. On strict ACs the
+     *  AUTOMATIC part of active bypass modules must hold: manual fires stay
+     *  (explicit user action = informed risk), background automation stops.
+     *  Passive listeners never consult this — they send nothing. */
+    public static boolean blocksActiveAutomation() {
+        return strict();
+    }
+
+    /** Per-feature fallback advice for the AC info panel. */
+    public static String fallbackMatrix() {
+        return switch (display()) {
+            case "Grim", "Polar" -> "auto-probe/auto-relog/auto-dig held · rot+click pacing tightened";
+            case "Vulcan", "Verus", "Intave" -> "auto-actions slowed";
+            default -> "no fallback active";
+        };
+    }
+
     /** Display string for the badge, e.g. "Grim" / "Vulcan" / "Vanilla". */
     public static String display() {
         String c = cached;

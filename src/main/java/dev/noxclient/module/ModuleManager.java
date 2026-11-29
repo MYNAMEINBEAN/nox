@@ -1,12 +1,7 @@
 package dev.noxclient.module;
 
 import dev.noxclient.NoxClient;
-
-import dev.noxclient.module.combat.*;
-import dev.noxclient.module.donutsmp.*;
-import dev.noxclient.module.misc.*;
-import dev.noxclient.module.movement.*;
-import dev.noxclient.module.render.*;
+import dev.noxclient.module.competitor.*;
 import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.client.Minecraft;
 import dev.noxclient.gui.NoxWindowScreen;
@@ -14,164 +9,49 @@ import dev.noxclient.gui.NoxWindowScreen;
 import java.util.ArrayList;
 import java.util.List;
 
+/** Fresh competitor-derived module set. The 160 first-party modules were
+ *  archived in .unlazy/nox-competitor-rebuild/removed-modules; only the curated
+ *  replacements below are registered. */
 public class ModuleManager {
     private final List<Module> all = new ArrayList<>();
 
     public void registerAll() {
-        // DonutSMP free
-        reg(new AutoSell());
-        reg(new AutoScout());
-        reg(new VoteReminder());
-        reg(new NightGrind());
-        reg(new AutoEat());
-        reg(new AutoVoiceConfirm());
-        reg(new SessionStats());
-        reg(new Auction());
-        // DonutSMP premium
-        reg(new BountyTracker());
-        reg(new AutoCommander());
-        reg(new AutoHarvest());
-        reg(new AutoFish());
-        reg(new SpawnerProtect());
-        reg(new VoidRescue());
-        reg(new BaitESP());
-        reg(new ShulkerPeek());
-        reg(new VanishSense());
-        reg(new SellWand());
-        // Finders
-        reg(new ChunkFinder());
-        reg(new AmethystBaseFinder());
-        reg(new ArtificialLightFinder());
-        reg(new SusChunkFinder());
-        reg(new OreSim());
-        reg(new SoundFind());
-        reg(new ActivityFind());
-        reg(new EntityFind());
-        reg(new BaseFinder());
-        reg(new BaseSurvey());
-        reg(new ChunkAger());
-        reg(new RoomFinder());
-        reg(new RevealProbe());
-        reg(new DebrisFinder());
-        reg(new RegionMap());
-        reg(new DigDown());
-        reg(new ElytraHunt());
-        reg(new FarmOptimizer());
-        reg(new DonutWheel());
-        // Combat
-        reg(new KillAura());
-        reg(new AutoTotem());
-        reg(new Criticals());
-        reg(new Velocity());
-        reg(new Triggerbot());
-        reg(new SprintReset());
-        reg(new ShieldBreak());
-        reg(new AutoPearl());
-        reg(new AutoArmor());
-        // Movement
-        reg(new Speed());
-        reg(new Flight());
-        reg(new NoFall());
-        reg(new ElytraGlide());
-        reg(new NoSlow());
-        reg(new InventoryMove());
-        reg(new AutoSprint());
-        reg(new StepAssist());
-        // Render
-        reg(new ESP());
-        reg(new PlayerESP());
-        reg(new StorageESP());
-        reg(new Tracers());
-        reg(new CustomSky());
-        reg(new Fullbright());
-        reg(new Cosmetics());
-        reg(new HudWidgets());
-        reg(new StatsHud());
-        reg(new Scoreboard());
-        reg(new SpotifyHud());
-        reg(new LyricsSky());
-        reg(new TwitchChat());
-        reg(new TargetHUD());
-        // Client
-        reg(new Panic());
-        reg(new StreamerMode());
-        reg(new StaffNotifier());
-        reg(new dev.noxclient.module.donutsmp.StaffLive());
-        reg(new TamperWarner());
-        reg(new AntiAFK());
-        // CombatLog merged into AutoLog (was a strict duplicate)
-        reg(new AutoReconnect());
-        reg(new OpSec());
-        reg(new ModSpoofer());
-        reg(new AutoTP());
-                reg(new WTap());
-        reg(new BunnyHop());
-        reg(new AutoWalk());
-        reg(new AutoMine());
-        reg(new ChestStealer());
-        reg(new AutoLoot());
-        reg(new TradeChecker());
-        reg(new DropPartyAlert());
-        reg(new AutoRespawn());
-        reg(new SafeWalk());
-        reg(new AntiVoid());
-        reg(new FastLadder());
-        reg(new AutoRTP());
-        reg(new AutoLogin());
-        reg(new WebUI());
-        reg(new TimeChanger());
-        reg(new AutoStonks());
-        reg(new DiscordNotifier());
-        reg(new NoWeather());
-        reg(new AntiBlind());
-        reg(new AutoKit());
-        reg(new AutoAuction());
-        reg(new StashLogger());
-        reg(new VisualRange());
-        reg(new Friends());
-        reg(new Sneak());
-        reg(new OreESP());
-        reg(new AntiFire());
-        reg(new AutoSword());
-        reg(new LowTotemAlert());
-        reg(new DurabilityAlert());
-        reg(new DeathWaypoint());
-        reg(new MobAlert());
-        reg(new AutoLog());
-        reg(new AutoGap());
-        reg(new Breadcrumbs());
-        reg(new RaidAlarm());
-        reg(new KillEffects());
-        reg(new AutoMLG());
-        reg(new HighJump());
-        reg(new YawLock());
-        reg(new AutoTPAccept());
-        reg(new AutoDaily());
-        reg(new BlockInfo());
-        reg(new ChunkBorders());
-        reg(new WaypointShare());
-        reg(new NoHurtCam());
-        reg(new FastBreak());
-        reg(new Nuker());
-        reg(new Zoom());
-        reg(new Freecam());
-        reg(new AutoRocket());
-        reg(new Hitboxes());
-        reg(new Scaffold());
-        reg(new Refill());
-        reg(new AntiAim());
-        reg(new dev.noxclient.module.donutsmp.AutoTool());
-        reg(new dev.noxclient.module.donutsmp.FastPlace());
-        // TamperGuard is core — runs always, not a module
-        reg(new Interface());
-        reg(new Animations());
-        reg(new GhostMode());
-        reg(new DiscordRPCModule());
-        reg(new SelfDestruct());
+        reg(new LegitAim());
+        reg(new CrosshairTrigger());
+        reg(new TotemGuard());
+        reg(new ElytraKeySwap());
+        reg(new CameraDetach());
+        reg(new RoadWalker());
+        reg(new OpticZoom());
+        reg(new BrightWorld());
+        reg(new PlayerWallhack());
+        reg(new ContainerESP());
+        reg(new DonutRegionMap());
+        reg(new StaffWatch());
+        reg(new ClipPrivacy());
+        reg(new GrowthChunkScan());
+        reg(new BaseLightRadar());
+        reg(new RemotePresenceRadar());
+        reg(new SellAssistant());
+        reg(new ChestSeller());
+        reg(new MarketHunter());
+        reg(new SchematicBuilder());
+        reg(new SilentHome());
+        reg(new XpGrinder());
+        reg(new AutoMiner());
+        reg(new HuntScanner());
+        reg(new CombatKit());
+        reg(new TpaPulse());
+        reg(new CoordCapture());
+        reg(new RelogGuard());
+        reg(new ClientHud());
+        reg(new ThemeControl());
+        reg(new MusicHud());
+        reg(new DiscordPresence());
     }
 
     private void reg(Module m) { all.add(m); }
-    /** Late registration for ExtraModules — keeps cross-session edits out of registerAll(). */
+    /** Late registration API retained for addons/premium infrastructure. */
     public void register(Module m) { reg(m); }
     /** Unload a dynamically registered module (premium pack drop). */
     public boolean remove(String name) {
@@ -188,16 +68,11 @@ public class ModuleManager {
     public void tick(Minecraft mc) {
         NoxClient.INSTANCE.config.tickPresetKeys();
         for (Module m : all) {
-            // keybind: edge-detect toggle, or track key state in hold mode.
-            // pressed[] updates unconditionally — while the GUI is open only the
-            // action is skipped, otherwise a stale 'down' would eat the next press.
             if (m.keybind() > 0) {
                 boolean down = InputConstants.isKeyDown(m.keybind())
                     || FAKE_KEYS.contains(m.keybind());
                 if (m.holdMode()) {
                     pressed.put(m, down);
-                    // gated premium in Hold mode: setEnabled would re-open the
-                    // premium screen every tick without ever enabling
                     if (!NoxWindowScreen.open && down != m.isEnabled() && !(down && m.gated()))
                         m.setEnabled(down);
                 } else {
@@ -205,9 +80,7 @@ public class ModuleManager {
                     if (!NoxWindowScreen.open && down && was != Boolean.TRUE) m.toggle();
                 }
             }
-            // Interface owns all GUI state — it must sync even if its enabled
-            // flag somehow ended up false (e.g. direct field/config write).
-            if (m.isEnabled() || m instanceof dev.noxclient.module.render.Interface) {
+            if (m.isEnabled()) {
                 try { m.onTick(); } catch (Throwable t) {
                     m.lastError = String.valueOf(t);
                     m.lastErrorAt = System.currentTimeMillis();

@@ -1,10 +1,10 @@
 package dev.noxclient.gui;
 
 import dev.noxclient.NoxClient;
-import dev.noxclient.module.render.Interface;
+import dev.noxclient.module.competitor.ThemeControl;
 
 /**
- * Live GUI customization — written by the Interface module's settings,
+ * Live GUI customization — written by the ThemeControl module's settings,
  * read by the theme + screens every frame. Zero-cost when untouched.
  * Token values: see .agents/skills/nox-design-system/SKILL.md
  */
@@ -12,7 +12,7 @@ public final class UICustom {
     private UICustom() {}
 
     // static defaults = Blacknox OLED (the stock look, before any config loads —
-    // the boot screen already reads these). Interface.onTick overwrites per theme.
+    // the boot screen already reads these). ThemeControl.onTick overwrites per theme.
     public static int accent  = 0xFFFFFFFF;
     public static int cardAccent = 0xFFFFFFFF; // click-gui tiles can differ from window chrome
     public static int bg      = 0xEE000000;
@@ -33,7 +33,7 @@ public final class UICustom {
 
     static void selectClickStyle(String style) {
         NoxClient client = NoxClient.INSTANCE;
-        if (client.modules.get("Interface") instanceof Interface ui) ui.clickStyle.set(style);
+        if (client.modules.get("ThemeControl") instanceof ThemeControl ui) ui.clickStyle.set(style);
         clickStyle = style;
         client.config.save();
     }

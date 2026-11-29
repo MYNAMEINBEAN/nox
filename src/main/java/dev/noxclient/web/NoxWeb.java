@@ -203,30 +203,32 @@ public final class NoxWeb {
 
     private static JsonObject marks() {
         JsonObject o = new JsonObject();
-        JsonArray act = new JsonArray();
-        for (var e : dev.noxclient.module.donutsmp.ActivityFind.MARKS.values()) {
+        JsonArray growth = new JsonArray();
+        for (var e : dev.noxclient.module.competitor.GrowthChunkScan.SCORES.entrySet()) {
             JsonObject m = new JsonObject();
-            m.addProperty("label", e.label); m.addProperty("x", (int) e.x);
-            m.addProperty("y", (int) e.y); m.addProperty("z", (int) e.z);
-            m.addProperty("count", e.count); m.addProperty("deep", e.deep);
-            act.add(m);
+            m.addProperty("x", e.getKey().getMiddleBlockX());
+            m.addProperty("z", e.getKey().getMiddleBlockZ());
+            m.addProperty("score", e.getValue());
+            growth.add(m);
         }
-        o.add("activity", act);
-        JsonArray snd = new JsonArray();
-        for (var e : dev.noxclient.module.donutsmp.SoundFind.MARKS.values()) {
+        o.add("growthChunks", growth);
+        JsonArray remote = new JsonArray();
+        for (var pin : dev.noxclient.util.SimSignals.pins().values()) {
             JsonObject m = new JsonObject();
-            m.addProperty("label", e.label); m.addProperty("x", (int) e.x);
-            m.addProperty("y", (int) e.y); m.addProperty("z", (int) e.z);
-            m.addProperty("count", e.count); m.addProperty("deep", e.deep);
-            snd.add(m);
+            m.addProperty("label", pin.label);
+            m.addProperty("x", pin.x); m.addProperty("y", pin.y); m.addProperty("z", pin.z);
+            m.addProperty("hits", pin.hits);
+            remote.add(m);
         }
-        o.add("sound", snd);
-        JsonObject sus = new JsonObject();
-        var sf = NoxClient.INSTANCE.modules.get("SusChunkFinder");
-        if (sf instanceof dev.noxclient.module.donutsmp.SusChunkFinder f)
-            for (var e : f.scores().entrySet())
-                sus.addProperty(e.getKey().x() + "," + e.getKey().z(), e.getValue());
-        o.add("susChunks", sus);
+        o.add("remotePresence", remote);
+        JsonArray containers = new JsonArray();
+        for (var e : dev.noxclient.module.competitor.ContainerESP.HITS.entrySet()) {
+            JsonObject m = new JsonObject();
+            m.addProperty("x", e.getKey().getX()); m.addProperty("y", e.getKey().getY()); m.addProperty("z", e.getKey().getZ());
+            m.addProperty("color", e.getValue());
+            containers.add(m);
+        }
+        o.add("containers", containers);
         return o;
     }
 

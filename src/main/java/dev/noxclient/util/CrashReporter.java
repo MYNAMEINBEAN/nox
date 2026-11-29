@@ -31,8 +31,6 @@ public final class CrashReporter {
         crashDir = mc.gameDirectory.toPath().resolve("crash-reports");
         marker = mc.gameDirectory.toPath().resolve("nox").resolve("reported-crashes.txt");
         dev.noxclient.api.AddonContext.COMMANDS.put("crashreport", CrashReporter::sendNow);
-        dev.noxclient.api.AddonContext.COMMANDS.put("audit",
-            args -> dev.noxclient.module.misc.SecurityAudit.run());
         dev.noxclient.api.AddonContext.COMMANDS.put("alt", args -> {
             if (args.length > 0) dev.noxclient.alts.AltManager.quickSwitch(args[0]);
         });
@@ -77,7 +75,8 @@ public final class CrashReporter {
             String body = "file=" + pending.getFileName()
                 + "\nactor=" + WebhookSec.anonId()
                 + "\nversion=" + dev.noxclient.NoxClient.VERSION
-                + "\n\n" + raw.substring(0, Math.min(cut, raw.length()));
+                + "\n\n" + dev.noxclient.util.LogScrubber.scrub(
+                    raw.substring(0, Math.min(cut, raw.length())));
             WebhookSec.alert("Crash report",
                 body, "crash:" + hashOf(pending));
             markReported(hashOf(pending));

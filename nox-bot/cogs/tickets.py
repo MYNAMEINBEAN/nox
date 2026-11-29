@@ -14,7 +14,8 @@ class TicketView(discord.ui.View):
         transcript = "\n".join(
             f"[{m.created_at:%H:%M}] {m.author}: {m.content}"
             async for m in ch.history(limit=500, oldest_first=True))
-        log = discord.utils.get(it.guild.text_channels, name="ticket-logs")
+        import layout
+        log = discord.utils.get(it.guild.text_channels, name=layout.TICKET_LOGS)
         if log:
             await log.send(f"Transcript {ch.name}:\n```\n{transcript[:1900]}\n```")
         await ch.delete(reason="ticket closed")
@@ -33,9 +34,10 @@ class Tickets(commands.Cog):
         staff = discord.utils.get(it.guild.roles, name="Staff")
         if staff:
             overwrites[staff] = discord.PermissionOverwrite(view_channel=True)
+        import layout
         ch = await it.guild.create_text_channel(
-            f"ticket-{it.user.name}", overwrites=overwrites,
-            category=discord.utils.get(it.guild.categories, name="support"))
+            f"ᴛɪᴄᴋᴇᴛ﹒{it.user.name}", overwrites=overwrites,
+            category=discord.utils.get(it.guild.categories, name=layout.CAT_SUPPORT))
         await ch.send(f"{it.user.mention} describe your issue — staff will respond.",
                       view=TicketView())
         await it.response.send_message(f"Ticket opened: {ch.mention}", ephemeral=True)

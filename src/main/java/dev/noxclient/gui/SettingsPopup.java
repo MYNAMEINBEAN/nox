@@ -122,8 +122,6 @@ public class SettingsPopup {
         int fy = py + height - FOOT;
         Gui.fill(g, px + 1, fy, px + width - 1, fy + 1, UICustom.border);
         button(g, "Reset", px + PAD, fy + 6, 52, mx, my);
-        if (module instanceof dev.noxclient.module.render.Cosmetics)
-            button(g, "Cape editor", px + PAD + 60, fy + 6, 78, mx, my);
         button(g, "Done", px + width - 68, fy + 6, 52, mx, my);
         if (!error.isEmpty())
             Gui.text(g, font, clip(error, width - 32), px + PAD, fy - 11, 0xFFFF8C8C);
@@ -252,10 +250,6 @@ public class SettingsPopup {
             if (hit(mx, my, px + PAD, fy + 6, 52, 22)) {
                 for (Setting<?> s : module.settings) s.reset();
                 expandedColor = null; expandedMode = null;
-            }
-            if (module instanceof dev.noxclient.module.render.Cosmetics && hit(mx, my, px + PAD + 60, fy + 6, 78, 22)) {
-                Minecraft mc = Minecraft.getInstance();
-                mc.setScreenAndShow(new CapeEditorScreen(mc.gui.screen()));
             }
             return 1;
         }

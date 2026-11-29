@@ -48,6 +48,6 @@ public final class CrashLoopGuard {
     }
 
     private static boolean essential(dev.noxclient.module.Module m) {
-        return m instanceof dev.noxclient.module.misc.TamperWarner;
+        return false;
     }
 }

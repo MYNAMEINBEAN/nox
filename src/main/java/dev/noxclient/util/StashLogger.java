@@ -32,6 +32,9 @@ public final class StashLogger {
             o.addProperty("server", d == null ? "singleplayer" : d.ip);
             arr.add(o);
             Files.writeString(f, arr.toString());
+            // Glazed-style Discord ping — silent no-op without nox/webhook.txt
+            Webhook.send("NOX " + source + " @ " + pos.getX() + " " + pos.getY() + " " + pos.getZ()
+                + (note == null || note.isEmpty() ? "" : " — " + note));
         } catch (Exception ignored) {}
     }
 }

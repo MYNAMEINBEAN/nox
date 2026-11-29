@@ -2,885 +2,183 @@
 // REGENERATE: python3 tools/gen_guide.py (runs in devloop)
 module.exports = [
   {
-    "name": "AutoArmor",
-    "desc": "Equips best armor",
+    "name": "CombatKit",
+    "desc": "Smart weapon selection and shield pressure",
     "cat": "COMBAT",
     "premium": false
   },
   {
-    "name": "AutoGap",
-    "desc": "Eats gaps when low HP",
+    "name": "CrosshairTrigger",
+    "desc": "Human-timed attacks on crosshair targets",
     "cat": "COMBAT",
     "premium": false
   },
   {
-    "name": "AutoPearl",
-    "desc": "Emergency pearl escape",
+    "name": "ElytraKeySwap",
+    "desc": "Swaps chestplate and elytra by movement context",
     "cat": "COMBAT",
     "premium": false
   },
   {
-    "name": "AutoSword",
-    "desc": "Picks best hotbar weapon",
+    "name": "LegitAim",
+    "desc": "Smooth humanized aim assist",
     "cat": "COMBAT",
     "premium": false
   },
   {
-    "name": "AutoTotem",
-    "desc": "Restocks offhand totem",
+    "name": "TotemGuard",
+    "desc": "Restocks totems into the offhand",
     "cat": "COMBAT",
     "premium": false
   },
   {
-    "name": "Criticals",
-    "desc": "Forces critical hits",
-    "cat": "COMBAT",
-    "premium": false
-  },
-  {
-    "name": "KillAura",
-    "desc": "Attacks nearby entities like a player",
-    "cat": "COMBAT",
-    "premium": false
-  },
-  {
-    "name": "ShieldBreak",
-    "desc": "Axe-swaps blocking enemies",
-    "cat": "COMBAT",
-    "premium": false
-  },
-  {
-    "name": "SprintReset",
-    "desc": "Re-sprints after hits for max KB",
-    "cat": "COMBAT",
-    "premium": false
-  },
-  {
-    "name": "Triggerbot",
-    "desc": "Clicks when crosshair is on target",
-    "cat": "COMBAT",
-    "premium": false
-  },
-  {
-    "name": "Velocity",
-    "desc": "Reduces knockback",
-    "cat": "COMBAT",
-    "premium": false
-  },
-  {
-    "name": "WTap",
-    "desc": "W-taps after hits for knockback",
-    "cat": "COMBAT",
-    "premium": false
-  },
-  {
-    "name": "AntiVoid",
-    "desc": "Rescues you from the void",
+    "name": "CameraDetach",
+    "desc": "Detached spectator camera",
     "cat": "MOVEMENT",
     "premium": false
   },
   {
-    "name": "AutoMLG",
-    "desc": "Water clutch on falls",
+    "name": "OpticZoom",
+    "desc": "Optical zoom",
     "cat": "MOVEMENT",
     "premium": false
   },
   {
-    "name": "AutoRocket",
-    "desc": "Elytra boost rockets",
+    "name": "RoadWalker",
+    "desc": "Keeps walking forward",
     "cat": "MOVEMENT",
     "premium": false
   },
   {
-    "name": "AutoSprint",
-    "desc": "Always sprint",
-    "cat": "MOVEMENT",
-    "premium": false
-  },
-  {
-    "name": "AutoWalk",
-    "desc": "Walks forward for you",
-    "cat": "MOVEMENT",
-    "premium": false
-  },
-  {
-    "name": "BunnyHop",
-    "desc": "Auto-jump while moving",
-    "cat": "MOVEMENT",
-    "premium": false
-  },
-  {
-    "name": "ElytraGlide",
-    "desc": "Smooth elytra control + swap",
-    "cat": "MOVEMENT",
-    "premium": false
-  },
-  {
-    "name": "FastLadder",
-    "desc": "Climbs ladders faster",
-    "cat": "MOVEMENT",
-    "premium": false
-  },
-  {
-    "name": "Flight",
-    "desc": "Fly",
-    "cat": "MOVEMENT",
-    "premium": false
-  },
-  {
-    "name": "HighJump",
-    "desc": "Jump higher",
-    "cat": "MOVEMENT",
-    "premium": false
-  },
-  {
-    "name": "InventoryMove",
-    "desc": "Move with screens open",
-    "cat": "MOVEMENT",
-    "premium": false
-  },
-  {
-    "name": "NoFall",
-    "desc": "Prevents fall damage (Packet mode may kick on strict AC)",
-    "cat": "MOVEMENT",
-    "premium": false
-  },
-  {
-    "name": "NoSlow",
-    "desc": "No item/web slowdown",
-    "cat": "MOVEMENT",
-    "premium": false
-  },
-  {
-    "name": "SafeWalk",
-    "desc": "Sneaks at block edges",
-    "cat": "MOVEMENT",
-    "premium": false
-  },
-  {
-    "name": "Scaffold",
-    "desc": "Bridges under your feet",
-    "cat": "MOVEMENT",
-    "premium": false
-  },
-  {
-    "name": "Sneak",
-    "desc": "Holds shift for you",
-    "cat": "MOVEMENT",
-    "premium": false
-  },
-  {
-    "name": "Speed",
-    "desc": "Move faster",
-    "cat": "MOVEMENT",
-    "premium": false
-  },
-  {
-    "name": "StepAssist",
-    "desc": "Auto-jump at ledges",
-    "cat": "MOVEMENT",
-    "premium": false
-  },
-  {
-    "name": "Animations",
-    "desc": "Procedural poses, hands and secondary motion",
+    "name": "BrightWorld",
+    "desc": "Maximum brightness everywhere",
     "cat": "RENDER",
     "premium": false
   },
   {
-    "name": "AntiAim",
-    "desc": "Spinning head",
+    "name": "ClientHud",
+    "desc": "Consolidated NOX HUD",
     "cat": "RENDER",
     "premium": false
   },
   {
-    "name": "BlockInfo",
-    "desc": "Highlights looked-at block",
+    "name": "ClipPrivacy",
+    "desc": "Masks names and skins in clips",
     "cat": "RENDER",
     "premium": false
   },
   {
-    "name": "Breadcrumbs",
-    "desc": "Shows your recent route on foot or in flight",
+    "name": "ContainerESP",
+    "desc": "Chests, barrels and shulkers through walls",
     "cat": "RENDER",
     "premium": false
   },
   {
-    "name": "ChatTriggers",
-    "desc": "Twitch chat runs whitelisted client commands",
+    "name": "DonutRegionMap",
+    "desc": "DonutSMP server region map",
     "cat": "RENDER",
     "premium": false
   },
   {
-    "name": "ChunkBorders",
-    "desc": "Marks chunk corners",
+    "name": "PlayerWallhack",
+    "desc": "Highlights players through walls",
     "cat": "RENDER",
     "premium": false
   },
   {
-    "name": "Cosmetics",
-    "desc": "Trails & capes (client-side)",
+    "name": "StaffWatch",
+    "desc": "Lists online staff and vanished-risk signals",
     "cat": "RENDER",
     "premium": false
   },
   {
-    "name": "CustomSky",
-    "desc": "Custom + shader skies",
+    "name": "ThemeControl",
+    "desc": "Corz/67-style GUI theme customization",
     "cat": "RENDER",
     "premium": false
   },
   {
-    "name": "ESP",
-    "desc": "See entities through walls",
-    "cat": "RENDER",
-    "premium": false
-  },
-  {
-    "name": "Freecam",
-    "desc": "Detached camera",
-    "cat": "RENDER",
-    "premium": false
-  },
-  {
-    "name": "Fullbright",
-    "desc": "Max brightness",
-    "cat": "RENDER",
-    "premium": false
-  },
-  {
-    "name": "HudWidgets",
-    "desc": "NOX HUD widgets",
-    "cat": "RENDER",
-    "premium": false
-  },
-  {
-    "name": "Interface",
-    "desc": "Customize the whole NOX GUI",
-    "cat": "RENDER",
-    "premium": false
-  },
-  {
-    "name": "KillEffects",
-    "desc": "Particles on nearby kills",
-    "cat": "RENDER",
-    "premium": false
-  },
-  {
-    "name": "LyricsSky",
-    "desc": "Synced lyrics over the sky",
-    "cat": "RENDER",
-    "premium": false
-  },
-  {
-    "name": "OreESP",
-    "desc": "Shows cave-visible ores through walls",
-    "cat": "RENDER",
-    "premium": false
-  },
-  {
-    "name": "PlayerESP",
-    "desc": "Players through walls",
-    "cat": "RENDER",
-    "premium": false
-  },
-  {
-    "name": "Scoreboard",
-    "desc": "Restyle or hide the sidebar",
-    "cat": "RENDER",
-    "premium": false
-  },
-  {
-    "name": "SpotifyHud",
-    "desc": "Spotify now-playing widget",
-    "cat": "RENDER",
-    "premium": false
-  },
-  {
-    "name": "StatsHud",
-    "desc": "Live stats panel — draggable via HUD editor",
-    "cat": "RENDER",
-    "premium": false
-  },
-  {
-    "name": "StorageESP",
-    "desc": "Storage blocks through walls",
-    "cat": "RENDER",
-    "premium": false
-  },
-  {
-    "name": "TargetHUD",
-    "desc": "Shows your current combat target",
-    "cat": "RENDER",
-    "premium": false
-  },
-  {
-    "name": "Tracers",
-    "desc": "Lines to entities",
-    "cat": "RENDER",
-    "premium": false
-  },
-  {
-    "name": "TwitchChat",
-    "desc": "Twitch chat overlay",
-    "cat": "RENDER",
-    "premium": false
-  },
-  {
-    "name": "Zoom",
-    "desc": "FOV zoom (bind to Hold)",
-    "cat": "RENDER",
-    "premium": false
-  },
-  {
-    "name": "ActivityFind",
-    "desc": "Live radar — digging, placing, looting, combat in tracked chunks",
+    "name": "AutoMiner",
+    "desc": "Conservative forward tunnel miner",
     "cat": "DONUTSMP",
     "premium": false
   },
   {
-    "name": "AmethystBaseFinder",
-    "desc": "Marks unharvested geodes",
+    "name": "BaseLightRadar",
+    "desc": "Passive server-light base radar",
     "cat": "DONUTSMP",
     "premium": false
   },
   {
-    "name": "ArtificialLightFinder",
-    "desc": "Detects player light sources",
+    "name": "ChestSeller",
+    "desc": "Loots a chest and sells the contents",
     "cat": "DONUTSMP",
     "premium": false
   },
   {
-    "name": "Auction",
-    "desc": "Timed /pay auction with animated HUD",
+    "name": "CoordCapture",
+    "desc": "Copies coordinates with one key",
     "cat": "DONUTSMP",
     "premium": false
   },
   {
-    "name": "AutoAuction",
-    "desc": "Auto-lists items on /ah",
+    "name": "GrowthChunkScan",
+    "desc": "Multi-signal unnatural chunk evidence",
     "cat": "DONUTSMP",
     "premium": false
   },
   {
-    "name": "AutoCommander",
-    "desc": "Scheduled server commands",
+    "name": "HuntScanner",
+    "desc": "Passive spawner/trader/stand/deep-player radar",
     "cat": "DONUTSMP",
     "premium": false
   },
   {
-    "name": "AutoDaily",
-    "desc": "Auto-claim daily rewards",
+    "name": "MarketHunter",
+    "desc": "AH price-book sniper and relister",
     "cat": "DONUTSMP",
     "premium": false
   },
   {
-    "name": "AutoEat",
-    "desc": "Eats best food when hungry",
+    "name": "RelogGuard",
+    "desc": "Relogs to refresh passive chunk intel",
     "cat": "DONUTSMP",
     "premium": false
   },
   {
-    "name": "AutoFish",
-    "desc": "AFK fishing — cast, detect bite, reel, repeat",
+    "name": "RemotePresenceRadar",
+    "desc": "Detects activity beyond your simulation distance",
     "cat": "DONUTSMP",
     "premium": false
   },
   {
-    "name": "AutoHarvest",
-    "desc": "Harvests + replants crops",
+    "name": "SchematicBuilder",
+    "desc": "Litematic preview and assisted placement",
     "cat": "DONUTSMP",
     "premium": false
   },
   {
-    "name": "AutoKit",
-    "desc": "Auto /kit after respawn",
+    "name": "SellAssistant",
+    "desc": "Automates the DonutSMP sell GUI",
     "cat": "DONUTSMP",
     "premium": false
   },
   {
-    "name": "AutoLoot",
-    "desc": "Opens + drains every container in reach",
+    "name": "SilentHome",
+    "desc": "Safe jittered home/RTP command routing",
     "cat": "DONUTSMP",
     "premium": false
   },
   {
-    "name": "AutoMine",
-    "desc": "Mines the block you aim at",
+    "name": "TpaPulse",
+    "desc": "Sends human-paced TPA requests",
     "cat": "DONUTSMP",
     "premium": false
   },
   {
-    "name": "AutoRTP",
-    "desc": "Periodic /rtp for scouting",
+    "name": "XpGrinder",
+    "desc": "Human-paced XP bottle throwing",
     "cat": "DONUTSMP",
-    "premium": false
-  },
-  {
-    "name": "AutoScout",
-    "desc": "Automated base hunting — RTP + finder stack",
-    "cat": "DONUTSMP",
-    "premium": false
-  },
-  {
-    "name": "AutoSell",
-    "desc": "Auto-sells items via /sell",
-    "cat": "DONUTSMP",
-    "premium": false
-  },
-  {
-    "name": "AutoStonks",
-    "desc": "Tracks AH price trends",
-    "cat": "DONUTSMP",
-    "premium": false
-  },
-  {
-    "name": "AutoTool",
-    "desc": "Best tool for the block",
-    "cat": "DONUTSMP",
-    "premium": false
-  },
-  {
-    "name": "AutoTP",
-    "desc": "Queued auto-teleports",
-    "cat": "DONUTSMP",
-    "premium": false
-  },
-  {
-    "name": "AutoTPAccept",
-    "desc": "Accepts teleport requests",
-    "cat": "DONUTSMP",
-    "premium": false
-  },
-  {
-    "name": "AutoVoiceConfirm",
-    "desc": "Auto-accepts the voice chat prompt",
-    "cat": "DONUTSMP",
-    "premium": false
-  },
-  {
-    "name": "BaitESP",
-    "desc": "Glowing outlines on bait/trap entities",
-    "cat": "DONUTSMP",
-    "premium": false
-  },
-  {
-    "name": "BaseFinder",
-    "desc": "Marks chunks with signs of player activity",
-    "cat": "DONUTSMP",
-    "premium": false
-  },
-  {
-    "name": "BaseSurvey",
-    "desc": "DonutSMP: groups visible blocks into base candidates",
-    "cat": "DONUTSMP",
-    "premium": false
-  },
-  {
-    "name": "BountyTracker",
-    "desc": "Parses bounty announcements + self-alarm",
-    "cat": "DONUTSMP",
-    "premium": false
-  },
-  {
-    "name": "ChestStealer",
-    "desc": "Loots open chests fast",
-    "cat": "DONUTSMP",
-    "premium": false
-  },
-  {
-    "name": "ChunkAger",
-    "desc": "Fresh vs old terrain — where bases can exist",
-    "cat": "DONUTSMP",
-    "premium": false
-  },
-  {
-    "name": "ChunkFinder",
-    "desc": "Detects player-built chunks",
-    "cat": "DONUTSMP",
-    "premium": false
-  },
-  {
-    "name": "DebrisFinder",
-    "desc": "Ancient debris areas + confirmed blocks",
-    "cat": "DONUTSMP",
-    "premium": false
-  },
-  {
-    "name": "DigDown",
-    "desc": "Digs straight down to a set Y level",
-    "cat": "DONUTSMP",
-    "premium": false
-  },
-  {
-    "name": "DonutWheel",
-    "desc": "Radial quick-action wheel",
-    "cat": "DONUTSMP",
-    "premium": false
-  },
-  {
-    "name": "DropPartyAlert",
-    "desc": "Alerts on mass drops nearby",
-    "cat": "DONUTSMP",
-    "premium": false
-  },
-  {
-    "name": "ElytraHunt",
-    "desc": "Flies and digs to search for bases",
-    "cat": "DONUTSMP",
-    "premium": false
-  },
-  {
-    "name": "EntityFind",
-    "desc": "Entity radar — named mobs, stands, frames, tamed, cart farms",
-    "cat": "DONUTSMP",
-    "premium": false
-  },
-  {
-    "name": "FarmOptimizer",
-    "desc": "Reduces lag around farms",
-    "cat": "DONUTSMP",
-    "premium": false
-  },
-  {
-    "name": "FastBreak",
-    "desc": "No break cooldown",
-    "cat": "DONUTSMP",
-    "premium": false
-  },
-  {
-    "name": "FastPlace",
-    "desc": "Places blocks without delay",
-    "cat": "DONUTSMP",
-    "premium": false
-  },
-  {
-    "name": "LowTotemAlert",
-    "desc": "Warns on low totem count",
-    "cat": "DONUTSMP",
-    "premium": false
-  },
-  {
-    "name": "NightGrind",
-    "desc": "Overnight AFK stack — safe money while you sleep",
-    "cat": "DONUTSMP",
-    "premium": false
-  },
-  {
-    "name": "Nuker",
-    "desc": "Mass-break around you",
-    "cat": "DONUTSMP",
-    "premium": false
-  },
-  {
-    "name": "OreSim",
-    "desc": "Seed-based ore prediction — needs the world seed",
-    "cat": "DONUTSMP",
-    "premium": false
-  },
-  {
-    "name": "RaidAlarm",
-    "desc": "Alerts on raiders nearby",
-    "cat": "DONUTSMP",
-    "premium": false
-  },
-  {
-    "name": "Refill",
-    "desc": "Refills hotbar stacks",
-    "cat": "DONUTSMP",
-    "premium": false
-  },
-  {
-    "name": "RegionMap",
-    "desc": "DonutSMP shard grid map",
-    "cat": "DONUTSMP",
-    "premium": false
-  },
-  {
-    "name": "RevealProbe",
-    "desc": "Forces the server to reveal hidden blocks",
-    "cat": "DONUTSMP",
-    "premium": false
-  },
-  {
-    "name": "RoomFinder",
-    "desc": "Finds sealed underground rooms",
-    "cat": "DONUTSMP",
-    "premium": false
-  },
-  {
-    "name": "SellWand",
-    "desc": "Auto sell-wand chests",
-    "cat": "DONUTSMP",
-    "premium": false
-  },
-  {
-    "name": "SessionStats",
-    "desc": "Money/kills deltas from the sidebar",
-    "cat": "DONUTSMP",
-    "premium": false
-  },
-  {
-    "name": "ShulkerPeek",
-    "desc": "Hover a shulker → see its contents",
-    "cat": "DONUTSMP",
-    "premium": false
-  },
-  {
-    "name": "SoundFind",
-    "desc": "Marks storage/redstone events in tracked chunks — even 60+ blocks below",
-    "cat": "DONUTSMP",
-    "premium": false
-  },
-  {
-    "name": "SpawnerProtect",
-    "desc": "Enemy nearby → mines all spawners, stashes them, optional logout",
-    "cat": "DONUTSMP",
-    "premium": false
-  },
-  {
-    "name": "StaffLive",
-    "desc": "Shows which staff are online",
-    "cat": "DONUTSMP",
-    "premium": false
-  },
-  {
-    "name": "StaffNotifier",
-    "desc": "Alerts when staff are online",
-    "cat": "DONUTSMP",
-    "premium": false
-  },
-  {
-    "name": "StashLogger",
-    "desc": "Logs found stashes to file",
-    "cat": "DONUTSMP",
-    "premium": false
-  },
-  {
-    "name": "SusChunkFinder",
-    "desc": "BaseRadar — weighted base signals",
-    "cat": "DONUTSMP",
-    "premium": false
-  },
-  {
-    "name": "TradeChecker",
-    "desc": "Reports visible menu contents and changes before you trade",
-    "cat": "DONUTSMP",
-    "premium": false
-  },
-  {
-    "name": "VanishSense",
-    "desc": "Detects vanished players via door/chest/mechanism events",
-    "cat": "DONUTSMP",
-    "premium": false
-  },
-  {
-    "name": "VisualRange",
-    "desc": "Alerts on players in range",
-    "cat": "DONUTSMP",
-    "premium": false
-  },
-  {
-    "name": "VoidRescue",
-    "desc": "Void/bedrock-trap escape — fires a home/rtp command ladder below Y",
-    "cat": "DONUTSMP",
-    "premium": false
-  },
-  {
-    "name": "VoteReminder",
-    "desc": "Reminds you to /vote for crate keys",
-    "cat": "DONUTSMP",
-    "premium": false
-  },
-  {
-    "name": "AntiAFK",
-    "desc": "Prevents AFK kicks",
-    "cat": "MISC",
-    "premium": false
-  },
-  {
-    "name": "AntiBlind",
-    "desc": "Clears blindness effects",
-    "cat": "MISC",
-    "premium": false
-  },
-  {
-    "name": "AntiFire",
-    "desc": "Puts out fire instantly",
-    "cat": "MISC",
-    "premium": false
-  },
-  {
-    "name": "AutoLog",
-    "desc": "Auto-disconnect at low HP",
-    "cat": "MISC",
-    "premium": false
-  },
-  {
-    "name": "AutoLogin",
-    "desc": "Auto /login on join",
-    "cat": "MISC",
-    "premium": false
-  },
-  {
-    "name": "AutoReconnect",
-    "desc": "Rejoins after kicks",
-    "cat": "MISC",
-    "premium": false
-  },
-  {
-    "name": "AutoRespawn",
-    "desc": "Respawns instantly on death",
-    "cat": "MISC",
-    "premium": false
-  },
-  {
-    "name": "ClipMarker",
-    "desc": "Timestamps deaths + !clip for VOD scrubbing",
-    "cat": "MISC",
-    "premium": false
-  },
-  {
-    "name": "CoordFinder",
-    "desc": "Extracts coords from chat/clipboard → waypoint",
-    "cat": "MISC",
-    "premium": false
-  },
-  {
-    "name": "DeathWaypoint",
-    "desc": "Marks your death spot",
-    "cat": "MISC",
-    "premium": false
-  },
-  {
-    "name": "DiscordNotifier",
-    "desc": "Webhook on deaths/joins",
-    "cat": "MISC",
-    "premium": false
-  },
-  {
-    "name": "DiscordRPC",
-    "desc": "Discord Rich Presence",
-    "cat": "MISC",
-    "premium": false
-  },
-  {
-    "name": "DurabilityAlert",
-    "desc": "Warns before gear breaks",
-    "cat": "MISC",
-    "premium": false
-  },
-  {
-    "name": "Friends",
-    "desc": "Friend list for ESP/alerts",
-    "cat": "MISC",
-    "premium": false
-  },
-  {
-    "name": "GhostMode",
-    "desc": "Instant legit profile",
-    "cat": "MISC",
-    "premium": false
-  },
-  {
-    "name": "Hitboxes",
-    "desc": "Entity hitbox markers",
-    "cat": "MISC",
-    "premium": false
-  },
-  {
-    "name": "MobAlert",
-    "desc": "Warns of sneaking mobs",
-    "cat": "MISC",
-    "premium": false
-  },
-  {
-    "name": "ModSpoofer",
-    "desc": "Client fingerprint hidden (always on)",
-    "cat": "MISC",
-    "premium": false
-  },
-  {
-    "name": "NoHurtCam",
-    "desc": "Removes hurt cam",
-    "cat": "MISC",
-    "premium": false
-  },
-  {
-    "name": "NoWeather",
-    "desc": "Removes rain + thunder",
-    "cat": "MISC",
-    "premium": false
-  },
-  {
-    "name": "OpSec",
-    "desc": "Hides client visuals",
-    "cat": "MISC",
-    "premium": false
-  },
-  {
-    "name": "Panic",
-    "desc": "Disables all modules instantly",
-    "cat": "MISC",
-    "premium": false
-  },
-  {
-    "name": "Replay",
-    "desc": "Records .donutreplay (entities/events) 10min buffer",
-    "cat": "MISC",
-    "premium": false
-  },
-  {
-    "name": "SecurityAudit",
-    "desc": "Self-check of hardening layers",
-    "cat": "MISC",
-    "premium": false
-  },
-  {
-    "name": "SelfDestruct",
-    "desc": "Removes NOX from RAM and disk",
-    "cat": "MISC",
-    "premium": false
-  },
-  {
-    "name": "SkinChanger",
-    "desc": "Local skin/cape from nox/skins",
-    "cat": "MISC",
-    "premium": false
-  },
-  {
-    "name": "StreamerMode",
-    "desc": "Masks identity on stream",
-    "cat": "MISC",
-    "premium": false
-  },
-  {
-    "name": "TamperWarner",
-    "desc": "Integrity + injection monitor",
-    "cat": "MISC",
-    "premium": false
-  },
-  {
-    "name": "TimeChanger",
-    "desc": "Client-side world time",
-    "cat": "MISC",
-    "premium": false
-  },
-  {
-    "name": "WaypointShare",
-    "desc": "Share your coords",
-    "cat": "MISC",
-    "premium": false
-  },
-  {
-    "name": "WebUI",
-    "desc": "Web console + REST API on localhost",
-    "cat": "MISC",
-    "premium": false
-  },
-  {
-    "name": "YawLock",
-    "desc": "Snap yaw to angles",
-    "cat": "MISC",
     "premium": false
   },
 ];

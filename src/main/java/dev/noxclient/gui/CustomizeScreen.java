@@ -1,7 +1,7 @@
 package dev.noxclient.gui;
 
 import dev.noxclient.gui.theme.Theme;
-import dev.noxclient.module.render.Interface;
+import dev.noxclient.module.competitor.ThemeControl;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
@@ -15,7 +15,7 @@ import java.util.List;
 /**
  * Visual GUI customization — theme cards with live swatch preview, backdrop
  * picker, layout styles, accent palette and motion toggles. Every control
- * writes into the Interface module's settings so changes persist through the
+ * writes into the ThemeControl module's settings so changes persist through the
  * normal config path and sync to UICustom on the next tick.
  */
 public class CustomizeScreen extends Screen {
@@ -37,8 +37,8 @@ public class CustomizeScreen extends Screen {
         super(Component.literal("NOX Style")); this.parent = parent;
     }
 
-    private static Interface iface() {
-        return dev.noxclient.NoxClient.INSTANCE.modules.get("Interface") instanceof Interface i ? i : null;
+    private static ThemeControl iface() {
+        return dev.noxclient.NoxClient.INSTANCE.modules.get("ThemeControl") instanceof ThemeControl i ? i : null;
     }
 
     private int winW() { return Math.min(560, width - 40); }
@@ -62,7 +62,7 @@ public class CustomizeScreen extends Screen {
         Gui.textCenter(g, font, "✕", x0 + w - 17, y0 + 12, xHov ? 0xFFFF8888 : UICustom.textDim);
         hot.clear(); hot.add(new int[]{x0 + w - 26, y0 + 8, 18, 16, -1, 0}); // close
 
-        Interface i = iface();
+        ThemeControl i = iface();
         int y = y0 + 34 - scroll;
         Gui.clipOn(x0 + 4, y0 + 30, x0 + w - 4, y0 + h - 30);
 
@@ -217,7 +217,7 @@ public class CustomizeScreen extends Screen {
             Gui.pill(g, x0 + w - 7, barY, 3, barH, t.accent());
         }
         Gui.fill(g, x0 + UICustom.radius, y0 + h - 26, x0 + w - UICustom.radius, y0 + h - 25, UICustom.border);
-        Gui.textCenter(g, font, "Changes apply live and persist via the Interface module",
+        Gui.textCenter(g, font, "Changes apply live and persist via the ThemeControl module",
             width / 2, y0 + h - 18, UICustom.textMute);
         super.extractRenderState(g, mx, my, dt);
     }
@@ -269,7 +269,7 @@ public class CustomizeScreen extends Screen {
     @Override public boolean mouseClicked(MouseButtonEvent e, boolean dbl) {
         for (int[] r : hot) {
             if (!ModuleCard.inside(e.x(), e.y(), r[0], r[1], r[2], r[3])) continue;
-            Interface i = iface();
+            ThemeControl i = iface();
             switch (r[4]) {
                 case -1 -> { onClose(); return true; }
                 case THEME -> { Theme.set(r[5]);
@@ -296,7 +296,7 @@ public class CustomizeScreen extends Screen {
                     sat = Math.clamp((float) (e.x() - r[0]) / r[2], 0f, 1f);
                     val = 1f - Math.clamp((float) (e.y() - r[1]) / r[3], 0f, 1f); applyAccent(); }
                 case HEX -> { hexFocused = true;
-                    Interface ii = iface();
+                    ThemeControl ii = iface();
                     hexBuf = String.format("%06X", (ii == null ? UICustom.accent
                         : ii.accent.get()) & 0xFFFFFF); }
                 case DENSITY -> { if (i != null)
@@ -316,7 +316,7 @@ public class CustomizeScreen extends Screen {
     }
 
     private void applyAccent() {
-        Interface i = iface();
+        ThemeControl i = iface();
         if (i == null) return;
         int rgb = java.awt.Color.HSBtoRGB(hue, sat, val);
         i.accent.set(rgb);
@@ -361,7 +361,7 @@ public class CustomizeScreen extends Screen {
     private void applyHex() {
         try {
             int rgb = Integer.parseInt(hexBuf, 16);
-            Interface i = iface();
+            ThemeControl i = iface();
             if (i != null) { i.accent.set(0xFF000000 | rgb); i.cardAcc.set(0xFF000000 | rgb); }
             float[] hsv = java.awt.Color.RGBtoHSB((rgb >> 16) & 0xFF,
                 (rgb >> 8) & 0xFF, rgb & 0xFF, null);

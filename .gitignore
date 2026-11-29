@@ -53,3 +53,6 @@ run/
 
 # premium module sources — PRIVATE, never pushed (encrypted pack only)
 src/premium/
+
+# ---- unlazy working state ----
+.unlazy/

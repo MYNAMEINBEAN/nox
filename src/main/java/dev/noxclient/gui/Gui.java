@@ -5,6 +5,7 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.FontDescription;
 import net.minecraft.resources.Identifier;
+import dev.noxclient.gui.ds.DS;
 import dev.noxclient.gui.nvg.Nvg;
 import dev.noxclient.gui.nvg.NvgOverlay;
 
@@ -58,6 +59,41 @@ public final class Gui {
     /** Soft drop shadow — real box-gradient blur. */
     public static void shadow(GuiGraphicsExtractor g, int x, int y, int w, int h, int r) {
         NvgOverlay.op((c, st) -> Nvg.shadow(c, st, x, y, w, h, r, 9f, 0x50000000));
+    }
+
+    private static int mulA(int argb, float mul) {
+        int a = (int) (((argb >>> 24) & 0xFF) * mul);
+        return (a << 24) | (argb & 0xFFFFFF);
+    }
+
+    /**
+     * Unified obsidian HUD card — soft shadow, vertical surface gradient,
+     * 1px border, left accent edge, top inset highlight. ONE style for every
+     * in-game panel. {@code fade} scales every alpha so panels ease in
+     * instead of popping; {@code edgeColor} keeps semantic meaning
+     * (accent default, gold auction, red staff-alert...).
+     */
+    public static void card(GuiGraphicsExtractor g, int x, int y, int w, int h, int r,
+                            int edgeColor, float fade) {
+        if (fade <= 0.01f) return;
+        final int top = mulA(DS.surfaceAlt(), 0.92f * fade);
+        final int bot = mulA(DS.surface(), 0.92f * fade);
+        final int edge = mulA(edgeColor | 0xFF000000, fade);
+        final int line = mulA(DS.line(), fade);
+        final int hi = ((int) (0x14 * fade) << 24) | 0xFFFFFF;
+        final int sh = (int) (0x50 * fade) << 24;
+        NvgOverlay.op((c, st) -> {
+            Nvg.shadow(c, st, x, y, w, h, r, 9f, sh);
+            Nvg.vgrad(c, st, x, y, w, h, r, top, bot);
+            Nvg.roundB(c, st, x, y, w, h, r, 0x00FFFFFF, line);
+            Nvg.round(c, st, x, y + 2, 2f, h - 4, 1f, edge);
+            Nvg.insetHi(c, st, x + 2, y, w - 4, r, hi);
+        });
+    }
+
+    public static void card(GuiGraphicsExtractor g, int x, int y, int w, int h, int r,
+                            int edgeColor) {
+        card(g, x, y, w, h, r, edgeColor, 1f);
     }
 
     /** Plain axis-aligned fill (separators, scissor bars). */

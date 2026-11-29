@@ -24,11 +24,13 @@ class Roles(commands.Cog):
 
     @commands.Cog.listener()
     async def on_member_join(self, member: discord.Member):
-        ch = discord.utils.get(member.guild.text_channels, name="welcome")
+        import layout
+        ch = discord.utils.get(member.guild.text_channels, name=layout.GENERAL)
         if ch:
             e = discord.Embed(
                 title="Welcome to NOX",
-                description=f"{member.mention} — grab the client in #downloads, configs in #config-share.",
+                description=(f"{member.mention} — grab the client in {layout.DOWNLOADS}, "
+                             f"configs in {layout.CONFIGS}."),
                 colour=0xFF6EC7)
             e.set_footer(text="NOX Client").timestamp = discord.utils.utcnow()
             await ch.send(embed=e)

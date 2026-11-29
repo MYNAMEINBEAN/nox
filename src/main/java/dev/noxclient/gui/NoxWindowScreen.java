@@ -62,6 +62,9 @@ public class NoxWindowScreen extends Screen {
     private String topic;   // null = a category tab; one of TOPICS otherwise
     private static final String[] TOPICS = {"All", "Enabled", "Favorites", "Recent"};
     private String search = "";
+    /** open suite folder — anchor module name whose members fill the grid */
+    private String folder;
+    private int backX, backY, backW, backH;
     private boolean searchFocused, dragging, resizing;
     private int dragOX, dragOY;
     private double scroll, scrollTarget;
@@ -206,10 +209,23 @@ public class NoxWindowScreen extends Screen {
                 for (ModuleCard mc : cards.get(c)) if (mc.matches(f)) out.add(mc);
             return out;
         }
-        if (topic == null) return new ArrayList<>(cards.get(tab));
+        if (topic == null) {
+            List<ModuleCard> out2 = new ArrayList<>();
+            for (ModuleCard mc : cards.get(tab)) {
+                // folder view: only the suite's members; top: ungrouped cards
+                if (folder != null ? folder.equals(mc.module.group) : mc.module.group == null)
+                    out2.add(mc);
+            }
+            return out2;
+        }
         switch (topic) {
             case "All" -> {
-                for (Category c : Category.values()) out.addAll(cards.get(c));
+                for (Category c : Category.values())
+                    for (ModuleCard mc : cards.get(c))
+                        // top-level only — suite members live in their folder,
+                        // not as 150 flat cards
+                        if (folder != null ? folder.equals(mc.module.group) : mc.module.group == null)
+                            out.add(mc);
             }
             case "Enabled" -> {
                 for (Category c : Category.values())
@@ -456,9 +472,22 @@ public class NoxWindowScreen extends Screen {
             Gui.textCenterBold(g, font, "No modules found", contentX() + contentW() / 2, cy + 36, t.text());
             Gui.textCenter(g, font, "Try a module name or clear the search.", contentX() + contentW() / 2, cy + 54, UICustom.textDim);
         }
+        int off = 0;
+        if (folder != null) {
+            // first cell is a back-pill into the parent grid
+            backX = contentX(); backY = cy - (int) scroll; backW = cw; backH = UICustom.cardH;
+            if (backY + backH > cy - 6 && backY < cy + ch) {
+                boolean bh = ModuleCard.inside(mx, my, backX, backY, backW, backH);
+                Gui.card(g, backX, backY, backW, backH, 10,
+                    bh ? t.accent() : UICustom.border);
+                Gui.textBold(g, font, "‹ " + folder, backX + 14, backY + 12, t.text());
+                Gui.text(g, font, "back to all modules", backX + 14, backY + 28, UICustom.textDim);
+            }
+            off = 1;
+        }
         for (int i = 0; i < vis.size(); i++) {
             ModuleCard b = vis.get(i);
-            int col = i % cols, row = i / cols;
+            int col = (i + off) % cols, row = (i + off) / cols;
             b.x = contentX() + col * (cw + GAP);
             b.y = cy + row * (UICustom.cardH + GAP) - (int) scroll;
             b.width = cw;
@@ -961,14 +990,14 @@ public class NoxWindowScreen extends Screen {
             int sby = contentY();
             for (String tp : TOPICS) {
                 if (ModuleCard.inside(mx, my, winX + 8, sby, SIDEBAR_W - 4, 20)) {
-                    topic = tp; scrollTarget = 0; return true;
+                    topic = tp; folder = null; scrollTarget = 0; return true;
                 }
                 sby += 22;
             }
             sby += 6;
             for (Category c : Category.values()) {
                 if (ModuleCard.inside(mx, my, winX + 8, sby, SIDEBAR_W - 4, 20)) {
-                    topic = null; tab = c; activeTab = c.ordinal(); scrollTarget = 0; return true;
+                    topic = null; tab = c; activeTab = c.ordinal(); folder = null; scrollTarget = 0; return true;
                 }
                 sby += 22;
             }
@@ -976,7 +1005,7 @@ public class NoxWindowScreen extends Screen {
             int tx = winX + 12, ty = winY + TITLE_H + 6;
             for (Category c : Category.values()) {
                 int w = Gui.width(font, c.label) + 18;
-                if (ModuleCard.inside(mx, my, tx, ty, w, TAB_H - 4)) { topic = null; tab = c; activeTab = c.ordinal(); scrollTarget = 0; return true; }
+                if (ModuleCard.inside(mx, my, tx, ty, w, TAB_H - 4)) { topic = null; tab = c; activeTab = c.ordinal(); folder = null; scrollTarget = 0; return true; }
                 tx += w + 4;
             }
         }
@@ -994,8 +1023,12 @@ public class NoxWindowScreen extends Screen {
         // or footer) must not toggle hidden modules
         if (!ModuleCard.inside(mx, my, contentX(), contentY(), contentW(), contentH()))
             return super.mouseClicked(e, doubleClick);
+        if (folder != null && ModuleCard.inside(mx, my, backX, backY, backW, backH)) {
+            folder = null; scrollTarget = 0; return true;
+        }
         for (ModuleCard c : visible()) {
             int r = c.mouseClicked(mx, my, btn);
+            if (r == 3) { folder = c.module.name; scrollTarget = 0; return true; }
             if (r == 2) { popup = new SettingsPopup(c.module, (int) mx, (int) my, width, height); return true; }
             if (r == 1) return true;
         }

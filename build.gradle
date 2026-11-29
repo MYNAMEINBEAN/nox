@@ -143,17 +143,14 @@ tasks.register('mediaCheck', JavaExec) {
     classpath = sourceSets.test.runtimeClasspath
     mainClass = 'dev.noxclient.media.MediaTest'
 }
-tasks.register('breadcrumbsCheck', JavaExec) {
+// breadcrumbs/baseSurvey checks removed with the first-party module implementations.
+tasks.register('intelCheck', JavaExec) {
     dependsOn 'testClasses'
     classpath = sourceSets.test.runtimeClasspath
-    mainClass = 'dev.noxclient.module.render.BreadcrumbsTest'
+    mainClass = 'dev.noxclient.util.LightIntelTest'
 }
-tasks.register('baseSurveyCheck', JavaExec) {
-    dependsOn 'testClasses'
-    classpath = sourceSets.test.runtimeClasspath
-    mainClass = 'dev.noxclient.module.donutsmp.BaseSurveyTest'
-}
-tasks.named('check') { dependsOn 'physicsCheck', 'mediaCheck', 'breadcrumbsCheck', 'baseSurveyCheck' }
+tasks.named('check') { dependsOn 'physicsCheck', 'mediaCheck', 'intelCheck' }
+tasks.named('test') { failOnNoDiscoveredTests = false }
 
 // TamperGuard signature: SHA-256 over class + metadata entries (name bytes
 // then file bytes, sorted) — mirrors TamperGuard.selfHash() exactly.

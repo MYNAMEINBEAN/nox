@@ -26,6 +26,10 @@ for filename, pattern in (
             continue
         cls = match.group(1).rsplit(".", 1)[-1]
         here = f"{filename}:{lineno}"
+        # SuiteModule is multi-instance by design — each anchor carries its own
+        # runtime name via the (name,desc,cat,members...) ctor.
+        if cls == "SuiteModule":
+            continue
         if cls in registrations:
             errors.append(f"{cls}: duplicate registration at {registrations[cls]} and {here}")
         else:
@@ -44,7 +48,8 @@ for cls, path in sorted(files.items()):
     sup = ctor_re.search(txt)
     if not sup:
         if cls in registered:
-            errors.append(f"{cls}: registered but no super(name,desc,cat) call")
+            if cls != "SuiteModule":
+                errors.append(f"{cls}: registered but no super(name,desc,cat) call")
         continue
     name, desc, cat = sup.group(1), sup.group(2), sup.group(3)
     key = name.casefold()

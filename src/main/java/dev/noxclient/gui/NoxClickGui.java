@@ -109,7 +109,7 @@ public class NoxClickGui extends Screen {
     private float[] snowDrift;   // per-column drift height on the window top edge
     private String lastSeason = "";
 
-    /* design page — grouped Interface-module settings, live editable */
+    /* design page — grouped ThemeControl-module settings, live editable */
     private boolean designTab;
     private final Overlays.Scrollable dScroll = new Overlays.Scrollable(0);
     private record DItem(Object o, int y, int h) {}   // String header | Setting
@@ -146,6 +146,9 @@ public class NoxClickGui extends Screen {
     /** Keyboard-selection index into filtered() — ↑↓ moves, Enter toggles. */
     private int selIdx = -1;
     private Module keyboardSelection;
+    /** Suite drill-down — null = curated top-level cards, non-null = inside a folder. */
+    private String openSuite;
+    private int suiteBackY = -1;
 
     public NoxClickGui() {
         super(Component.literal("NOX"));
@@ -159,6 +162,7 @@ public class NoxClickGui extends Screen {
         var vals = Category.values();
         tab = i < 0 || i >= vals.length ? null : vals[i];
         designTab = false;
+        openSuite = null;
         resetListPosition();
     }
 
@@ -189,13 +193,36 @@ public class NoxClickGui extends Screen {
     private List<Module> filtered() {
         String q = search.value.strip().toLowerCase(Locale.ROOT);
         List<Module> out = new ArrayList<>();
+        // Search is the power-user escape hatch: flatten every module, including
+        // suite members, so a precise name always finds the exact control.
+        if (!q.isEmpty()) {
+            for (Module m : NoxClient.INSTANCE.modules.all()) {
+                if (tab != null && m.category != tab) continue;
+                if (!m.name.toLowerCase(Locale.ROOT).contains(q)
+                    && !m.description.toLowerCase(Locale.ROOT).contains(q)) continue;
+                out.add(m);
+            }
+            return out;
+        }
+        // Inside a suite folder: show its members in the curated order.
+        if (openSuite != null) {
+            Module sm = NoxClient.INSTANCE.modules.get(openSuite);
+            if (sm instanceof dev.noxclient.module.SuiteModule suite) {
+                for (String n : suite.members()) {
+                    Module m = NoxClient.INSTANCE.modules.get(n);
+                    if (m != null) out.add(m);
+                }
+            } else openSuite = null;
+            return out;
+        }
+        // Top-level browsing is curated: grouped members never leak into the
+        // monster-client card list; their suite is the single entry point.
         for (Module m : NoxClient.INSTANCE.modules.all()) {
+            if (m.group != null) continue;
             if (tab != null && m.category != tab) continue;
-            if (!q.isEmpty() && !m.name.toLowerCase(Locale.ROOT).contains(q)
-                && !m.description.toLowerCase(Locale.ROOT).contains(q)) continue;
             out.add(m);
         }
-        if (tab == null && q.isEmpty())
+        if (tab == null)
             out.sort(java.util.Comparator.comparingInt(m -> m.category.ordinal()));
         return out;
     }
@@ -295,6 +322,7 @@ public class NoxClickGui extends Screen {
         scrollOff = scroll.tick(fdt);
         keyboardSelection = null;
         rows.clear(); settingRows.clear(); dRows.clear(); ctrlRects.clear(); ghs.clear();
+        suiteBackY = -1;
         tipText = null; tipModule = null;
         if (designTab) {
             dScroll.viewH = listH();
@@ -313,9 +341,23 @@ public class NoxClickGui extends Screen {
             List<Module> fm = filtered();
             if (selIdx >= 0 && selIdx < fm.size()) keyboardSelection = fm.get(selIdx);
             // "All" with no query groups rows under category headers (mockup look)
-            boolean grouped = tab == null && search.value.isBlank();
+            boolean grouped = tab == null && search.value.isBlank() && openSuite == null;
             int y = listY() - scrollOff, ch = 0;
-            if (grouped) {
+            if (openSuite != null && search.value.isBlank()) {
+                int on = 0;
+                for (Module m : fm) if (m.isEnabled()) on++;
+                if (y + 22 >= listY() && y <= listY() + listH())
+                    ghs.add(new Gh("← " + openSuite, on, fm.size(), y));
+                suiteBackY = y;
+                y += 22; ch += 22;
+                for (Module m : fm) {
+                    int sh = (m == expanded || expAt.containsKey(m))
+                        ? (int) (expandFrac(m) * (settingsFullH(m) + 8)) : 0;
+                    int rh = ROW() + sh;
+                    rows.add(new Row(m, y, rh));
+                    y += rh + 4; ch += rh + 4;
+                }
+            } else if (grouped) {
                 for (Category cat : Category.values()) {
                     List<Module> grp = new ArrayList<>();
                     int on = 0;
@@ -609,7 +651,7 @@ public class NoxClickGui extends Screen {
     private List<Object> designItems() {
         if (design != null) return design;
         design = new ArrayList<>();
-        Module im = NoxClient.INSTANCE.modules.get("Interface");
+        Module im = NoxClient.INSTANCE.modules.get("ThemeControl");
         if (im == null) return design;
         Map<String, Setting<?>> byName = new HashMap<>();
         for (Setting<?> s : im.settings) byName.put(s.name, s);
@@ -1090,8 +1132,10 @@ public class NoxClickGui extends Screen {
         Nvg.text(c, st, "inter_sb", 13.5f, nx, y + rh / 2f - 9.5f, name,
             DS.text(),
             org.lwjgl.nanovg.NanoVG.NVG_ALIGN_LEFT | org.lwjgl.nanovg.NanoVG.NVG_ALIGN_MIDDLE);
+        String desc = m instanceof dev.noxclient.module.SuiteModule suite
+            ? m.description + " · " + suite.memberCount() + " modules" : m.description;
         Nvg.text(c, st, "inter", 10.5f, nx, y + rh / 2f + 9.5f,
-            truncN(c, m.description, textLimit - nx), DS.secondary(),
+            truncN(c, desc, textLimit - nx), DS.secondary(),
             org.lwjgl.nanovg.NanoVG.NVG_ALIGN_LEFT | org.lwjgl.nanovg.NanoVG.NVG_ALIGN_MIDDLE);
         if (m.premium) {
             float sx = nx + 6 + Nvg.textW(c, "inter_sb", 13.5f, name);
@@ -1677,6 +1721,7 @@ public class NoxClickGui extends Screen {
                 int k = (int) r[4] + 1;
                 tab = k == 0 ? null : Category.values()[k - 1];
                 designTab = false;
+                openSuite = null;
                 NoxWindowScreen.activeTab = Math.max(0, k - 1);
                 resetListPosition();
                 listAt = System.currentTimeMillis(); return true;
@@ -1697,6 +1742,14 @@ public class NoxClickGui extends Screen {
         }
         boolean inList = inList(mx, my);
         if (inList && btn == 0 && settingHit(mx, my)) return true;
+        if (inList && btn == 0 && openSuite != null && search.value.isBlank()
+            && suiteBackY >= 0 && my >= suiteBackY && my < suiteBackY + 20) {
+            openSuite = null;
+            expanded = null;
+            resetListPosition();
+            listAt = System.currentTimeMillis();
+            return true;
+        }
         if (inList) for (Row r : rows) {
             if (mx >= contentX() && mx < contentX() + listW() && my >= r.y && my < r.y + ROW()) {
                 if (btn == 2) {   // MMB → pin
@@ -1711,6 +1764,18 @@ public class NoxClickGui extends Screen {
                 if (btn == 0 && !r.m.settings.isEmpty()
                     && mx >= contentX() + listW() - 76 && mx < contentX() + listW() - 48) {
                     setExpanded(r.m); return true;
+                }
+                if (btn == 0 && r.m instanceof dev.noxclient.module.SuiteModule) {
+                    // Suite folders: toggle strip at the far right arms/disarms;
+                    // the row body opens the curated member folder.
+                    if (mx >= contentX() + listW() - 48) toggleModule(r.m);
+                    else {
+                        openSuite = r.m.name;
+                        expanded = null;
+                        resetListPosition();
+                        listAt = System.currentTimeMillis();
+                    }
+                    return true;
                 }
                 if (btn == 0) {   // LMB → toggle the module
                     toggleModule(r.m); return true;

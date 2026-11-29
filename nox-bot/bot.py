@@ -17,7 +17,7 @@ PINK = 0xFF6EC7  # NOX brand color
 
 @bot.event
 async def on_ready():
-    for cog in ("roles", "tickets", "moderation", "posts", "branding", "licenses", "invite"):
+    for cog in ("roles", "tickets", "moderation", "posts", "branding", "licenses", "invite", "j2c", "clips", "setup"):
         try:
             await bot.load_extension(f"cogs.{cog}")
             print(f"[NOXBot] loaded {cog}")

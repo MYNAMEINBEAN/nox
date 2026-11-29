@@ -1,0 +1,4032 @@
+{
+  "venom": [
+    {
+      "class": "com/venom/client/cheat/modules/AFKMaster.java",
+      "name": "AFKMaster",
+      "description": "Anti-AFK micro inputs, human pace",
+      "category": "AUTOMATION",
+      "settings": [
+        "ActionEveryS",
+        "LookDrift",
+        "Jump",
+        "SneakTap",
+        "Swing",
+        "HotbarSwap",
+        "ChatAlerts"
+      ],
+      "lines": 121
+    },
+    {
+      "class": "com/venom/client/cheat/modules/AHFlipper.java",
+      "name": "AHFlipper",
+      "description": "AH price history + buy low / relist high",
+      "category": "AUTOMATION",
+      "settings": [
+        "AutoBuy",
+        "AutoRelist",
+        "RelistMult",
+        "MedianSnipe",
+        "BuyUnder%",
+        "ClickDelay",
+        "ChatAlerts"
+      ],
+      "lines": 352
+    },
+    {
+      "class": "com/venom/client/cheat/modules/AutoClicker.java",
+      "name": "AutoClicker",
+      "description": "Clicks automatically at human CPS",
+      "category": "COMBAT",
+      "settings": [
+        "MinCPS",
+        "MaxCPS"
+      ],
+      "lines": 36
+    },
+    {
+      "class": "com/venom/client/cheat/modules/AutoEat.java",
+      "name": "AutoEat",
+      "description": "Eats when hungry (humanized)",
+      "category": "AUTOMATION",
+      "settings": [
+        "EatBelow",
+        "PreferOffhand"
+      ],
+      "lines": 95
+    },
+    {
+      "class": "com/venom/client/cheat/modules/AutoFish.java",
+      "name": "AutoFish",
+      "description": "Cast + bite-detect + reel, human timers",
+      "category": "AUTOMATION",
+      "settings": [
+        "ReelDelayT",
+        "RecastDelayT",
+        "AimDown",
+        "ChatAlerts"
+      ],
+      "lines": 117
+    },
+    {
+      "class": "com/venom/client/cheat/modules/AutoLogout.java",
+      "name": "AutoLogout",
+      "description": "Auto disconnect on danger/find",
+      "category": "AUTOMATION",
+      "settings": [
+        "Trigger",
+        "Radius",
+        "HealthBelow",
+        "DelayTicks"
+      ],
+      "lines": 89
+    },
+    {
+      "class": "com/venom/client/cheat/modules/AutoMine.java",
+      "name": "AutoMine",
+      "description": "Strip-mines forward, human timing",
+      "category": "AUTOMATION",
+      "settings": [
+        "PlayerStop",
+        "ChatAlerts",
+        "SneakWhileMining",
+        "Sprint",
+        "PauseChance%",
+        "StuckStopSec"
+      ],
+      "lines": 208
+    },
+    {
+      "class": "com/venom/client/cheat/modules/AutoRTP.java",
+      "name": "AutoRTP",
+      "description": "RTP chain + scan + dig-down",
+      "category": "AUTOMATION",
+      "settings": [
+        "Dimension",
+        "CooldownSec",
+        "ScanTimeSec",
+        "AutoScan",
+        "DigDown",
+        "DigToY",
+        "ChatAlerts"
+      ],
+      "lines": 156
+    },
+    {
+      "class": "com/venom/client/cheat/modules/AutoSell.java",
+      "name": "AutoSell",
+      "description": "Timed /sell automation \\u2014 whitelist or command mode",
+      "category": "AUTOMATION",
+      "settings": [
+        "Mode",
+        "IntervalMin",
+        "InvFullAt",
+        "ChatAlerts"
+      ],
+      "lines": 211
+    },
+    {
+      "class": "com/venom/client/cheat/modules/AutoTotem.java",
+      "name": "AutoTotem",
+      "description": "Keeps a totem in your offhand",
+      "category": "AUTOMATION",
+      "settings": [
+        "MinDelay",
+        "MaxDelay"
+      ],
+      "lines": 62
+    },
+    {
+      "class": "com/venom/client/cheat/modules/BaseScanner.java",
+      "name": "BaseScanner",
+      "description": "Deep chunk scan for bases/stashes",
+      "category": "BASEFIND",
+      "settings": [
+        "MinScore",
+        "ChatAlerts",
+        "LogFile",
+        "LogoutOnFind"
+      ],
+      "lines": 221
+    },
+    {
+      "class": "com/venom/client/cheat/modules/ClearView.java",
+      "name": "ClearView",
+      "description": "No fire/water/pumpkin overlays \\u2014 pure render",
+      "category": "RENDER",
+      "settings": [
+        "NoOverlays",
+        "KeepOffWhenGUI"
+      ],
+      "lines": 34
+    },
+    {
+      "class": "com/venom/client/cheat/modules/ClipRecorder.java",
+      "name": "ClipRecorder",
+      "description": "Medal-style clip buffer + auto-triggers",
+      "category": "MISC",
+      "settings": [
+        "BufferSec",
+        "FPS",
+        "Quality",
+        "Scale%",
+        "Audio",
+        "MicFallback",
+        "Watermark",
+        "ClipOnDeath",
+        "ClipOnDamage",
+        "ClipOnLowHP",
+        "DmgTriggerHP",
+        "SaveOnDisable",
+        "AutoCD_Sec"
+      ],
+      "lines": 163
+    },
+    {
+      "class": "com/venom/client/cheat/modules/CropFarm.java",
+      "name": "CropFarm",
+      "description": "Harvest + replant crops in radius",
+      "category": "AUTOMATION",
+      "settings": [
+        "Radius",
+        "Replant",
+        "PlayerPause",
+        "ChatAlerts"
+      ],
+      "lines": 225
+    },
+    {
+      "class": "com/venom/client/cheat/modules/DeathCoords.java",
+      "name": "DeathCoords",
+      "description": "Logs your death location",
+      "category": "MISC",
+      "settings": [
+        "ChatAlert",
+        "KeepAfterRejoin"
+      ],
+      "lines": 47
+    },
+    {
+      "class": "com/venom/client/cheat/modules/Flight.java",
+      "name": "Flight",
+      "description": "Creative-style flight. DETECTABLE by physics ACs \\u2014 off for DonutSMP",
+      "category": "MOVEMENT",
+      "settings": [
+        "Speed",
+        "Hover"
+      ],
+      "lines": 50
+    },
+    {
+      "class": "com/venom/client/cheat/modules/Freecam.java",
+      "name": "Freecam",
+      "description": "Detach camera, fly freely \\u2014 zero packets, invisible to AC",
+      "category": "RENDER",
+      "settings": [
+        "Speed",
+        "SprintMul",
+        "SmoothFly",
+        "FreezeBody"
+      ],
+      "lines": 108
+    },
+    {
+      "class": "com/venom/client/cheat/modules/Fullbright.java",
+      "name": "Fullbright",
+      "description": "Max brightness \\u2014 purely client-side, invisible to AC",
+      "category": "RENDER",
+      "settings": [
+        "Gamma"
+      ],
+      "lines": 43
+    },
+    {
+      "class": "com/venom/client/cheat/modules/GuiSettings.java",
+      "name": "GuiSettings",
+      "description": "Customize ClickGUI: size, color, theme",
+      "category": "MISC",
+      "settings": [
+        "PanelWidth",
+        "Opacity%",
+        "Accent",
+        "Theme",
+        "CompactRows"
+      ],
+      "lines": 95
+    },
+    {
+      "class": "com/venom/client/cheat/modules/HudList.java",
+      "name": "HudList",
+      "description": "HUD list of enabled modules",
+      "category": "RENDER",
+      "settings": [
+        "Corner",
+        "Background",
+        "AccentBar",
+        "Watermark",
+        "Accent"
+      ],
+      "lines": 45
+    },
+    {
+      "class": "com/venom/client/cheat/modules/ItemESP.java",
+      "name": "ItemESP",
+      "description": "Dropped items glow + labels through walls",
+      "category": "RENDER",
+      "settings": [
+        "MaxDist",
+        "Labels",
+        "ShulkerOnly",
+        "MaxLabels"
+      ],
+      "lines": 75
+    },
+    {
+      "class": "com/venom/client/cheat/modules/KillAura.java",
+      "name": "KillAura",
+      "description": "Auto attack entities around you",
+      "category": "COMBAT",
+      "settings": [
+        "Range",
+        "MinCPS",
+        "MaxCPS",
+        "MaxFOV",
+        "PlayersOnly",
+        "Mobs",
+        "Rotate",
+        "LineOfSight",
+        "WaitCooldown",
+        "OnlyOnClick",
+        "PauseOnUse",
+        "PauseOnLag"
+      ],
+      "lines": 142
+    },
+    {
+      "class": "com/venom/client/cheat/modules/LogoutSpot.java",
+      "name": "LogoutSpot",
+      "description": "Marks where players logged out",
+      "category": "BASEFIND",
+      "settings": [
+        "ChatAlerts"
+      ],
+      "lines": 93
+    },
+    {
+      "class": "com/venom/client/cheat/modules/MobGrinder.java",
+      "name": "MobGrinder",
+      "description": "Kill mobs + vacuum drops at grinders",
+      "category": "AUTOMATION",
+      "settings": [
+        "KillRange",
+        "LootRadius",
+        "MinCPS",
+        "MaxCPS",
+        "HostilesOnly",
+        "PlayerPause",
+        "ChatAlerts"
+      ],
+      "lines": 169
+    },
+    {
+      "class": "com/venom/client/cheat/modules/NameTags.java",
+      "name": "ESP",
+      "description": "Glowing players + nametags + boxes through walls",
+      "category": "RENDER",
+      "settings": [
+        "MaxDist",
+        "MobsToo",
+        "Boxes",
+        "HealthBar",
+        "BoxName",
+        "Ghosts"
+      ],
+      "lines": 116
+    },
+    {
+      "class": "com/venom/client/cheat/modules/NoFall.java",
+      "name": "NoFall",
+      "description": "No fall damage. Client-side spoof \\u2014 mild on ACs",
+      "category": "MOVEMENT",
+      "settings": [
+        "MinFall",
+        "SoftLanding"
+      ],
+      "lines": 32
+    },
+    {
+      "class": "com/venom/client/cheat/modules/NoSlow.java",
+      "name": "NoSlow",
+      "description": "Less slowdown while using items",
+      "category": "MOVEMENT",
+      "settings": [
+        "Boost"
+      ],
+      "lines": 27
+    },
+    {
+      "class": "com/venom/client/cheat/modules/OrderFill.java",
+      "name": "OrderFill",
+      "description": "Auto-fills /orders for items in your inv",
+      "category": "AUTOMATION",
+      "settings": [
+        "IntervalMin",
+        "MinPayout",
+        "ChatAlerts"
+      ],
+      "lines": 281
+    },
+    {
+      "class": "com/venom/client/cheat/modules/PlayerAlert.java",
+      "name": "PlayerAlert",
+      "description": "Alerts when players enter range",
+      "category": "BASEFIND",
+      "settings": [
+        "Radius",
+        "ChatAlerts"
+      ],
+      "lines": 56
+    },
+    {
+      "class": "com/venom/client/cheat/modules/Reach.java",
+      "name": "Reach",
+      "description": "Extended attack range",
+      "category": "COMBAT",
+      "settings": [
+        "Bonus"
+      ],
+      "lines": 50
+    },
+    {
+      "class": "com/venom/client/cheat/modules/SpawnerFarm.java",
+      "name": "SpawnerFarm",
+      "description": "Collect spawner drops + /sell, on a cycle",
+      "category": "AUTOMATION",
+      "settings": [
+        "SpawnerRadius",
+        "CycleMinutes",
+        "PlayerPause",
+        "WalkToSpawners",
+        "CollectPages",
+        "ChatAlerts"
+      ],
+      "lines": 422
+    },
+    {
+      "class": "com/venom/client/cheat/modules/Speed.java",
+      "name": "Speed",
+      "description": "Move faster on ground. DETECTABLE by Grim \\u2014 keep under ~1.3",
+      "category": "MOVEMENT",
+      "settings": [
+        "Multiplier",
+        "WorkInAir"
+      ],
+      "lines": 37
+    },
+    {
+      "class": "com/venom/client/cheat/modules/Sprint.java",
+      "name": "Sprint",
+      "description": "Always sprint while walking \\u2014 indistinguishable from legit",
+      "category": "MOVEMENT",
+      "settings": [
+        "ReSprint"
+      ],
+      "lines": 30
+    },
+    {
+      "class": "com/venom/client/cheat/modules/StaffRadar.java",
+      "name": "StaffRadar",
+      "description": "Tab-list staff/target join detection",
+      "category": "BASEFIND",
+      "settings": [
+        "AutoLogout",
+        "AlertOnLeave",
+        "ChatAlerts"
+      ],
+      "lines": 110
+    },
+    {
+      "class": "com/venom/client/cheat/modules/StorageESP.java",
+      "name": "StorageESP",
+      "description": "Chests/spawners/shulkers through walls",
+      "category": "RENDER",
+      "settings": [
+        "Radius",
+        "Chests",
+        "Barrels",
+        "Shulkers",
+        "Spawners",
+        "EnderChests",
+        "Furnaces",
+        "Hoppers",
+        "Labels",
+        "Filter",
+        "DistanceFade",
+        "MaxMarkers"
+      ],
+      "lines": 136
+    },
+    {
+      "class": "com/venom/client/cheat/modules/Tracers.java",
+      "name": "Tracers",
+      "description": "Lines + edge arrows to entities & bases",
+      "category": "RENDER",
+      "settings": [
+        "Players",
+        "Hostiles",
+        "Items",
+        "BaseMarkers",
+        "Range",
+        "Origin",
+        "ShowNames",
+        "EdgeArrows",
+        "DistanceFade",
+        "Ghosts",
+        "GhostSec",
+        "ThickLines"
+      ],
+      "lines": 228
+    },
+    {
+      "class": "com/venom/client/cheat/modules/Triggerbot.java",
+      "name": "Triggerbot",
+      "description": "Attacks whatever you look at",
+      "category": "COMBAT",
+      "settings": [
+        "MinDelay",
+        "MaxDelay",
+        "WaitCooldown"
+      ],
+      "lines": 59
+    },
+    {
+      "class": "com/venom/client/cheat/modules/Velocity.java",
+      "name": "Velocity",
+      "description": "Reduces knockback (humanized)",
+      "category": "COMBAT",
+      "settings": [
+        "Mode",
+        "Chance%"
+      ],
+      "lines": 45
+    },
+    {
+      "class": "com/venom/client/cheat/modules/Zoom.java",
+      "name": "Zoom",
+      "description": "Hold-to-zoom FOV \\u2014 client-side only",
+      "category": "RENDER",
+      "settings": [
+        "ZoomFactor",
+        "HoldMode",
+        "SmoothZoom"
+      ],
+      "lines": 62
+    }
+  ],
+  "67client": [
+    {
+      "class": "dev/sixseven/module/Modules.java",
+      "name": "SusChunkFinder",
+      "description": "Finds long-loaded chunks \\u2014 bases \\u2014 via amethyst light & growth",
+      "category": "RENDER",
+      "settings": [
+        "Sensitivity",
+        "Amethyst",
+        "Kelp",
+        "Bamboo",
+        "Berries",
+        "Vines",
+        "Dripstone",
+        "Scan Speed",
+        "Render Y",
+        "Fill Opacity",
+        "Outline",
+        "Outline Opacity",
+        "Smart Mode",
+        "Merge Radius",
+        "Centroid Marker",
+        "Show on Radar",
+        "Notifications",
+        "Source",
+        "Controls",
+        "Volume",
+        "Hide When Idle",
+        "Watermark",
+        "ArrayList",
+        "FPS",
+        "Ping",
+        "Coordinates",
+        "Direction",
+        "TPS",
+        "CPS",
+        "Armor",
+        "Potions",
+        "Keystrokes",
+        "Radar",
+        "List Theme Sync",
+        "List Color",
+        "Radar Range",
+        "Radar Heads",
+        "Notify Duration",
+        "Blur",
+        "Blur Strength",
+        "Font",
+        "Color",
+        "Rainbow",
+        "Glow",
+        "Thickness",
+        "Fill",
+        "Animation"
+      ],
+      "lines": 136
+    },
+    {
+      "class": "dev/sixseven/module/impl/AimAssistModule.java",
+      "name": "AimAssist",
+      "description": "Legit aim assist \\u2014 smoothly pulls toward targets in range",
+      "category": "COMBAT",
+      "settings": [
+        "Range",
+        "Speed",
+        "Smoothness",
+        "Target",
+        "FOV",
+        "Vertical",
+        "Players",
+        "Hostiles",
+        "Passive",
+        "Invisibles",
+        "Wall Check",
+        "Always Active",
+        "Sticky Target"
+      ],
+      "lines": 57
+    },
+    {
+      "class": "dev/sixseven/module/impl/AnchorMacroModule.java",
+      "name": "Anchor Macro",
+      "description": "Automatically blows up respawn anchors",
+      "category": "COMBAT",
+      "settings": [
+        "Switch Delay",
+        "Glowstone Delay",
+        "Explode Delay",
+        "Totem Slot",
+        "Auto Switch Back",
+        "Switch Back Delay"
+      ],
+      "lines": 145
+    },
+    {
+      "class": "dev/sixseven/module/impl/ArmorTrimHiderModule.java",
+      "name": "ArmorTrimHider",
+      "description": "Hides or randomizes worn armor trims",
+      "category": "MISC",
+      "settings": [
+        "Mode",
+        "Own Armor"
+      ],
+      "lines": 99
+    },
+    {
+      "class": "dev/sixseven/module/impl/AutoClickerModule.java",
+      "name": "AutoClicker",
+      "description": "Automatically clicks.",
+      "category": "MISC",
+      "settings": [
+        "While In Screens",
+        "Left Click Mode",
+        "Left Click Delay",
+        "Right Click Mode",
+        "Right Click Delay"
+      ],
+      "lines": 112
+    },
+    {
+      "class": "dev/sixseven/module/impl/AutoCrystalModule.java",
+      "name": "Auto Crystal",
+      "description": "Hold RMB to auto place + break crystals, laying an obsidian base when needed",
+      "category": "COMBAT",
+      "settings": [
+        "Activate Key",
+        "Break Delay",
+        "Place Delay",
+        "Auto Obsidian",
+        "Obsidian Delay",
+        "Break Range",
+        "Switch Back"
+      ],
+      "lines": 253
+    },
+    {
+      "class": "dev/sixseven/module/impl/AutoInventoryTotemModule.java",
+      "name": "Inv Totem",
+      "description": "Moves totems only while inventory (E) is open \\u2014 click-based, not world-auto",
+      "category": "COMBAT",
+      "settings": [
+        "Delay",
+        "Force Totem",
+        "Hotbar Totem",
+        "Hotbar Slot",
+        "Hotbar Delay"
+      ],
+      "lines": 120
+    },
+    {
+      "class": "dev/sixseven/module/impl/AutoTotemModule.java",
+      "name": "Auto Totem",
+      "description": "Totem to offhand/hotbar \\u2014 hotbar select + F swap (+ SWAP from main inv when needed)",
+      "category": "COMBAT",
+      "settings": [
+        "Delay",
+        "Force Totem",
+        "Hotbar Totem",
+        "Hotbar Slot",
+        "Hotbar Delay"
+      ],
+      "lines": 151
+    },
+    {
+      "class": "dev/sixseven/module/impl/AutoTpaModule.java",
+      "name": "AutoTPA",
+      "description": "Spams TPA requests at a target on a humanized timer.",
+      "category": "MISC",
+      "settings": [
+        "Mode",
+        "Target",
+        "Delay",
+        "Humanize",
+        "Notify"
+      ],
+      "lines": 80
+    },
+    {
+      "class": "dev/sixseven/module/impl/AutoWalkModule.java",
+      "name": "AutoWalk",
+      "description": "Automatically walks forward.",
+      "category": "MISC",
+      "settings": [
+        "Mode",
+        "Direction",
+        "Disable On Input",
+        "Disable On Y Change",
+        "No Unloaded Chunks"
+      ],
+      "lines": 155
+    },
+    {
+      "class": "dev/sixseven/module/impl/BlockEntityEspModule.java",
+      "name": "BlockEntityESP",
+      "description": "Highlights block entities from raw packets",
+      "category": "RENDER",
+      "settings": [
+        "Mode",
+        "Range",
+        "Highlight Alpha",
+        "Tracers",
+        "Show Ghosts",
+        "Ghost Tint",
+        "Chunk Packets",
+        "BE Update Packets",
+        "World Rescan"
+      ],
+      "lines": 276
+    },
+    {
+      "class": "dev/sixseven/module/impl/BlockEspModule.java",
+      "name": "BlockESP",
+      "description": "Highlights chosen blocks through walls",
+      "category": "RENDER",
+      "settings": [
+        "Shape Mode",
+        "Default Outline Color",
+        "Fill Overlay",
+        "Tracers",
+        "Tracer",
+        "Default Tracer Tint",
+        "Highlight Alpha",
+        "Range Extra Chunks"
+      ],
+      "lines": 44
+    },
+    {
+      "class": "dev/sixseven/module/impl/ChatMacroModule.java",
+      "name": "ChatMacro",
+      "description": "Bindable chat command macros.",
+      "category": "CLIENT",
+      "settings": [
+        "Slot",
+        "Send Instantly",
+        "Message null",
+        "Key null"
+      ],
+      "lines": 66
+    },
+    {
+      "class": "dev/sixseven/module/impl/ChunkFinderModule.java",
+      "name": "Chunk Finder",
+      "description": "Highlights Donut SMP chunks that match a rare world signal worth checking.",
+      "category": "RENDER",
+      "settings": [
+        "Merge Radius"
+      ],
+      "lines": 202
+    },
+    {
+      "class": "dev/sixseven/module/impl/CoordSnapperModule.java",
+      "name": "CoordSnapper",
+      "description": "Copies looked-at coordinates with one key.",
+      "category": "MISC",
+      "settings": [
+        "Format",
+        "Target",
+        "Copy Key",
+        "Notify"
+      ],
+      "lines": 102
+    },
+    {
+      "class": "dev/sixseven/module/impl/CustomAccessoriesModule.java",
+      "name": "CustomAccessories",
+      "description": "Client-side cosmetics \\u2014 cape, trail, aura & crown",
+      "category": "VISUALS",
+      "settings": [
+        "Color",
+        "Rainbow",
+        "Glow",
+        "First Person",
+        "Cape",
+        "Cape Style",
+        "Cape Physics",
+        "Trail",
+        "Trail Style",
+        "Trail Length",
+        "Aura",
+        "Aura Style",
+        "Crown"
+      ],
+      "lines": 116
+    },
+    {
+      "class": "dev/sixseven/module/impl/CustomCrosshairModule.java",
+      "name": "CustomCrosshair",
+      "description": "Draws a custom crosshair",
+      "category": "MISC",
+      "settings": [
+        "Style",
+        "Size",
+        "Thickness",
+        "Gap",
+        "Color",
+        "Rainbow",
+        "Center Dot",
+        "Outline",
+        "Glow",
+        "Hide Vanilla"
+      ],
+      "lines": 169
+    },
+    {
+      "class": "dev/sixseven/module/impl/CustomFovModule.java",
+      "name": "CustomFOV",
+      "description": "Overrides the field of view",
+      "category": "MISC",
+      "settings": [
+        "FOV",
+        "Smooth",
+        "No Sprint Zoom",
+        "Speed FOV",
+        "Speed Strength"
+      ],
+      "lines": 99
+    },
+    {
+      "class": "dev/sixseven/module/impl/CustomGlintModule.java",
+      "name": "CustomGlint",
+      "description": "Recolors or restyles the enchantment glint",
+      "category": "MISC",
+      "settings": [
+        "Style",
+        "Mode",
+        "Color",
+        "Strength",
+        "Speed"
+      ],
+      "lines": 82
+    },
+    {
+      "class": "dev/sixseven/module/impl/DebugHoleEspModule.java",
+      "name": "DebugHoleESP",
+      "description": "Marks safe crystal-pvp holes",
+      "category": "RENDER",
+      "settings": [
+        "Depth",
+        "Safe",
+        "Unsafe",
+        "Tracers"
+      ],
+      "lines": 34
+    },
+    {
+      "class": "dev/sixseven/module/impl/DoubleAnchorModule.java",
+      "name": "Double Anchor",
+      "description": "Two rapid anchor charge\\u2192detonate cycles",
+      "category": "COMBAT",
+      "settings": [
+        "Activate Key",
+        "Timing",
+        "Detonate Slot",
+        "Re-Place",
+        "Switch Back"
+      ],
+      "lines": 191
+    },
+    {
+      "class": "dev/sixseven/module/impl/ElytraSwapModule.java",
+      "name": "Elytra Swap",
+      "description": "Swap between Elytra and Chestplate with a keybind",
+      "category": "COMBAT",
+      "settings": [
+        "Activate Key",
+        "Swap Delay",
+        "Switch Back",
+        "Switch Delay",
+        "Move To Slot",
+        "Elytra Slot"
+      ],
+      "lines": 142
+    },
+    {
+      "class": "dev/sixseven/module/impl/FakePayModule.java",
+      "name": "FakePay",
+      "description": "Fakes a /pay for clips \\u2014 blocks the real command",
+      "category": "MISC",
+      "settings": [
+        "Command",
+        "Feedback",
+        "Currency",
+        "Currency Color",
+        "Sounds",
+        "Check Balance",
+        "Self-Pay Guard"
+      ],
+      "lines": 143
+    },
+    {
+      "class": "dev/sixseven/module/impl/FakeRolesModule.java",
+      "name": "FakeRoles",
+      "description": "Fake [SR.MOD] / [MEDIA] / [SR.ADMIN] rank tag on your own name",
+      "category": "MISC",
+      "settings": [
+        "Role",
+        "Nametag",
+        "Tab List",
+        "Chat"
+      ],
+      "lines": 200
+    },
+    {
+      "class": "dev/sixseven/module/impl/FakeStatsModule.java",
+      "name": "FakeStats",
+      "description": "Fake balance + editable leaderboard, wired to FakePay",
+      "category": "MISC",
+      "settings": [
+        "Money",
+        "Money Line",
+        "Shards",
+        "Shards Line",
+        "Kills",
+        "Kills Line",
+        "Deaths",
+        "Deaths Line",
+        "Playtime",
+        "Playtime Line",
+        "Sidebar",
+        "Balance Command",
+        "Deduct On Pay"
+      ],
+      "lines": 185
+    },
+    {
+      "class": "dev/sixseven/module/impl/FastUseModule.java",
+      "name": "FastUse",
+      "description": "Removes item use cooldowns",
+      "category": "MISC",
+      "settings": [
+        "Items"
+      ],
+      "lines": 43
+    },
+    {
+      "class": "dev/sixseven/module/impl/FreeLookModule.java",
+      "name": "FreeLook",
+      "description": "Allows more rotation options in third person.",
+      "category": "MISC",
+      "settings": [
+        "Mode",
+        "Toggle Perspective",
+        "Through Walls",
+        "Camera Sensitivity",
+        "Arrows Control Opposite",
+        "Arrow Speed"
+      ],
+      "lines": 150
+    },
+    {
+      "class": "dev/sixseven/module/impl/FreecamModule.java",
+      "name": "Freecam",
+      "description": "Detached camera (WASD = fly). Body can keep walking; mining uses real aim.",
+      "category": "MISC",
+      "settings": [
+        "Speed",
+        "Vertical speed",
+        "Smoothing",
+        "Show own body",
+        "Show hands",
+        "Body uses movement keys",
+        "Look Sensitivity",
+        "Chunk distance"
+      ],
+      "lines": 485
+    },
+    {
+      "class": "dev/sixseven/module/impl/FullbrightModule.java",
+      "name": "FullBright",
+      "description": "Maximum brightness everywhere",
+      "category": "RENDER",
+      "settings": [
+        "Gamma"
+      ],
+      "lines": 18
+    },
+    {
+      "class": "dev/sixseven/module/impl/GambleRiggerModule.java",
+      "name": "GambleRigger",
+      "description": "Rig a dispenser/dropper gamble \\u2014 a fake slot-panel keypad that pulls every slot but the one you keep, then restores the exact layout.",
+      "category": "MISC",
+      "settings": [
+        "Click Delay",
+        "Keep Slot Stays",
+        "Chat Feedback"
+      ],
+      "lines": 321
+    },
+    {
+      "class": "dev/sixseven/module/impl/HitBoxModule.java",
+      "name": "HitBox",
+      "description": "Hitbox expander (neutered: undetectable = does not widen server hitboxes)",
+      "category": "COMBAT",
+      "settings": [
+        "Expand",
+        "Enable Render"
+      ],
+      "lines": 28
+    },
+    {
+      "class": "dev/sixseven/module/impl/HitParticlesModule.java",
+      "name": "HitParticles",
+      "description": "Themed particle bursts when you hit an entity",
+      "category": "VISUALS",
+      "settings": [
+        "Style",
+        "Amount",
+        "Size",
+        "Lifetime",
+        "Spread",
+        "Color",
+        "Rainbow",
+        "Glow",
+        "Shockwave"
+      ],
+      "lines": 249
+    },
+    {
+      "class": "dev/sixseven/module/impl/HoverTotemModule.java",
+      "name": "Hover Totem",
+      "description": "Equip totem when hovering over one in inventory",
+      "category": "COMBAT",
+      "settings": [
+        "Tick Delay",
+        "Hotbar Totem",
+        "Hotbar Slot",
+        "Auto Switch To Totem"
+      ],
+      "lines": 83
+    },
+    {
+      "class": "dev/sixseven/module/impl/JumpCirclesModule.java",
+      "name": "JumpCircles",
+      "description": "Stamps a glowing 67 on the ground when you jump",
+      "category": "CLIENT",
+      "settings": [
+        "Size",
+        "Color",
+        "Lifetime",
+        "Rainbow",
+        "Shockwave",
+        "Particles",
+        "Max"
+      ],
+      "lines": 107
+    },
+    {
+      "class": "dev/sixseven/module/impl/MaceBomberModule.java",
+      "name": "Mace Bomber",
+      "description": "Times a fully-charged mace smash on the way down",
+      "category": "COMBAT",
+      "settings": [
+        "Height",
+        "Mode",
+        "Auto Mace",
+        "Switch Back"
+      ],
+      "lines": 137
+    },
+    {
+      "class": "dev/sixseven/module/impl/MaceSwapModule.java",
+      "name": "Mace Swap",
+      "description": "Switches to mace when attacking",
+      "category": "COMBAT",
+      "settings": [
+        "Wind Burst",
+        "Breach",
+        "Only Sword",
+        "Only Axe",
+        "Switch Back",
+        "Switch Delay"
+      ],
+      "lines": 101
+    },
+    {
+      "class": "dev/sixseven/module/impl/MobEspModule.java",
+      "name": "MobESP",
+      "description": "Highlights hostile mobs",
+      "category": "RENDER",
+      "settings": [
+        "Hostile",
+        "Passive",
+        "Passive Too",
+        "Tracers"
+      ],
+      "lines": 22
+    },
+    {
+      "class": "dev/sixseven/module/impl/MotionBlurModule.java",
+      "name": "MotionBlur",
+      "description": "Cinematic motion blur",
+      "category": "VISUALS",
+      "settings": [
+        "Strength",
+        "Pink Trails",
+        "Tint",
+        "FPS Compensated"
+      ],
+      "lines": 46
+    },
+    {
+      "class": "dev/sixseven/module/impl/NameProtectModule.java",
+      "name": "NameProtect",
+      "description": "Hides player names in clips",
+      "category": "MISC",
+      "settings": [
+        "Your Alias",
+        "Others",
+        "Self Only"
+      ],
+      "lines": 231
+    },
+    {
+      "class": "dev/sixseven/module/impl/NameTagsModule.java",
+      "name": "NameTags",
+      "description": "HUD-styled nametags for players & items",
+      "category": "MISC",
+      "settings": [
+        "Players",
+        "Self",
+        "Items",
+        "Hide Player Tags",
+        "Hide Own Tag",
+        "Hide Other Tags",
+        "Armor",
+        "Held Item",
+        "Health",
+        "Distance",
+        "Item Amount",
+        "Scale",
+        "Opacity",
+        "Range"
+      ],
+      "lines": 32
+    },
+    {
+      "class": "dev/sixseven/module/impl/PlayerEspModule.java",
+      "name": "PlayerESP",
+      "description": "Highlights players through walls",
+      "category": "RENDER",
+      "settings": [
+        "Style",
+        "Color",
+        "Tracers"
+      ],
+      "lines": 22
+    },
+    {
+      "class": "dev/sixseven/module/impl/RegionMapModule.java",
+      "name": "RegionMap",
+      "description": "DonutSMP server region map on the HUD.",
+      "category": "RENDER",
+      "settings": [
+        "Opacity",
+        "Grid Lines",
+        "Cell Numbers",
+        "Legend"
+      ],
+      "lines": 112
+    },
+    {
+      "class": "dev/sixseven/module/impl/ShieldBreakerModule.java",
+      "name": "Shield Breaker",
+      "description": "Auto-switch to axe when target is blocking",
+      "category": "COMBAT",
+      "settings": [
+        "Switch Back",
+        "Axe Priority",
+        "Switch Delay"
+      ],
+      "lines": 130
+    },
+    {
+      "class": "dev/sixseven/module/impl/SkinProtectModule.java",
+      "name": "SkinProtect",
+      "description": "Replaces skins so clips can't dox skins",
+      "category": "MISC",
+      "settings": [
+        "Skin IGN",
+        "Apply To"
+      ],
+      "lines": 135
+    },
+    {
+      "class": "dev/sixseven/module/impl/SpawnerNametagsModule.java",
+      "name": "SpawnerNametags",
+      "description": "Shows spawner type + activation range",
+      "category": "RENDER",
+      "settings": [
+        "Nametag",
+        "Box",
+        "Range Ring",
+        "Distance",
+        "Opacity",
+        "Tracers"
+      ],
+      "lines": 40
+    },
+    {
+      "class": "dev/sixseven/module/impl/SpawnerProtectModule.java",
+      "name": "SpawnerProtect",
+      "description": "Auto-salvages your spawners when a stranger approaches, then logs out.",
+      "category": "MISC",
+      "settings": [
+        "Stacks To Deposit",
+        "Trigger Range",
+        "Rotation Speed",
+        "Detect Block Updates",
+        "Whitelist",
+        "Break Range",
+        "Double Check",
+        "Double Check Window",
+        "Webhook URL"
+      ],
+      "lines": 812
+    },
+    {
+      "class": "dev/sixseven/module/impl/StaffListModule.java",
+      "name": "StaffList",
+      "description": "Lists online staff on the HUD (DonutSMP coloured-star detection)",
+      "category": "MISC",
+      "settings": [
+        "Detect By",
+        "Staff Names",
+        "Rank Keywords",
+        "Star Symbols",
+        "Font Icons",
+        "Show Rank",
+        "Show Ping",
+        "Vanished Staff",
+        "Max Rows",
+        "Alerts",
+        "Alert Sound"
+      ],
+      "lines": 129
+    },
+    {
+      "class": "dev/sixseven/module/impl/StorageEspModule.java",
+      "name": "StorageESP",
+      "description": "Highlights chests, barrels, shulkers",
+      "category": "RENDER",
+      "settings": [
+        "Mode",
+        "Range",
+        "Highlight Alpha",
+        "Tracers",
+        "Hide Opened"
+      ],
+      "lines": 152
+    },
+    {
+      "class": "dev/sixseven/module/impl/SwingSpeedModule.java",
+      "name": "SwingSpeed",
+      "description": "Adjusts hand swing animation speed",
+      "category": "CLIENT",
+      "settings": [
+        "Speed"
+      ],
+      "lines": 22
+    },
+    {
+      "class": "dev/sixseven/module/impl/TriggerbotModule.java",
+      "name": "Triggerbot",
+      "description": "Auto-attacks entities on crosshair",
+      "category": "COMBAT",
+      "settings": [
+        "Min Delay",
+        "Max Delay",
+        "Only Item",
+        "Item Filter",
+        "Only Crit",
+        "Check Shield"
+      ],
+      "lines": 110
+    },
+    {
+      "class": "dev/sixseven/module/impl/WeatherNotifierModule.java",
+      "name": "WeatherNotifier",
+      "description": "Themed toast when the weather changes",
+      "category": "MISC",
+      "settings": [
+        "Rain",
+        "Thunder",
+        "Sound",
+        "Output"
+      ],
+      "lines": 100
+    },
+    {
+      "class": "dev/sixseven/module/impl/ZoomModule.java",
+      "name": "Zoom",
+      "description": "Optical zoom on a key",
+      "category": "MISC",
+      "settings": [
+        "Factor",
+        "Smooth"
+      ],
+      "lines": 41
+    }
+  ],
+  "euphoria": [
+    {
+      "class": "net/euphoria/client/module/impl/client/HotkeysModule.java",
+      "name": "Hotkeys",
+      "description": "Lists the modules you have bound to a key, and their keys.",
+      "category": "CLIENT",
+      "settings": [],
+      "lines": 32
+    },
+    {
+      "class": "net/euphoria/client/module/impl/client/HudModule.java",
+      "name": "HUD",
+      "description": "Module list, coordinates and status overlays.",
+      "category": "CLIENT",
+      "settings": [
+        "Overworld Coords",
+        "Nether Coords",
+        "Ping",
+        "FPS",
+        "Logo",
+        "Module List",
+        "Potions",
+        "Target HUD",
+        "Players Only",
+        "Show On Look",
+        "Show Gear",
+        "Armor HUD",
+        "Armor Layout",
+        "Wear As",
+        "Include Hands",
+        "Cooldown",
+        "Cooldown Dial",
+        "Toast Style",
+        "Shadow",
+        "Custom Accent",
+        "Accent Color"
+      ],
+      "lines": 185
+    },
+    {
+      "class": "net/euphoria/client/module/impl/client/PerformanceModule.java",
+      "name": "Performance",
+      "description": "Reduces background work and image memory while keeping effects and features. Disable to compare FPS.",
+      "category": "CLIENT",
+      "settings": [
+        "Optimize Client",
+        "Show Stats",
+        "Frustum Culling",
+        "Scan Budget ms"
+      ],
+      "lines": 101
+    },
+    {
+      "class": "net/euphoria/client/module/impl/client/RadarModule.java",
+      "name": "Radar",
+      "description": "A round radar of the players around you.",
+      "category": "CLIENT",
+      "settings": [
+        "Range",
+        "Size",
+        "Rotate",
+        "Player Color"
+      ],
+      "lines": 64
+    },
+    {
+      "class": "net/euphoria/client/module/impl/client/RegionMapModule.java",
+      "name": "Region Map",
+      "description": "DonutSMP goliath map with directional indicator.",
+      "category": "CLIENT",
+      "settings": [
+        "Cell Size",
+        "Player Scale",
+        "Text Scale",
+        "Opacity",
+        "Shadow",
+        "Show Goliath Numbers",
+        "Show Legend",
+        "Show Coordinates",
+        "Player Indicator"
+      ],
+      "lines": 71
+    },
+    {
+      "class": "net/euphoria/client/module/impl/client/SpotifyHudModule.java",
+      "name": "Spotify HUD",
+      "description": "Shows what Spotify is playing, with synced lyrics and optional media keys.",
+      "category": "CLIENT",
+      "settings": [
+        "Show Artist",
+        "Show Album Art",
+        "Show Progress",
+        "Scroll Long Titles",
+        "Show Lyrics",
+        "Lyric Lines",
+        "Lyric Motion",
+        "Lyric Highlight",
+        "Lyrics Online",
+        "Sky Lyrics",
+        "Sky Song Title",
+        "Sky Emojis",
+        "Sky Emoji Style",
+        "Sky Follows View",
+        "Sky Height",
+        "Sky Text Size",
+        "Sky Title Size",
+        "Sky Emoji Size",
+        "Sky Opacity",
+        "Sky Text Color",
+        "Sky Title Color",
+        "Sky Glow From Atmosphere",
+        "Sky Glow Color",
+        "Sky Glow",
+        "Easter Eggs",
+        "Pink Water",
+        "Card Width",
+        "Title Color",
+        "Artist Color",
+        "Lyrics Color",
+        "Upcoming Lyrics Color",
+        "Highlight Color",
+        "Show When Idle",
+        "Media Keys",
+        "Play / Pause",
+        "Next Track",
+        "Previous Track"
+      ],
+      "lines": 717
+    },
+    {
+      "class": "net/euphoria/client/module/impl/combat/AimAssistModule.java",
+      "name": "Aim Assist",
+      "description": "Eases your crosshair onto the nearest enemy player while you move the mouse.",
+      "category": "COMBAT",
+      "settings": [
+        "Range",
+        "FOV",
+        "Speed",
+        "Weapons Only",
+        "Vertical"
+      ],
+      "lines": 216
+    },
+    {
+      "class": "net/euphoria/client/module/impl/combat/AnchorAuraModule.java",
+      "name": "Anchor Aura",
+      "description": "Places, charges and detonates respawn anchors on nearby enemies.",
+      "category": "COMBAT",
+      "settings": [
+        "Min Damage",
+        "Max Self Damage",
+        "Render",
+        "Render Color",
+        "Turn Speed",
+        "Protect Loot"
+      ],
+      "lines": 486
+    },
+    {
+      "class": "net/euphoria/client/module/impl/combat/AutoCityModule.java",
+      "name": "Auto City",
+      "description": "Mines a surround block of the best enemy in a hole, then turns off so Crystal Aura can blow through it.",
+      "category": "COMBAT",
+      "settings": [],
+      "lines": 265
+    },
+    {
+      "class": "net/euphoria/client/module/impl/combat/AutoInvTotemModule.java",
+      "name": "Auto Inventory Totem",
+      "description": "Refills the offhand totem after a pop through the inventory or a hotbar swap; Double Hand also keeps one in the main hand while in danger.",
+      "category": "COMBAT",
+      "settings": [
+        "Mode",
+        "Hotbar Refill",
+        "Hotbar Slot",
+        "Reaction Delay",
+        "Swap Delay",
+        "Close Delay",
+        "Switch Back Delay",
+        "Double Hand"
+      ],
+      "lines": 444
+    },
+    {
+      "class": "net/euphoria/client/module/impl/combat/AutoTotemModule.java",
+      "name": "Auto Totem",
+      "description": "Refills an empty offhand with a totem from your inventory, at a human pace you choose with Refill Delay.",
+      "category": "COMBAT",
+      "settings": [
+        "Refill Delay",
+        "Use Hotbar Totems"
+      ],
+      "lines": 275
+    },
+    {
+      "class": "net/euphoria/client/module/impl/combat/AutoTrapModule.java",
+      "name": "Auto Trap",
+      "description": "Boxes the nearest enemy in with obsidian: sides at feet and head height, then the top.",
+      "category": "COMBAT",
+      "settings": [
+        "Range",
+        "Rotate",
+        "Blocks Per Tick",
+        "Top Block",
+        "Show Target"
+      ],
+      "lines": 278
+    },
+    {
+      "class": "net/euphoria/client/module/impl/combat/CrystalAuraModule.java",
+      "name": "Crystal Aura",
+      "description": "Places and breaks end crystals for the most damage.",
+      "category": "COMBAT",
+      "settings": [
+        "Require Hold",
+        "Place Delay",
+        "Break Delay",
+        "Min Damage",
+        "Max Self Damage",
+        "Face Place",
+        "Auto Obsidian",
+        "Switch Back",
+        "Turn Speed",
+        "View Angle",
+        "Human Pace",
+        "Protect Loot",
+        "Render",
+        "Render Color",
+        "Hold Key",
+        "Force Face Place"
+      ],
+      "lines": 1055
+    },
+    {
+      "class": "net/euphoria/client/module/impl/combat/CrystalMacroModule.java",
+      "name": "Crystal Macro",
+      "description": "Breaks and places crystals while you hold right-click.",
+      "category": "COMBAT",
+      "settings": [
+        "Break Delay",
+        "Place Delay",
+        "Auto Obsidian",
+        "Obsidian Delay",
+        "Switch Back",
+        "Max Self Damage",
+        "Human Pace"
+      ],
+      "lines": 436
+    },
+    {
+      "class": "net/euphoria/client/module/impl/combat/CrystalOptimizerModule.java",
+      "name": "Crystal Optimizer",
+      "description": "Removes crystals client-side as soon as your hit breaks them.",
+      "category": "COMBAT",
+      "settings": [],
+      "lines": 306
+    },
+    {
+      "class": "net/euphoria/client/module/impl/combat/FakeLagModule.java",
+      "name": "Fake Lag",
+      "description": "Holds your outgoing packets for a moment so the server sees you a little behind. Dynamic: only while you walk at the player you aim at.",
+      "category": "COMBAT",
+      "settings": [
+        "Mode",
+        "Delay (ms)",
+        "Range",
+        "Show Server Position"
+      ],
+      "lines": 289
+    },
+    {
+      "class": "net/euphoria/client/module/impl/combat/FastXpModule.java",
+      "name": "FastXP",
+      "description": "Throws experience bottles faster while use is held.",
+      "category": "COMBAT",
+      "settings": [
+        "Delay"
+      ],
+      "lines": 70
+    },
+    {
+      "class": "net/euphoria/client/module/impl/combat/FriendGuardModule.java",
+      "name": "Friend Guard",
+      "description": "Stops you from hitting players on your friends list.",
+      "category": "COMBAT",
+      "settings": [],
+      "lines": 86
+    },
+    {
+      "class": "net/euphoria/client/module/impl/combat/HoverTotemModule.java",
+      "name": "Hover Totem",
+      "description": "Swaps a hovered totem from any open container into the offhand or selected hotbar slot.",
+      "category": "COMBAT",
+      "settings": [
+        "Hotbar Refill",
+        "Hotbar Slot"
+      ],
+      "lines": 79
+    },
+    {
+      "class": "net/euphoria/client/module/impl/combat/JumpResetModule.java",
+      "name": "Jump Reset",
+      "description": "Jumps the tick knockback lands to take less of it.",
+      "category": "COMBAT",
+      "settings": [],
+      "lines": 69
+    },
+    {
+      "class": "net/euphoria/client/module/impl/combat/KeyThrowModule.java",
+      "name": "Key Throw",
+      "description": "Throws a pearl or a wind charge with a key and swaps back.",
+      "category": "COMBAT",
+      "settings": [
+        "Pearl Key",
+        "Wind Charge Key"
+      ],
+      "lines": 151
+    },
+    {
+      "class": "net/euphoria/client/module/impl/combat/KillAuraModule.java",
+      "name": "Kill Aura",
+      "description": "Attacks nearby targets without moving your camera.",
+      "category": "COMBAT",
+      "settings": [
+        "Players",
+        "Hostiles",
+        "Priority",
+        "Crits"
+      ],
+      "lines": 273
+    },
+    {
+      "class": "net/euphoria/client/module/impl/combat/KnockbackDelayModule.java",
+      "name": "Knockback Delay",
+      "description": "Takes some hits' knockback a random moment late: a little in the air, longer on the ground.",
+      "category": "COMBAT",
+      "settings": [
+        "Chance (%)",
+        "Air Delay Min (ms)",
+        "Air Delay Max (ms)",
+        "Ground Delay Min (ms)",
+        "Ground Delay Max (ms)",
+        "Not In Water",
+        "Only Near Enemies"
+      ],
+      "lines": 167
+    },
+    {
+      "class": "net/euphoria/client/module/impl/combat/MaceModule.java",
+      "name": "Mace",
+      "description": "Swaps to the strongest mace for smash hits, with an optional smash assist.",
+      "category": "COMBAT",
+      "settings": [
+        "Auto Swap",
+        "Pick",
+        "Breach Swap",
+        "Swap Back",
+        "Smash Assist",
+        "Smash Timing",
+        "Min Fall",
+        "Mobs"
+      ],
+      "lines": 244
+    },
+    {
+      "class": "net/euphoria/client/module/impl/combat/ShieldBreakerModule.java",
+      "name": "Shield Breaker",
+      "description": "Swaps to an axe for any hit into a raised shield. Auto also makes the hit.",
+      "category": "COMBAT",
+      "settings": [
+        "Mode",
+        "Switch Back"
+      ],
+      "lines": 149
+    },
+    {
+      "class": "net/euphoria/client/module/impl/combat/SingleAnchorMacroModule.java",
+      "name": "Anchor Macro",
+      "description": "Places, charges and blows up respawn anchors on right-click.",
+      "category": "COMBAT",
+      "settings": [
+        "Mode",
+        "Delay",
+        "Safe Anchor",
+        "If Unguarded",
+        "Switch Back",
+        "Protect Loot"
+      ],
+      "lines": 589
+    },
+    {
+      "class": "net/euphoria/client/module/impl/combat/SpearLungeModule.java",
+      "name": "Spear Swap",
+      "description": "Swaps to your Lunge spear and lunges. Reach Poke stabs with a spear past sword reach.",
+      "category": "COMBAT",
+      "settings": [
+        "Reach Poke",
+        "Switch Back",
+        "Lunge Key"
+      ],
+      "lines": 221
+    },
+    {
+      "class": "net/euphoria/client/module/impl/combat/TriggerbotModule.java",
+      "name": "Triggerbot",
+      "description": "Hits the entity under the crosshair once the swing is charged, with a reaction delay.",
+      "category": "COMBAT",
+      "settings": [
+        "Reaction",
+        "Crits",
+        "Hold Attack",
+        "Players",
+        "Hostiles",
+        "Invisible",
+        "Weapons Only"
+      ],
+      "lines": 218
+    },
+    {
+      "class": "net/euphoria/client/module/impl/combat/WTapRecodeModule.java",
+      "name": "WTapRecodeModule",
+      "description": "",
+      "category": "",
+      "settings": [
+        "Mode",
+        "Hold"
+      ],
+      "lines": 93
+    },
+    {
+      "class": "net/euphoria/client/module/impl/combat/bot/CrystalBotModule.java",
+      "name": "Crystal PvP Bot",
+      "description": "Crystal-fights the nearest enemy player: steers the Crystal and Anchor Aura, knocks them up, breaks their hole, guards, eats, mends, refills and pearls.",
+      "category": "COMBAT",
+      "settings": [
+        "Fight Range",
+        "Use Anchors",
+        "Knock-Up Hits",
+        "Break Holes",
+        "Guard Anchors",
+        "Surround Self",
+        "Gapple Below HP",
+        "Mend Armor",
+        "Escape Pearl",
+        "Chase Pearls",
+        "Refill Hotbar",
+        "Learn Rivals",
+        "Strafe"
+      ],
+      "lines": 2177
+    },
+    {
+      "class": "net/euphoria/client/module/impl/combat/bot/SwordBotModule.java",
+      "name": "Sword PvP Bot",
+      "description": "Fights the nearest enemy player with a sword or axe: keeps out of their reach while charging, times crits, strafes and eats gapples.",
+      "category": "COMBAT",
+      "settings": [
+        "Style",
+        "Fight Range",
+        "Turn Speed",
+        "Strafe",
+        "Jump Crits",
+        "Jump Reset",
+        "Gapple Below HP"
+      ],
+      "lines": 303
+    },
+    {
+      "class": "net/euphoria/client/module/impl/donutmacros/AhSellModule.java",
+      "name": "AH Sell",
+      "description": "Lists up to 9 items from your inventory on the Auction House at your price or the cheapest price.",
+      "category": "DONUT_MACROS",
+      "settings": [
+        "Items",
+        "Pricing",
+        "Item ",
+        "Enchantments ",
+        "Price ",
+        "Undercut By",
+        "Price Check (s)",
+        "Relist Higher At (x undercut)",
+        "Ignore Drops Over (x undercut)",
+        "Sales Check (s)",
+        "Items Per Listing",
+        "Max Listings",
+        "Listing Delay (s)"
+      ],
+      "lines": 197
+    },
+    {
+      "class": "net/euphoria/client/module/impl/donutmacros/AhSniperModule.java",
+      "name": "AH Sniper",
+      "description": "Refreshes the AH and instantly buys your item below your price, with optional auto selling.",
+      "category": "DONUT_MACROS",
+      "settings": [
+        "Item",
+        "Buy Below (each)",
+        "Enchantments",
+        "Enchant Match",
+        "Min Time Left (h)",
+        "Refresh Every (ms)",
+        "Wait After Page Change (ms)",
+        "Max Total Spend",
+        "Only Buy With Confirm",
+        "Stop After (buys, 0 = never)",
+        "Auto Sell",
+        "Sell Price (each)"
+      ],
+      "lines": 173
+    },
+    {
+      "class": "net/euphoria/client/module/impl/donutmacros/AutoSellModule.java",
+      "name": "Auto Sell",
+      "description": "Keeps the /sell menu open and keeps selling everything that is not on your Never Sell list.",
+      "category": "DONUT_MACROS",
+      "settings": [
+        "Never Sell"
+      ],
+      "lines": 207
+    },
+    {
+      "class": "net/euphoria/client/module/impl/donutmacros/AutoTpaHereModule.java",
+      "name": "Tpahere Kill Bot",
+      "description": "Sends tpahere requests to online players one by one, pauses when someone arrives and fights them. Servers can detect this.",
+      "category": "DONUT_MACROS",
+      "settings": [
+        "Command",
+        "Order",
+        "Letters",
+        "Start Letter",
+        "Include 0-9 and _",
+        "Bedrock Players Only",
+        "Repeat Forever",
+        "Delay (s)",
+        "Skip Offline Players",
+        "New Players First",
+        "Send For (min, 0 = always)",
+        "Then Rest (min)",
+        "Pause Radius",
+        "Resume After (s)",
+        "Attack",
+        "Attack Radius",
+        "Sword Slot (0 = auto)",
+        "Eat Below (hearts, 0 = never)",
+        "Apple Slot (0 = auto)",
+        "Eat Cooldown (s)",
+        "Enchanted Apples First",
+        "Auto Respawn",
+        "Respawn Command",
+        "Auto Sell",
+        "Never Request",
+        "Never Sell"
+      ],
+      "lines": 1501
+    },
+    {
+      "class": "net/euphoria/client/module/impl/donutmacros/OrderAhSellerModule.java",
+      "name": "Order AH Trader",
+      "description": "Sells an item on the Auction House, undercuts other sellers and restocks through orders.",
+      "category": "DONUT_MACROS",
+      "settings": [
+        "Product",
+        "Item",
+        "Min Price (each)",
+        "Enchantments",
+        "Restock With Orders",
+        "Order Amount",
+        "Order Price",
+        "Fixed Order Price (each)",
+        "Beat By",
+        "Max Order Price (each)",
+        "Undercut By",
+        "Price Check (s)",
+        "Sales Check (s)",
+        "Items Per Listing",
+        "Max Listings",
+        "Listing Delay (s)",
+        "Relist Higher At (x undercut)",
+        "Ignore Drops Over (x undercut)",
+        "Collect Up To (slots)",
+        "Order Check (s)"
+      ],
+      "lines": 239
+    },
+    {
+      "class": "net/euphoria/client/module/impl/donutmacros/OrderDropperModule.java",
+      "name": "Order Dropper",
+      "description": "Opens one of your orders, collects it and drops the chosen number of pages, then turns off.",
+      "category": "DONUT_MACROS",
+      "settings": [
+        "Order Slot (0 = first)",
+        "Pages To Drop",
+        "Drop Delay (s)"
+      ],
+      "lines": 221
+    },
+    {
+      "class": "net/euphoria/client/module/impl/donutmacros/PanicPayModule.java",
+      "name": "Panic Pay",
+      "description": "Sells your whole inventory and armor with /sell, then pays all your money to one player.",
+      "category": "DONUT_MACROS",
+      "settings": [
+        "Pay To",
+        "Sell Armor",
+        "Sell Offhand"
+      ],
+      "lines": 519
+    },
+    {
+      "class": "net/euphoria/client/module/impl/donutmacros/TpMacroModule.java",
+      "name": "Tp Macro",
+      "description": "Sends /tpa or /tpahere to one player on a timer.",
+      "category": "DONUT_MACROS",
+      "settings": [
+        "Command",
+        "Player",
+        "Interval (s)"
+      ],
+      "lines": 111
+    },
+    {
+      "class": "net/euphoria/client/module/impl/misc/AirStuckModule.java",
+      "name": "Air Stuck",
+      "description": "Freezes you in place, even mid-air.",
+      "category": "MOVEMENT",
+      "settings": [],
+      "lines": 51
+    },
+    {
+      "class": "net/euphoria/client/module/impl/misc/AmethystBypassModule.java",
+      "name": "Amethyst Bypass",
+      "description": "Shows amethyst geodes hidden by anti-xray.",
+      "category": "BASE_RAID",
+      "settings": [
+        "Method",
+        "Min Cells",
+        "Tracer"
+      ],
+      "lines": 405
+    },
+    {
+      "class": "net/euphoria/client/module/impl/misc/AntiGhostBlockModule.java",
+      "name": "Anti Ghost Block",
+      "description": "Stops invisible ghost blocks when mining: a broken block stays visible until the server confirms the break.",
+      "category": "MISC",
+      "settings": [],
+      "lines": 136
+    },
+    {
+      "class": "net/euphoria/client/module/impl/misc/AntiTrapModule.java",
+      "name": "Anti Trap",
+      "description": "Allows you to escape from armor stands and chest minecarts.",
+      "category": "DONUT",
+      "settings": [
+        "Remove Existing",
+        "Prevent Spawn",
+        "Armor Stands",
+        "Chest Minecarts"
+      ],
+      "lines": 129
+    },
+    {
+      "class": "net/euphoria/client/module/impl/misc/AntiVanishModule.java",
+      "name": "Anti Vanish",
+      "description": "Detects vanished players.",
+      "category": "DONUT",
+      "settings": [],
+      "lines": 1465
+    },
+    {
+      "class": "net/euphoria/client/module/impl/misc/AutoClickerModule.java",
+      "name": "Auto Clicker",
+      "description": "Clicks the left and/or right mouse button at a randomised, human CPS.",
+      "category": "MISC",
+      "settings": [
+        "Left",
+        "Left Min CPS",
+        "Left Max CPS",
+        "Right",
+        "Right Min CPS",
+        "Right Max CPS",
+        "Randomization",
+        "Only While Held",
+        "Break Blocks"
+      ],
+      "lines": 253
+    },
+    {
+      "class": "net/euphoria/client/module/impl/misc/AutoEatModule.java",
+      "name": "Auto Eat",
+      "description": "Eats hotbar or offhand food once hunger or health drops too low.",
+      "category": "MISC",
+      "settings": [
+        "Hunger",
+        "Health"
+      ],
+      "lines": 165
+    },
+    {
+      "class": "net/euphoria/client/module/impl/misc/AutoReconnectModule.java",
+      "name": "Auto Reconnect",
+      "description": "Reconnects to the last server after an unexpected disconnect.",
+      "category": "MISC",
+      "settings": [
+        "Delay"
+      ],
+      "lines": 122
+    },
+    {
+      "class": "net/euphoria/client/module/impl/misc/AutoRelogModule.java",
+      "name": "Auto Relog",
+      "description": "Relogs once when you go down to deepslate level.",
+      "category": "DONUT",
+      "settings": [
+        "Y Level",
+        "Delay"
+      ],
+      "lines": 150
+    },
+    {
+      "class": "net/euphoria/client/module/impl/misc/BlockNotifierModule.java",
+      "name": "Block Notifier",
+      "description": "Shows a toast with the block and its coordinates when one of your chosen blocks shows up.",
+      "category": "MISC",
+      "settings": [
+        "Sound"
+      ],
+      "lines": 178
+    },
+    {
+      "class": "net/euphoria/client/module/impl/misc/ChatMacroModule.java",
+      "name": "Chat Macro",
+      "description": "Sends chat messages or commands with a key press.",
+      "category": "MISC",
+      "settings": [
+        "Slots",
+        "On Press",
+        "Cooldown (s)",
+        "Macro "
+      ],
+      "lines": 160
+    },
+    {
+      "class": "net/euphoria/client/module/impl/misc/CoordSnapperModule.java",
+      "name": "Coord Snapper",
+      "description": "Copies the coordinates you look at or stand on with one key.",
+      "category": "MISC",
+      "settings": [
+        "Target",
+        "Range",
+        "Stop at Fluids",
+        "Format",
+        "Include Dimension",
+        "Chat Confirmation",
+        "Webhook",
+        "Webhook URL",
+        "Key"
+      ],
+      "lines": 281
+    },
+    {
+      "class": "net/euphoria/client/module/impl/misc/DiscordPresenceModule.java",
+      "name": "Discord Presence",
+      "description": "Shows Euphoria Client and the server you are on in your Discord status.",
+      "category": "CLIENT",
+      "settings": [
+        "Show Server IP",
+        "Invite In Status",
+        "Application ID",
+        "Discord Button",
+        "Refresh Presence"
+      ],
+      "lines": 342
+    },
+    {
+      "class": "net/euphoria/client/module/impl/misc/DonutNoFallModule.java",
+      "name": "Donut NoFall",
+      "description": "Take no fall damage on DonutSMP.",
+      "category": "MOVEMENT",
+      "settings": [],
+      "lines": 99
+    },
+    {
+      "class": "net/euphoria/client/module/impl/misc/FastUseModule.java",
+      "name": "Fast Use",
+      "description": "Places blocks and uses items faster while use is held.",
+      "category": "MISC",
+      "settings": [
+        "Delay",
+        "Blocks",
+        "Items"
+      ],
+      "lines": 77
+    },
+    {
+      "class": "net/euphoria/client/module/impl/misc/FreecamModule.java",
+      "name": "Freecam",
+      "description": "Detached camera.",
+      "category": "MISC",
+      "settings": [
+        "Speed",
+        "Vertical",
+        "Smooth",
+        "Body",
+        "Hands",
+        "Keys Move Body",
+        "Keep Walking",
+        "Scroll Speed",
+        "Reset Scroll Speed",
+        "Chunks"
+      ],
+      "lines": 402
+    },
+    {
+      "class": "net/euphoria/client/module/impl/misc/GoliathRtpModule.java",
+      "name": "Goliath RTP",
+      "description": "Opens a map of every goliath: pick as many as you like and it uses /rtp until you land on one of them.",
+      "category": "DONUT",
+      "settings": [],
+      "lines": 178
+    },
+    {
+      "class": "net/euphoria/client/module/impl/misc/LegitAutoToolModule.java",
+      "name": "Legit Auto Tool",
+      "description": "Auto tool that only switches hotbar slots like a player.",
+      "category": "MISC",
+      "settings": [
+        "Drill Instabreak",
+        "Delay"
+      ],
+      "lines": 289
+    },
+    {
+      "class": "net/euphoria/client/module/impl/misc/MediaBaseFinderModule.java",
+      "name": "Media Base Finder",
+      "description": "Tells you which DonutSMP media are on the goliath you land on (after /rtp), where their base most likely is.",
+      "category": "BASE_RAID",
+      "settings": [
+        "Report Empty Goliaths",
+        "Status Box",
+        "Scale"
+      ],
+      "lines": 350
+    },
+    {
+      "class": "net/euphoria/client/module/impl/misc/NameProtectModule.java",
+      "name": "Name Protect",
+      "description": "Shows aliases instead of player names on your screen.",
+      "category": "MISC",
+      "settings": [
+        "Your Alias",
+        "Extra Names",
+        "Others",
+        "Others Label"
+      ],
+      "lines": 518
+    },
+    {
+      "class": "net/euphoria/client/module/impl/misc/NetheriteFinderModule.java",
+      "name": "Netherite Finder",
+      "description": "Boxes Nether chunk sections hiding ancient debris.",
+      "category": "DONUT",
+      "settings": [
+        "Near Color",
+        "Far Color",
+        "Fade Distance",
+        "Range",
+        "Chunk Tracers",
+        "Tracer Count",
+        "Advanced Finder",
+        "Show Probes",
+        "Probe Style",
+        "Mark Missing From %"
+      ],
+      "lines": 188
+    },
+    {
+      "class": "net/euphoria/client/module/impl/misc/NoInvLeakModule.java",
+      "name": "No Inv Leak",
+      "description": "Hides your items on screen for screen shares. Stream Only keeps them visible to you alone.",
+      "category": "MISC",
+      "settings": [
+        "Style",
+        "Fill Empty Slots",
+        "Stream Only",
+        "Borderless Fullscreen",
+        "Hide Tooltips",
+        "Hide Item Name",
+        "Hide Selected Slot",
+        "Euphoria HUD"
+      ],
+      "lines": 287
+    },
+    {
+      "class": "net/euphoria/client/module/impl/misc/PlayerBypassModule.java",
+      "name": "Player Bypass",
+      "description": "Finds hidden players from light data and from chunks that keep ticking outside your simulation distance.",
+      "category": "BASE_RAID",
+      "settings": [
+        "Opacity",
+        "Tracers",
+        "Sensitivity",
+        "Sound",
+        "Show Coordinates",
+        "Auto Disconnect",
+        "Auto RTP",
+        "RTP Command",
+        "Scan Time (s)",
+        "RTP Delay (s)",
+        "RTP Timeout (s)",
+        "Max RTPs (0 = unlimited)",
+        "Stop On Suspect",
+        "Menu Item"
+      ],
+      "lines": 491
+    },
+    {
+      "class": "net/euphoria/client/module/impl/misc/PlayerDetectionModule.java",
+      "name": "Player Detection",
+      "description": "Detects when players are in the world.",
+      "category": "DONUT",
+      "settings": [
+        "Modules To Toggle",
+        "Disconnect",
+        "Notification Mode",
+        "Toggle On Detect",
+        "User Whitelist",
+        "Webhook",
+        "Webhook URL",
+        "Self Ping",
+        "Discord ID",
+        "Enable Panic Pay",
+        "Target Player",
+        "Amount"
+      ],
+      "lines": 360
+    },
+    {
+      "class": "net/euphoria/client/module/impl/misc/SkinChangeModule.java",
+      "name": "Skin Change",
+      "description": "Wear any player's skin client-side.",
+      "category": "MISC",
+      "settings": [
+        "Self Player",
+        "Others Player"
+      ],
+      "lines": 273
+    },
+    {
+      "class": "net/euphoria/client/module/impl/misc/SlowSwingModule.java",
+      "name": "Slow Swing",
+      "description": "Control hand swing animation speed.",
+      "category": "MISC",
+      "settings": [
+        "Speed"
+      ],
+      "lines": 34
+    },
+    {
+      "class": "net/euphoria/client/module/impl/misc/SpamModule.java",
+      "name": "Spam",
+      "description": "Spams specified messages in chat.",
+      "category": "MISC",
+      "settings": [
+        "Delay",
+        "Disable On Leave",
+        "Disable On Disconnect",
+        "Randomise",
+        "Auto Split Messages",
+        "Split Length",
+        "Split Delay",
+        "Bypass",
+        "Include Uppercase Characters",
+        "Length",
+        "Messages"
+      ],
+      "lines": 184
+    },
+    {
+      "class": "net/euphoria/client/module/impl/misc/SpawnerProtectModule.java",
+      "name": "Spawner Protect",
+      "description": "Protects spawners on block updates; player arrivals only send webhook notifications.",
+      "category": "DONUT",
+      "settings": [
+        "Stack To Deposit",
+        "Trigger Range",
+        "Rotation Speed",
+        "Detect Block Updates",
+        "Whitelist",
+        "Break Range",
+        "Block Update Threshold",
+        "Block Update Window",
+        "Webhook URL"
+      ],
+      "lines": 709
+    },
+    {
+      "class": "net/euphoria/client/module/impl/misc/StaffListModule.java",
+      "name": "Staff List",
+      "description": "Lists online DonutSMP staff.",
+      "category": "DONUT",
+      "settings": [
+        "Region Alert"
+      ],
+      "lines": 721
+    },
+    {
+      "class": "net/euphoria/client/module/impl/misc/StaffLiveModule.java",
+      "name": "Staff Live",
+      "description": "Tells you when DonutSMP staff go live on YouTube or TikTok: a chat line with a watch link, a chime, and a panel with the stream title while they are live. Channels are yt:handle or tt:handle.",
+      "category": "DONUT",
+      "settings": [
+        "Check Every (s)",
+        "Scale",
+        "Channels"
+      ],
+      "lines": 352
+    },
+    {
+      "class": "net/euphoria/client/module/impl/misc/TridentUtilModule.java",
+      "name": "Trident Util",
+      "description": "Use tridents out of water and charge them faster.",
+      "category": "MOVEMENT",
+      "settings": [
+        "Charge Scale",
+        "No Water"
+      ],
+      "lines": 43
+    },
+    {
+      "class": "net/euphoria/client/module/impl/misc/WeatherNotifierModule.java",
+      "name": "Weather Notifier",
+      "description": "Shows an advancement-style toast when it starts raining.",
+      "category": "MISC",
+      "settings": [
+        "Sound"
+      ],
+      "lines": 95
+    },
+    {
+      "class": "net/euphoria/client/module/impl/movement/AutoJumpModule.java",
+      "name": "Auto Jump",
+      "description": "Automatically jumps.",
+      "category": "MOVEMENT",
+      "settings": [
+        "Mode",
+        "Jump If",
+        "Velocity Height"
+      ],
+      "lines": 67
+    },
+    {
+      "class": "net/euphoria/client/module/impl/movement/AutoWalkModule.java",
+      "name": "Auto Walk",
+      "description": "Automatically walks forward.",
+      "category": "MOVEMENT",
+      "settings": [
+        "Simple Direction",
+        "Disable On Input",
+        "Disable On Y Change",
+        "No Unloaded Chunks"
+      ],
+      "lines": 181
+    },
+    {
+      "class": "net/euphoria/client/module/impl/movement/BoatFlyModule.java",
+      "name": "Boat Fly",
+      "description": "Transforms your boat (or any ridden vehicle) into a plane.",
+      "category": "MOVEMENT",
+      "settings": [
+        "Speed",
+        "Vertical Speed",
+        "Fall Speed",
+        "Anti Fly Kick",
+        "Delay",
+        "Cancel Server Packets"
+      ],
+      "lines": 117
+    },
+    {
+      "class": "net/euphoria/client/module/impl/movement/BoatNoclipModule.java",
+      "name": "Boat Noclip",
+      "description": "Fly your boat through blocks and entities.",
+      "category": "MOVEMENT",
+      "settings": [
+        "Speed",
+        "Speed Inside Blocks",
+        "Vertical Speed",
+        "Fall Speed",
+        "Lava Protection",
+        "Anti Fly Kick",
+        "Delay"
+      ],
+      "lines": 388
+    },
+    {
+      "class": "net/euphoria/client/module/impl/movement/ClickTpModule.java",
+      "name": "Click TP",
+      "description": "Teleports you to the block you click on.",
+      "category": "MOVEMENT",
+      "settings": [],
+      "lines": 166
+    },
+    {
+      "class": "net/euphoria/client/module/impl/movement/ElytraFlyModule.java",
+      "name": "Elytra Fly",
+      "description": "Gives you more control over your elytra.",
+      "category": "MOVEMENT",
+      "settings": [
+        "Mode",
+        "Auto Take Off",
+        "Fall Multiplier",
+        "Horizontal Speed",
+        "Vertical Speed",
+        "Acceleration",
+        "Acceleration Step",
+        "Acceleration Start",
+        "Stop In Water",
+        "No Unloaded Chunks",
+        "Auto Hover",
+        "No Crash",
+        "Crash Look Ahead",
+        "Insta Drop",
+        "Pitch40 Lower Bounds",
+        "Pitch40 Upper Bounds",
+        "Pitch40 Rotate Speed Up",
+        "Pitch40 Rotate Speed Down",
+        "Auto Jump",
+        "Yaw Lock",
+        "Yaw",
+        "Pitch Lock",
+        "Pitch",
+        "Restart",
+        "Restart Delay",
+        "Sprint Constantly",
+        "Manual Takeoff",
+        "Elytra Replace",
+        "Replace Durability",
+        "Chest Swap",
+        "Replenish Fireworks",
+        "Replenish Slot",
+        "Auto Pilot",
+        "Use Fireworks",
+        "Firework Delay",
+        "Minimum Height"
+      ],
+      "lines": 459
+    },
+    {
+      "class": "net/euphoria/client/module/impl/movement/ElytraSwapModule.java",
+      "name": "Elytra Swap",
+      "description": "Swaps between your chestplate and elytra with one key.",
+      "category": "MOVEMENT",
+      "settings": [
+        "Swap Back on Landing",
+        "Landing Delay",
+        "Key"
+      ],
+      "lines": 352
+    },
+    {
+      "class": "net/euphoria/client/module/impl/movement/EntityControlModule.java",
+      "name": "Entity Control",
+      "description": "Lets you control rideable entities without a saddle.",
+      "category": "MOVEMENT",
+      "settings": [
+        "Boats",
+        "Horses",
+        "Camels",
+        "Pigs",
+        "Striders",
+        "Nautiluses",
+        "Happy Ghasts",
+        "Spoof Saddle",
+        "Max Jump",
+        "Lock Yaw",
+        "Cancel Server Packets"
+      ],
+      "lines": 102
+    },
+    {
+      "class": "net/euphoria/client/module/impl/movement/EntitySpeedModule.java",
+      "name": "Entity Speed",
+      "description": "Makes you go faster horizontally when riding entities.",
+      "category": "MOVEMENT",
+      "settings": [
+        "Horizontal Speed",
+        "Only On Ground",
+        "In Water"
+      ],
+      "lines": 52
+    },
+    {
+      "class": "net/euphoria/client/module/impl/movement/FlyModule.java",
+      "name": "Fly",
+      "description": "Lets you fly.",
+      "category": "MOVEMENT",
+      "settings": [
+        "Mode",
+        "Speed",
+        "Vertical Speed Match",
+        "No Sneak",
+        "Anti Kick Mode",
+        "Anti Kick Delay",
+        "Anti Kick Off Time"
+      ],
+      "lines": 316
+    },
+    {
+      "class": "net/euphoria/client/module/impl/movement/JesusModule.java",
+      "name": "Jesus",
+      "description": "Walk on liquids and powder snow like Jesus.",
+      "category": "MOVEMENT",
+      "settings": [
+        "Powder Snow",
+        "NCP Bypass",
+        "Slow Down",
+        "Water Mode",
+        "Dip If Burning",
+        "Water Dip On Sneak",
+        "Water Dip On Fall",
+        "Water Dip Fall Height",
+        "Lava Mode",
+        "Dip If Resistant",
+        "Lava Dip On Sneak",
+        "Lava Dip On Fall",
+        "Lava Dip Fall Height"
+      ],
+      "lines": 371
+    },
+    {
+      "class": "net/euphoria/client/module/impl/movement/NoJumpDelayModule.java",
+      "name": "No Jump Delay",
+      "description": "Removes the delay between jumps.",
+      "category": "MOVEMENT",
+      "settings": [
+        "Cooldown",
+        "Variance"
+      ],
+      "lines": 47
+    },
+    {
+      "class": "net/euphoria/client/module/impl/movement/SneakModule.java",
+      "name": "Sneak",
+      "description": "Sneaks for you.",
+      "category": "MOVEMENT",
+      "settings": [
+        "Mode"
+      ],
+      "lines": 53
+    },
+    {
+      "class": "net/euphoria/client/module/impl/movement/SpeedModule.java",
+      "name": "Speed",
+      "description": "Modifies your movement speed when moving on the ground.",
+      "category": "MOVEMENT",
+      "settings": [
+        "Mode",
+        "Vanilla Speed",
+        "Strafe Speed",
+        "Speed Limit",
+        "Timer",
+        "In Liquids",
+        "When Sneaking",
+        "Only On Ground"
+      ],
+      "lines": 157
+    },
+    {
+      "class": "net/euphoria/client/module/impl/movement/SpiderModule.java",
+      "name": "Spider",
+      "description": "Allows you to climb walls like a spider.",
+      "category": "MOVEMENT",
+      "settings": [
+        "Climb Speed"
+      ],
+      "lines": 49
+    },
+    {
+      "class": "net/euphoria/client/module/impl/movement/SprintModule.java",
+      "name": "Sprint",
+      "description": "Keeps you sprinting while you move forward, like vanilla Toggle Sprint.",
+      "category": "MOVEMENT",
+      "settings": [],
+      "lines": 38
+    },
+    {
+      "class": "net/euphoria/client/module/impl/movement/TridentBoostModule.java",
+      "name": "Trident Boost",
+      "description": "Boosts you when using riptide with a trident.",
+      "category": "MOVEMENT",
+      "settings": [
+        "Boost",
+        "Out Of Water"
+      ],
+      "lines": 48
+    },
+    {
+      "class": "net/euphoria/client/module/impl/render/AtmosphereModule.java",
+      "name": "Atmosphere",
+      "description": "A custom sky with stars and an aurora.",
+      "category": "VISUALS",
+      "settings": [
+        "Theme",
+        "Night Sky Color",
+        "Sunset Color",
+        "Aurora Color",
+        "Aurora Top Color",
+        "Sky Shader",
+        "Daytime Strength",
+        "Shader Brightness",
+        "Shader Speed",
+        "Shader Stars",
+        "Nebula / Aurora Strength",
+        "Galaxy Band",
+        "Gradient Sky",
+        "Keep In Rain",
+        "Sun & Moon Glow",
+        "Stars",
+        "Star Brightness",
+        "Milky Way",
+        "Milky Way Brightness",
+        "Shooting Stars",
+        "Aurora",
+        "Aurora Brightness",
+        "Aurora Speed",
+        "Cloud Colors",
+        "End Sky",
+        "Nether Colors"
+      ],
+      "lines": 368
+    },
+    {
+      "class": "net/euphoria/client/module/impl/render/BetterSusChunkModule.java",
+      "name": "Better Sus Chunk",
+      "description": "Marks chunks no player has been near: areas with overdue natural growth rule themselves out.",
+      "category": "BASE_RAID",
+      "settings": [
+        "Simulation Distance",
+        "Chunk Color",
+        "Sensitivity",
+        "Hole Filter",
+        "Hole Distance",
+        "Custom Flags"
+      ],
+      "lines": 979
+    },
+    {
+      "class": "net/euphoria/client/module/impl/render/BlockEntityDebugModule.java",
+      "name": "Block Entity Debug",
+      "description": "Renders every leaked block entity as ESP (always-on Netty capture), plus blocks the server hides but still gives away through chest/crafter events, sounds and light.",
+      "category": "BASE_RAID",
+      "settings": [
+        "Detection",
+        "Block Filter",
+        "Chat Notifications",
+        "Show NBT",
+        "Hidden Block Hints",
+        "Light Leaks",
+        "Tracers",
+        "Custom Tracer Color",
+        "Tracer Color"
+      ],
+      "lines": 345
+    },
+    {
+      "class": "net/euphoria/client/module/impl/render/BlockEspModule.java",
+      "name": "Block ESP",
+      "description": "Highlights chosen blocks; touching blocks merge into one shape.",
+      "category": "RENDER",
+      "settings": [
+        "Tracers"
+      ],
+      "lines": 113
+    },
+    {
+      "class": "net/euphoria/client/module/impl/render/BlockOverlayModule.java",
+      "name": "Block Overlay",
+      "description": "A smooth, animated outline and fill on the block you look at.",
+      "category": "VISUALS",
+      "settings": [
+        "Style",
+        "Color Mode",
+        "Color",
+        "Second Color",
+        "Flow",
+        "Fill Opacity",
+        "Width",
+        "Glow",
+        "Smooth",
+        "Smooth Speed",
+        "Mining Progress",
+        "Face Only",
+        "See Through"
+      ],
+      "lines": 540
+    },
+    {
+      "class": "net/euphoria/client/module/impl/render/ChunkScannerModule.java",
+      "name": "Chunk Scanner",
+      "description": "Marks suspicious chunks with signs of player activity.",
+      "category": "BASE_RAID",
+      "settings": [
+        "Advanced Scanner",
+        "Seed",
+        "Sensitivity",
+        "Spread Radius",
+        "Chunk Color",
+        "Tracers",
+        "Sound"
+      ],
+      "lines": 800
+    },
+    {
+      "class": "net/euphoria/client/module/impl/render/ColorGradingModule.java",
+      "name": "Color Grading",
+      "description": "Adds color, contrast and a vignette to the world.",
+      "category": "VISUALS",
+      "settings": [
+        "Vibrance",
+        "Contrast",
+        "Brightness",
+        "Warmth",
+        "Vignette"
+      ],
+      "lines": 63
+    },
+    {
+      "class": "net/euphoria/client/module/impl/render/CustomCrosshairModule.java",
+      "name": "Custom Crosshair",
+      "description": "Draws a configurable crosshair in place of the vanilla one.",
+      "category": "VISUALS",
+      "settings": [
+        "Style",
+        "Size",
+        "Gap",
+        "Thickness",
+        "Center Dot",
+        "Outline",
+        "Color",
+        "Custom Color",
+        "Target Tint",
+        "Target Color",
+        "Dynamic Gap",
+        "Spread"
+      ],
+      "lines": 335
+    },
+    {
+      "class": "net/euphoria/client/module/impl/render/CustomFovModule.java",
+      "name": "Custom Fov",
+      "description": "Changes your field of view (FOV).",
+      "category": "VISUALS",
+      "settings": [
+        "FOV"
+      ],
+      "lines": 80
+    },
+    {
+      "class": "net/euphoria/client/module/impl/render/CustomGlintModule.java",
+      "name": "Custom Glint",
+      "description": "Recolours the enchantment glint and changes its speed and pattern size.",
+      "category": "VISUALS",
+      "settings": [
+        "Color",
+        "Item Color",
+        "Separate Armor",
+        "Armor Color",
+        "Intensity",
+        "Speed",
+        "Pattern Size"
+      ],
+      "lines": 297
+    },
+    {
+      "class": "net/euphoria/client/module/impl/render/EspModule.java",
+      "name": "ESP",
+      "description": "Highlights players, hostile and passive mobs with outlines, boxes and tracers.",
+      "category": "RENDER",
+      "settings": [
+        "Players",
+        "Hostile Mobs",
+        "Passive Mobs",
+        "Ignore Self",
+        "Box",
+        "Tracers",
+        "Custom Tracer Color",
+        "Tracer Color",
+        "Shape",
+        "Range",
+        "Max Entities",
+        "Player Color",
+        "Highlight Friends",
+        "Friend Color",
+        "Hostile Color",
+        "Passive Color",
+        "Fill Alpha",
+        "Line Width"
+      ],
+      "lines": 252
+    },
+    {
+      "class": "net/euphoria/client/module/impl/render/FloatingRelicsModule.java",
+      "name": "Floating Relics",
+      "description": "Glowing orbs float around you and leave a trail as they move.",
+      "category": "VISUALS",
+      "settings": [
+        "Style",
+        "Trail Length",
+        "Count",
+        "Size",
+        "Spread",
+        "Bounce",
+        "Drift",
+        "Block Bounce"
+      ],
+      "lines": 689
+    },
+    {
+      "class": "net/euphoria/client/module/impl/render/FreelookModule.java",
+      "name": "Freelook",
+      "description": "Turns the camera and the player separately.",
+      "category": "RENDER",
+      "settings": [
+        "Mode",
+        "Toggle Perspective",
+        "Camera Sensitivity",
+        "Arrows Control Opposite",
+        "Arrow Speed"
+      ],
+      "lines": 132
+    },
+    {
+      "class": "net/euphoria/client/module/impl/render/FullbrightModule.java",
+      "name": "Fullbright",
+      "description": "Brighten dark areas by overriding the client lightmap gamma.",
+      "category": "RENDER",
+      "settings": [
+        "Gamma"
+      ],
+      "lines": 29
+    },
+    {
+      "class": "net/euphoria/client/module/impl/render/HandAuraModule.java",
+      "name": "Hand Aura",
+      "description": "Adds a glowing outline to your hand and held item.",
+      "category": "VISUALS",
+      "settings": [
+        "Color",
+        "Glow Color",
+        "Aura",
+        "Reach",
+        "Rim",
+        "Sheen",
+        "Sheen Color",
+        "Breathe"
+      ],
+      "lines": 120
+    },
+    {
+      "class": "net/euphoria/client/module/impl/render/HandModelModule.java",
+      "name": "3D Hand",
+      "description": "Shows your own arm holding the item in first person: swords, tools, items and blocks.",
+      "category": "VISUALS",
+      "settings": [
+        "Items",
+        "Main Hand",
+        "Off Hand"
+      ],
+      "lines": 84
+    },
+    {
+      "class": "net/euphoria/client/module/impl/render/HandsModule.java",
+      "name": "Hand Pose",
+      "description": "Moves, rotates and resizes your first-person hands.",
+      "category": "VISUALS",
+      "settings": [
+        "Link Hands",
+        "Editing",
+        "Glide",
+        "Offset X",
+        "Offset Y",
+        "Offset Z",
+        "Pitch",
+        "Yaw",
+        "Roll",
+        "Scale",
+        "Reset Hand"
+      ],
+      "lines": 144
+    },
+    {
+      "class": "net/euphoria/client/module/impl/render/HeadCosmeticModule.java",
+      "name": "HeadCosmeticModule",
+      "description": "",
+      "category": "",
+      "settings": [],
+      "lines": 181
+    },
+    {
+      "class": "net/euphoria/client/module/impl/render/HitParticlesModule.java",
+      "name": "Hit Particles",
+      "description": "Spawns particles where your hits land.",
+      "category": "VISUALS",
+      "settings": [
+        "Type",
+        "Amount",
+        "Spread",
+        "Origin",
+        "Only Crits",
+        "Targets",
+        "Color",
+        "Custom Color",
+        "Dust Size"
+      ],
+      "lines": 187
+    },
+    {
+      "class": "net/euphoria/client/module/impl/render/HoleEspModule.java",
+      "name": "Hole ESP",
+      "description": "Highlights holes, tunnels, and staircases.",
+      "category": "RENDER",
+      "settings": [
+        "Detection",
+        "Scan Radius",
+        "Chunks/Tick",
+        "Scan Budget ms",
+        "Only Air Blocks",
+        "Min Y Offset",
+        "Max Y Offset",
+        "Min Hole Depth",
+        "Min Tunnel Length",
+        "Min Tunnel Height",
+        "Max Tunnel Height",
+        "Min Stair Length",
+        "Min Stair Height",
+        "Max Stair Height",
+        "Fill",
+        "Outline",
+        "Line Width",
+        "1x1 Line",
+        "1x1 Fill",
+        "3x1 Line",
+        "3x1 Fill",
+        "Tunnel Line",
+        "Tunnel Fill",
+        "Stair Line",
+        "Stair Fill"
+      ],
+      "lines": 733
+    },
+    {
+      "class": "net/euphoria/client/module/impl/render/ItemEspModule.java",
+      "name": "Item ESP",
+      "description": "Highlights selected dropped items with model outlines and tracers.",
+      "category": "RENDER",
+      "settings": [
+        "Range",
+        "Outline",
+        "Tracers"
+      ],
+      "lines": 94
+    },
+    {
+      "class": "net/euphoria/client/module/impl/render/JumpCirclesModule.java",
+      "name": "Jump Circles",
+      "description": "Draws a fading Euphoria ring where you jump.",
+      "category": "VISUALS",
+      "settings": [
+        "Color",
+        "Custom Color",
+        "Size",
+        "Duration",
+        "Logo",
+        "Others"
+      ],
+      "lines": 479
+    },
+    {
+      "class": "net/euphoria/client/module/impl/render/LightEspModule.java",
+      "name": "Light Debug",
+      "description": "Highlights artificial light underground.",
+      "category": "BASE_RAID",
+      "settings": [
+        "Render Radius",
+        "Min Light",
+        "Denoise",
+        "Color"
+      ],
+      "lines": 235
+    },
+    {
+      "class": "net/euphoria/client/module/impl/render/LowHealthWarningModule.java",
+      "name": "Low Health Warning",
+      "description": "Flashes the screen edges when your health is low.",
+      "category": "RENDER",
+      "settings": [
+        "Warn Below",
+        "Count Absorption",
+        "Pulse",
+        "Intensity",
+        "Reach",
+        "Edge Line",
+        "Color",
+        "Glow Color",
+        "Edge Color"
+      ],
+      "lines": 177
+    },
+    {
+      "class": "net/euphoria/client/module/impl/render/MotionBlurModule.java",
+      "name": "Motion Blur",
+      "description": "Adds motion blur when you turn.",
+      "category": "VISUALS",
+      "settings": [
+        "Strength"
+      ],
+      "lines": 59
+    },
+    {
+      "class": "net/euphoria/client/module/impl/render/NametagsModule.java",
+      "name": "Nametags",
+      "description": "Player nametags with held items, armour, health, ping and distance.",
+      "category": "RENDER",
+      "settings": [
+        "Ping",
+        "Held Items",
+        "Seen Items",
+        "Armor",
+        "Durability",
+        "Health",
+        "Hide Vanilla",
+        "Dropped Items",
+        "Range",
+        "Max Tags",
+        "Scale",
+        "Min Scale",
+        "Background Alpha"
+      ],
+      "lines": 441
+    },
+    {
+      "class": "net/euphoria/client/module/impl/render/NoRenderModule.java",
+      "name": "No Render",
+      "description": "Hide selected overlays, screen effects and entity renders.",
+      "category": "RENDER",
+      "settings": [
+        "Fire Overlay",
+        "Totem Animation",
+        "Pumpkin & Powder Snow",
+        "Nausea & Portal",
+        "Blindness & Darkness",
+        "Spawner Mob",
+        "Falling Blocks",
+        "Weather",
+        "Lava Fog",
+        "Entity Fire"
+      ],
+      "lines": 86
+    },
+    {
+      "class": "net/euphoria/client/module/impl/render/PearlTrajectoryModule.java",
+      "name": "Pearl Trajectory",
+      "description": "Predicts where a held pearl lands and previews the flight of thrown pearls.",
+      "category": "RENDER",
+      "settings": [
+        "Predict",
+        "Trail",
+        "Others' Pearls",
+        "Landing",
+        "Landing Info",
+        "Glow",
+        "Gradient",
+        "Color",
+        "End Color",
+        "Hit Color",
+        "Line Width"
+      ],
+      "lines": 353
+    },
+    {
+      "class": "net/euphoria/client/module/impl/render/PharaohHeaddressModule.java",
+      "name": "PharaohHeaddressModule",
+      "description": "",
+      "category": "",
+      "settings": [
+        "Style",
+        "Stripes",
+        "Broad Collar",
+        "Size",
+        "Color",
+        "Gold Color",
+        "Inlay Color",
+        "Gem Color",
+        "Gem Glow",
+        "Glint",
+        "On Friends"
+      ],
+      "lines": 148
+    },
+    {
+      "class": "net/euphoria/client/module/impl/render/RelicParticlesModule.java",
+      "name": "Particles",
+      "description": "Egyptian particles for totem pops, projectiles and footsteps.",
+      "category": "VISUALS",
+      "settings": [
+        "Totem Pops",
+        "Pop Glyph",
+        "Pop Burst",
+        "Own Pops",
+        "Projectiles",
+        "Pearls",
+        "Arrows",
+        "Tridents",
+        "Trail Glyph",
+        "Trail Density",
+        "Footsteps",
+        "Step Glyph",
+        "Step Density",
+        "Size",
+        "Lifetime",
+        "Limit",
+        "Halo",
+        "Color",
+        "Main Color",
+        "Second Color"
+      ],
+      "lines": 353
+    },
+    {
+      "class": "net/euphoria/client/module/impl/render/ShaderEspModule.java",
+      "name": "Glow ESP",
+      "description": "Outlines entities through walls with a glow.",
+      "category": "RENDER",
+      "settings": [
+        "Players",
+        "Passives",
+        "Items",
+        "Crystals",
+        "Mark Target",
+        "Color",
+        "Player Color",
+        "Friend Color",
+        "Passive Color",
+        "Item Color",
+        "Crystal Color",
+        "Target Color",
+        "Stroke",
+        "Aura",
+        "Aura Reach",
+        "Fill",
+        "Sheen",
+        "Sheen Color",
+        "Breathe",
+        "Distance",
+        "Limit"
+      ],
+      "lines": 310
+    },
+    {
+      "class": "net/euphoria/client/module/impl/render/SpawnerNametagsModule.java",
+      "name": "Spawner Nametags",
+      "description": "Shows each spawner's mob and activation range over the block.",
+      "category": "RENDER",
+      "settings": [
+        "Range",
+        "Activation Radius"
+      ],
+      "lines": 239
+    },
+    {
+      "class": "net/euphoria/client/module/impl/render/SpawnerNotifierModule.java",
+      "name": "Spawner Notifier",
+      "description": "Scans chunks for mob spawners and highlights them.",
+      "category": "DONUT",
+      "settings": [
+        "Sound",
+        "Render",
+        "Color"
+      ],
+      "lines": 160
+    },
+    {
+      "class": "net/euphoria/client/module/impl/render/StorageEspModule.java",
+      "name": "Storage ESP",
+      "description": "Highlights storage blocks and spawners with per-type colours.",
+      "category": "BASE_RAID",
+      "settings": [
+        "Tracers"
+      ],
+      "lines": 380
+    },
+    {
+      "class": "net/euphoria/client/module/impl/render/SusChunkFinderModule.java",
+      "name": "Sus Chunk Finder",
+      "description": "Finds chunks with signs of player activity from grown amethyst, kelp, vines, bamboo, cocoa and bee nests.",
+      "category": "BASE_RAID",
+      "settings": [
+        "Method",
+        "Simulation Distance",
+        "Sensitivity",
+        "Chunk Color",
+        "Tracers",
+        "Detect Mined Clusters",
+        "Mined Color"
+      ],
+      "lines": 1100
+    },
+    {
+      "class": "net/euphoria/client/module/impl/render/SwingAnimationModule.java",
+      "name": "Swing Animation",
+      "description": "Changes your first-person swing animation.",
+      "category": "VISUALS",
+      "settings": [
+        "Style",
+        "Tempo",
+        "Intensity",
+        "Offhand Too",
+        "Combat Only"
+      ],
+      "lines": 192
+    },
+    {
+      "class": "net/euphoria/client/module/impl/render/TargetEspModule.java",
+      "name": "Target ESP",
+      "description": "Draws an Egyptian mark on your combat target.",
+      "category": "VISUALS",
+      "settings": [
+        "Style",
+        "Color",
+        "Main Color",
+        "Second Color",
+        "Hit Color",
+        "Scale",
+        "Tempo",
+        "Opacity",
+        "Memory",
+        "Crosshair Pick",
+        "Players Only",
+        "Hit Flash",
+        "Through Walls"
+      ],
+      "lines": 436
+    },
+    {
+      "class": "net/euphoria/client/module/impl/render/TimeChangerModule.java",
+      "name": "Time Changer",
+      "description": "Makes you able to set a custom time.",
+      "category": "RENDER",
+      "settings": [
+        "Time"
+      ],
+      "lines": 93
+    },
+    {
+      "class": "net/euphoria/client/module/impl/render/TotemSpiritModule.java",
+      "name": "Totem Spirit",
+      "description": "A glowing ghost rises when a player pops a totem.",
+      "category": "VISUALS",
+      "settings": [
+        "Ka Time",
+        "Ascent",
+        "Look",
+        "Opacity",
+        "Ka Pose",
+        "Ankh Crest",
+        "Ground Seal",
+        "Own Pops",
+        "Through Walls",
+        "Color",
+        "Body Color",
+        "Aura Color"
+      ],
+      "lines": 383
+    },
+    {
+      "class": "net/euphoria/client/module/impl/render/TracersModule.java",
+      "name": "Tracers",
+      "description": "Displays tracer lines to specified entities.",
+      "category": "RENDER",
+      "settings": [
+        "Players",
+        "Animals",
+        "Water Animals",
+        "Monsters",
+        "Ambient",
+        "Misc",
+        "Ignore Self",
+        "Ignore Friends",
+        "Show Invisible",
+        "Style",
+        "Target",
+        "Stem",
+        "Max Distance",
+        "Distance Offscreen",
+        "Size Offscreen",
+        "Blink Offscreen",
+        "Blink Offscreen Speed",
+        "Distance Colors",
+        "Show Friend Colors",
+        "Team Colors",
+        "Friend Color",
+        "Players Color",
+        "Animals Color",
+        "Water Animals Color",
+        "Monsters Color",
+        "Ambient Color",
+        "Misc Color"
+      ],
+      "lines": 279
+    },
+    {
+      "class": "net/euphoria/client/module/impl/render/TrajectoriesModule.java",
+      "name": "Trajectories",
+      "description": "Shows where your projectiles will land.",
+      "category": "RENDER",
+      "settings": [
+        "Aim Preview",
+        "Ghost Arc",
+        "In Flight",
+        "Others' Shots",
+        "Range",
+        "Bows & Crossbows",
+        "Tridents",
+        "Throwables",
+        "Ender Pearls",
+        "Path",
+        "Flow",
+        "Color",
+        "Path Color",
+        "Thickness",
+        "Halo",
+        "Through Walls",
+        "Marker",
+        "Marker Scale",
+        "Target Box",
+        "Hit Color",
+        "Flight Time"
+      ],
+      "lines": 1066
+    },
+    {
+      "class": "net/euphoria/client/module/impl/render/WaypointsModule.java",
+      "name": "Waypoints",
+      "description": "Saved places shown on screen with distance. Entries are \\\"Name x y z\\\", optionally ending in nether or end.",
+      "category": "RENDER",
+      "settings": [
+        "Death Waypoints",
+        "Death Memory",
+        "Show In Other Dimension",
+        "Show Distance",
+        "Max Distance",
+        "Hide Within",
+        "Scale",
+        "Color",
+        "Death Color",
+        "Waypoints",
+        "Add Here Key",
+        "Add Here"
+      ],
+      "lines": 367
+    },
+    {
+      "class": "net/euphoria/client/module/impl/render/WeaponInspectModule.java",
+      "name": "CS Knife",
+      "description": "Knife skins for your sword and CS-style inspects with a key of your choice (F by default); hold the key to keep the knife spinning.",
+      "category": "VISUALS",
+      "settings": [
+        "Knife Skin",
+        "Style",
+        "Items",
+        "Speed",
+        "Knife Size",
+        "Show Arm",
+        "Deploy Animation",
+        "Slash Trail",
+        "Trail Length",
+        "Blade Sparkle",
+        "Sneak Skips Inspect",
+        "Inspect Key"
+      ],
+      "lines": 464
+    },
+    {
+      "class": "net/euphoria/client/module/impl/render/XrayModule.java",
+      "name": "Xray",
+      "description": "Hide or fade everything but a block whitelist to see ores through terrain.",
+      "category": "RENDER",
+      "settings": [
+        "Opacity",
+        "Exposed Only"
+      ],
+      "lines": 143
+    },
+    {
+      "class": "net/euphoria/client/module/impl/render/ZoomModule.java",
+      "name": "Zoom",
+      "description": "Hold the key to zoom in.",
+      "category": "VISUALS",
+      "settings": [
+        "Zoom",
+        "Smoothness",
+        "Scroll",
+        "Lower Sensitivity",
+        "Cinematic Camera"
+      ],
+      "lines": 113
+    },
+    {
+      "class": "net/euphoria/client/module/impl/render/character/CharacterModule.java",
+      "name": "3D Character",
+      "description": "Replaces your player model with a 3D character.",
+      "category": "VISUALS",
+      "settings": [
+        "On Friends",
+        "Detail",
+        "Held Items",
+        "Character",
+        "Open Characters Folder"
+      ],
+      "lines": 325
+    }
+  ],
+  "corz-evidence-hits": [
+    {
+      "class": "gg/corz/IIlilIllIlilIl.java",
+      "name": "IIlilIllIlilIl",
+      "description": "evidence-hit",
+      "category": "",
+      "settings": [],
+      "lines": 2127
+    },
+    {
+      "class": "gg/corz/iIlIilIlIllIilIl.java",
+      "name": "iIlIilIlIllIilIl",
+      "description": "evidence-hit",
+      "category": "",
+      "settings": [],
+      "lines": 46616
+    },
+    {
+      "class": "gg/corz/IIlilIllIlilIl.java",
+      "name": "IIlilIllIlilIl",
+      "description": "evidence-hit",
+      "category": "",
+      "settings": [],
+      "lines": 2127
+    },
+    {
+      "class": "gg/corz/iIlIilIlIllIilIl.java",
+      "name": "iIlIilIlIllIilIl",
+      "description": "evidence-hit",
+      "category": "",
+      "settings": [],
+      "lines": 46616
+    }
+  ],
+  "opsec26-v1171": [
+    "Opsec.java",
+    "OpsecClient.java",
+    "PrivacyLogger.java",
+    "command/OpsecCommand.java",
+    "config/JarIntegrityChecker.java",
+    "config/OpsecConfig.java",
+    "config/OpsecConstants.java",
+    "config/SpoofSettings.java",
+    "detection/PacketContext.java",
+    "detection/TrackPackDetector.java",
+    "lang/OpsecLang.java",
+    "lang/OpsecStrings.java",
+    "mixin/MeteorMixinCanceller.java",
+    "mixin/client/ClientPacketListenerMixin.java",
+    "mixin/client/ConnectScreenMixin.java",
+    "mixin/client/ConnectionMixin.java",
+    "mixin/client/MinecraftAccessor.java",
+    "mixin/client/MinecraftMixin.java",
+    "mixin/client/ServerboundChatPacketMixin.java",
+    "mixin/client/TitleScreenMixin.java",
+    "protection/ClientSpoofer.java",
+    "protection/DisclaimerScreen.java",
+    "protection/LangOnlyPackResources.java",
+    "protection/OpsecComponentCodec.java",
+    "protection/OpsecFromPacketAccess.java",
+    "protection/PackStripHandler.java",
+    "protection/PackStripOverlay.java",
+    "protection/ShaderStripTracker.java",
+    "tracking/ModIdResolver.java",
+    "tracking/ModRegistry.java",
+    "util/KeybindDefaults.java",
+    "util/LocalAddressUtil.java"
+  ],
+  "opsec26-v1174": [
+    "Opsec.java",
+    "OpsecClient.java",
+    "PrivacyLogger.java",
+    "accounts/Account.java",
+    "accounts/AccountManager.java",
+    "accounts/CrackedAccount.java",
+    "accounts/SessionAccount.java",
+    "command/OpsecCommand.java",
+    "config/AddAccountScreen.java",
+    "config/AddCrackedAccountScreen.java",
+    "config/JarIntegrityChecker.java",
+    "config/OpsecConfig.java",
+    "config/OpsecConfigScreen.java",
+    "config/OpsecConstants.java",
+    "config/OpsecModMenuIntegration.java",
+    "config/SpoofSettings.java",
+    "config/TamperWarningScreen.java",
+    "config/UpdateChecker.java",
+    "config/UpdateScreen.java",
+    "detection/PacketContext.java",
+    "detection/TrackPackDetector.java",
+    "lang/OpsecLang.java",
+    "lang/OpsecStrings.java",
+    "mixin/MeteorMixinCanceller.java",
+    "mixin/client/AbstractChanneledNetworkAddonMixin.java",
+    "mixin/client/ChannelRegistrationMixin.java",
+    "mixin/client/ChatOptionsScreenMixin.java",
+    "mixin/client/ClientBrandRetrieverMixin.java",
+    "mixin/client/ClientCommonPacketListenerImplMixin.java",
+    "mixin/client/ClientConnectionMixin.java",
+    "mixin/client/ClientLanguageAccessor.java",
+    "mixin/client/ClientLanguageMixin.java",
+    "mixin/client/ClientPacketListenerMixin.java",
+    "mixin/client/ComponentSerializationMixin.java",
+    "mixin/client/ConnectScreenMixin.java",
+    "mixin/client/DeprecatedTranslationsInfoMixin.java",
+    "mixin/client/DownloadQueueMixin.java",
+    "mixin/client/DownloadedPackSourceAccessor.java",
+    "mixin/client/DownloadedPackSourceMixin.java",
+    "mixin/client/HttpUtilMixin.java",
+    "mixin/client/JoinMultiplayerScreenMixin.java",
+    "mixin/client/KeyBindingRegistryImplMixin.java",
+    "mixin/client/KeybindContentsMixin.java",
+    "mixin/client/KnownPacksManagerMixin.java",
+    "mixin/client/LegacyDownloadedPackSourceMixin.java",
+    "mixin/client/MinecraftAccessor.java",
+    "mixin/client/MinecraftMixin.java",
+    "mixin/client/PackRepositoryMixin.java",
+    "mixin/client/PackSelectionModelEntryBaseMixin.java",
+    "mixin/client/PackSelectionModelMixin.java",
+    "mixin/client/PacketDecoderMixin.java",
+    "mixin/client/PacketProcessorMixin.java",
+    "mixin/client/PacketUtilsMixin.java",
+    "mixin/client/PayloadTypeRegistryImplMixin.java",
+    "mixin/client/ResourceLoaderBuiltinPackMixin.java",
+    "mixin/client/ServerboundChatPacketMixin.java",
+    "mixin/client/TabNavigationBarMixin.java",
+    "mixin/client/TitleScreenMixin.java",
+    "mixin/client/TranslatableContentsMixin.java",
+    "mixin/client/YggdrasilUserApiServiceMixin.java",
+    "protection/ClientSpoofer.java",
+    "protection/LangOnlyPackResources.java",
+    "protection/OpsecComponentCodec.java",
+    "protection/OpsecFromPacketAccess.java",
+    "protection/PackStripHandler.java",
+    "protection/PackStripOverlay.java",
+    "protection/ResourcePackGuard.java",
+    "protection/ShaderStripTracker.java",
+    "protection/TranslationProtectionHandler.java",
+    "tracking/ModIdResolver.java",
+    "tracking/ModRegistry.java",
+    "util/KeybindDefaults.java",
+    "util/LocalAddressUtil.java"
+  ],
+  "opsec26-v160": [
+    "Opsec.java",
+    "OpsecClient.java",
+    "PrivacyLogger.java",
+    "accounts/Account.java",
+    "accounts/AccountCrypto.java",
+    "accounts/AccountManager.java",
+    "accounts/CrackedAccount.java",
+    "accounts/SessionAccount.java",
+    "command/OpsecCommand.java",
+    "config/AddAccountScreen.java",
+    "config/AddCrackedAccountScreen.java",
+    "config/JarIntegrityChecker.java",
+    "config/OpsecConfig.java",
+    "config/OpsecConfigScreen.java",
+    "config/OpsecConstants.java",
+    "config/OpsecModMenuIntegration.java",
+    "config/SpoofSettings.java",
+    "config/TamperWarningScreen.java",
+    "config/UpdateChecker.java",
+    "config/UpdateScreen.java",
+    "detection/PacketContext.java",
+    "detection/TrackPackDetector.java",
+    "hud/OpsecHud.java",
+    "lang/OpsecLang.java",
+    "lang/OpsecStrings.java",
+    "mixin/MeteorMixinCanceller.java",
+    "mixin/client/AbstractChanneledNetworkAddonMixin.java",
+    "mixin/client/ChannelRegistrationMixin.java",
+    "mixin/client/ChatClickGuardMixin.java",
+    "mixin/client/ChatOptionsScreenMixin.java",
+    "mixin/client/ClientBrandRetrieverMixin.java",
+    "mixin/client/ClientCommonPacketListenerImplMixin.java",
+    "mixin/client/ClientConnectionMixin.java",
+    "mixin/client/ClientLanguageAccessor.java",
+    "mixin/client/ClientLanguageMixin.java",
+    "mixin/client/ClientPacketListenerMixin.java",
+    "mixin/client/CommandHistoryMixin.java",
+    "mixin/client/ComponentSerializationMixin.java",
+    "mixin/client/ConnectScreenMixin.java",
+    "mixin/client/CrashReportMixin.java",
+    "mixin/client/DeprecatedTranslationsInfoMixin.java",
+    "mixin/client/DownloadQueueMixin.java",
+    "mixin/client/DownloadedPackSourceAccessor.java",
+    "mixin/client/DownloadedPackSourceMixin.java",
+    "mixin/client/GuiHudMixin.java",
+    "mixin/client/HttpUtilMixin.java",
+    "mixin/client/JoinMultiplayerScreenMixin.java",
+    "mixin/client/KeyBindingRegistryImplMixin.java",
+    "mixin/client/KeybindContentsMixin.java",
+    "mixin/client/KnownPacksManagerMixin.java",
+    "mixin/client/LegacyDownloadedPackSourceMixin.java",
+    "mixin/client/MinecraftAccessor.java",
+    "mixin/client/MinecraftMixin.java",
+    "mixin/client/PackRepositoryMixin.java",
+    "mixin/client/PackSelectionModelEntryBaseMixin.java",
+    "mixin/client/PackSelectionModelMixin.java",
+    "mixin/client/PacketDecoderMixin.java",
+    "mixin/client/PacketProcessorMixin.java",
+    "mixin/client/PacketUtilsMixin.java",
+    "mixin/client/PayloadTypeRegistryImplMixin.java",
+    "mixin/client/ResourceLoaderBuiltinPackMixin.java",
+    "mixin/client/ServerStatusPingerMixin.java",
+    "mixin/client/ServerboundChatPacketMixin.java",
+    "mixin/client/ServerboundClientInformationPacketMixin.java",
+    "mixin/client/TabNavigationBarMixin.java",
+    "mixin/client/TitleScreenMixin.java",
+    "mixin/client/TranslatableContentsMixin.java",
+    "mixin/client/YggdrasilUserApiServiceMixin.java",
+    "net/DpiEvasion.java",
+    "protection/ClientSpoofer.java",
+    "protection/LangOnlyPackResources.java",
+    "protection/OpsecComponentCodec.java",
+    "protection/OpsecFromPacketAccess.java",
+    "protection/PackStripHandler.java",
+    "protection/PackStripOverlay.java",
+    "protection/ResourcePackGuard.java",
+    "protection/ShaderStripTracker.java",
+    "protection/TranslationProtectionHandler.java",
+    "tracking/ModIdResolver.java",
+    "tracking/ModRegistry.java",
+    "util/KeybindDefaults.java",
+    "util/LocalAddressUtil.java",
+    "util/LogExportHandler.java",
+    "util/LogScrubber.java",
+    "util/RandomNameGenerator.java",
+    "util/SkinRandomizer.java",
+    "util/VanillaEnUsLanguage.java"
+  ],
+  "litematica-key": [
+    "data/SchematicHolder.java",
+    "event/WorldLoadListener.java",
+    "gui/GuiMaterialList.java",
+    "gui/GuiMaterialListBrowserBase.java",
+    "gui/GuiMaterialListSave.java",
+    "gui/GuiMaterialListSaveBase.java",
+    "gui/GuiPlacementConfiguration.java",
+    "gui/GuiSchematicBrowserBase.java",
+    "gui/GuiSchematicLoad.java",
+    "gui/GuiSchematicLoadedList.java",
+    "gui/GuiSchematicManager.java",
+    "gui/GuiSchematicPlacementsList.java",
+    "gui/GuiSchematicProjectManager.java",
+    "gui/GuiSchematicProjectsBrowser.java",
+    "gui/GuiSchematicSave.java",
+    "gui/GuiSchematicSaveBase.java",
+    "gui/GuiSchematicSaveExported.java",
+    "gui/GuiSchematicSaveImported.java",
+    "gui/GuiSchematicVerifier.java",
+    "gui/widgets/WidgetListLoadedSchematics.java",
+    "gui/widgets/WidgetListMaterialList.java",
+    "gui/widgets/WidgetListPlacementSubRegions.java",
+    "gui/widgets/WidgetListSchematicPlacements.java",
+    "gui/widgets/WidgetListSchematicVerificationResults.java",
+    "gui/widgets/WidgetListSchematicVersions.java",
+    "gui/widgets/WidgetMaterialListBrowser.java",
+    "gui/widgets/WidgetMaterialListEntry.java",
+    "gui/widgets/WidgetPlacementSubRegion.java",
+    "gui/widgets/WidgetSchematicBrowser.java",
+    "gui/widgets/WidgetSchematicEntry.java",
+    "gui/widgets/WidgetSchematicPlacement.java",
+    "gui/widgets/WidgetSchematicProjectBrowser.java",
+    "gui/widgets/WidgetSchematicVerificationResult.java",
+    "gui/widgets/WidgetSchematicVersion.java",
+    "interfaces/ISchematicPickBlockEventListener.java",
+    "interfaces/ISchematicPickBlockEventManager.java",
+    "interfaces/ISchematicPickBlockSlotHandler.java",
+    "interfaces/ISchematicPlacementEventListener.java",
+    "interfaces/ISchematicPlacementEventManager.java",
+    "materials/IMaterialList.java",
+    "materials/MaterialCache.java",
+    "materials/MaterialListAreaAnalyzer.java",
+    "materials/MaterialListBase.java",
+    "materials/MaterialListCustom.java",
+    "materials/MaterialListEntry.java",
+    "materials/MaterialListHudRenderer.java",
+    "materials/MaterialListItemCache.java",
+    "materials/MaterialListJsonExporter.java",
+    "materials/MaterialListPlacement.java",
+    "materials/MaterialListPreview.java",
+    "materials/MaterialListSchematic.java",
+    "materials/MaterialListSorter.java",
+    "materials/MaterialListUtils.java",
+    "materials/json/MaterialListJson.java",
+    "materials/json/MaterialListJsonBase.java",
+    "materials/json/MaterialListJsonCache.java",
+    "materials/json/MaterialListJsonEntry.java",
+    "materials/json/MaterialListJsonOverrides.java",
+    "mixin/easyplace/MixinBlockItem_easyPlace.java",
+    "mixin/easyplace/MixinClientPlayerInteractionManager_easyPlace.java",
+    "mixin/easyplace/MixinMinecraft_easyPlace.java",
+    "mixin/easyplace/MixinServerGamePacketListenerImpl_easyPlace.java",
+    "render/IWorldSchematicRenderer.java",
+    "render/schematic/BlockModelCacheSchematic.java",
+    "render/schematic/BlockModelRendererSchematic.java",
+    "render/schematic/BufferBuilderCache.java",
+    "render/schematic/ByteBufferBuilderCache.java",
+    "render/schematic/ChunkCacheSchematic.java",
+    "render/schematic/ChunkMeshDataSchematic.java",
+    "render/schematic/ChunkRenderDataSchematic.java",
+    "render/schematic/ChunkRenderDispatcherSchematic.java",
+    "render/schematic/ChunkRenderTaskSchematic.java",
+    "render/schematic/ChunkRendererSchematicVbo.java",
+    "render/schematic/FluidModelRendererSchematic.java",
+    "render/schematic/IBlockOutputSchematic.java",
+    "render/schematic/SchematicRenderState.java",
+    "render/schematic/WorldRendererSchematic.java",
+    "scheduler/tasks/TaskCountBlocksPlacement.java",
+    "scheduler/tasks/TaskDeleteBlocksByPlacement.java",
+    "scheduler/tasks/TaskPasteSchematicPerChunkBase.java",
+    "scheduler/tasks/TaskPasteSchematicPerChunkCommand.java",
+    "scheduler/tasks/TaskPasteSchematicPerChunkDirect.java",
+    "scheduler/tasks/TaskPasteSchematicSetblockToMcfunction.java",
+    "scheduler/tasks/TaskSaveSchematic.java",
+    "schematic/LitematicaSchematic.java",
+    "schematic/SchematicMetadata.java",
+    "schematic/SchematicSchema.java",
+    "schematic/SchematicaSchematic.java",
+    "schematic/conversion/SchematicConversionFixers.java",
+    "schematic/conversion/SchematicConversionMaps.java",
+    "schematic/conversion/SchematicConverter.java",
+    "schematic/conversion/SchematicDowngradeConverter.java",
+    "schematic/pickblock/SchematicPickBlockEventHandler.java",
+    "schematic/pickblock/SchematicPickBlockEventResult.java",
+    "schematic/placement/PlacementManagerDaemonExecutor.java",
+    "schematic/placement/PlacementManagerDaemonHandler.java",
+    "schematic/placement/PlacementManagerTask.java",
+    "schematic/placement/PlacementManagerTaskFixer.java",
+    "schematic/placement/PlacementManagerTaskOther.java",
+    "schematic/placement/PlacementManagerTaskRebuild.java",
+    "schematic/placement/PlacementManagerTaskUnload.java",
+    "schematic/placement/SchematicPlacement.java",
+    "schematic/placement/SchematicPlacementEventFlag.java",
+    "schematic/placement/SchematicPlacementEventHandler.java",
+    "schematic/placement/SchematicPlacementManager.java",
+    "schematic/placement/SubRegionPlacement.java",
+    "schematic/placement/TemporaryWorldHolder.java",
+    "schematic/placement/TemporaryWorldManager.java",
+    "schematic/projects/SchematicProject.java",
+    "schematic/projects/SchematicProjectsManager.java",
+    "schematic/projects/SchematicVersion.java",
+    "schematic/transmit/SchematicBuffer.java",
+    "schematic/transmit/SchematicBufferManager.java",
+    "schematic/verifier/SchematicVerifier.java",
+    "util/EasyPlaceProtocol.java",
+    "util/EasyPlaceUtils.java",
+    "util/PlacementDeletionMode.java",
+    "util/PlacementHandler.java",
+    "util/SchematicPlacingUtils.java",
+    "util/SchematicUtils.java",
+    "util/SchematicWorldRefresher.java",
+    "util/WorldPlacingUtils.java",
+    "util/WorldUtils.java",
+    "util/invoker/IWorldUpdateSuppressor.java",
+    "world/ChunkManagerSchematic.java",
+    "world/ChunkSchematic.java",
+    "world/ChunkSchematicState.java",
+    "world/ProtoChunkSchematic.java",
+    "world/SchematicEntityLookup.java",
+    "world/SchematicWorldHandler.java",
+    "world/WorldSchematic.java"
+  ],
+  "malilib-key": [
+    "MaLiLibConfigGui.java",
+    "MaLiLibConfigs.java",
+    "MaLiLibInputHandler.java",
+    "compat/mixin/MaLiLibMixinConfigPlugin.java",
+    "config/ConfigManager.java",
+    "config/ConfigType.java",
+    "config/ConfigUtils.java",
+    "config/IConfigBase.java",
+    "config/IConfigBlockState.java",
+    "config/IConfigBlockStateList.java",
+    "config/IConfigBoolean.java",
+    "config/IConfigColor.java",
+    "config/IConfigColorList.java",
+    "config/IConfigDouble.java",
+    "config/IConfigFloat.java",
+    "config/IConfigHandler.java",
+    "config/IConfigHotkey.java",
+    "config/IConfigInteger.java",
+    "config/IConfigLockedList.java",
+    "config/IConfigLockedListEntry.java",
+    "config/IConfigLockedListType.java",
+    "config/IConfigManager.java",
+    "config/IConfigNotifiable.java",
+    "config/IConfigOptionList.java",
+    "config/IConfigOptionListEntry.java",
+    "config/IConfigOptionValues.java",
+    "config/IConfigResettable.java",
+    "config/IConfigSlider.java",
+    "config/IConfigString.java",
+    "config/IConfigStringList.java",
+    "config/IConfigTable.java",
+    "config/IConfigValue.java",
+    "config/gui/ConfigOptionChangeListenerButton.java",
+    "config/gui/ConfigOptionChangeListenerKeybind.java",
+    "config/gui/ConfigOptionChangeListenerTextField.java",
+    "config/gui/ConfigOptionListenerResetConfig.java",
+    "config/gui/ConfigPanelAllHotkeys.java",
+    "config/gui/GuiModConfigs.java",
+    "config/options/BooleanHotkeyGuiWrapper.java",
+    "config/options/ConfigBase.java",
+    "config/options/ConfigBlockState.java",
+    "config/options/ConfigBlockStateList.java",
+    "config/options/ConfigBoolean.java",
+    "config/options/ConfigBooleanHotkeyed.java",
+    "config/options/ConfigColor.java",
+    "config/options/ConfigColorList.java",
+    "config/options/ConfigDouble.java",
+    "config/options/ConfigFloat.java",
+    "config/options/ConfigHotkey.java",
+    "config/options/ConfigInteger.java",
+    "config/options/ConfigLockedList.java",
+    "config/options/ConfigOptionList.java",
+    "config/options/ConfigOptionValues.java",
+    "config/options/ConfigString.java",
+    "config/options/ConfigStringList.java",
+    "config/options/ConfigTypeWrapper.java",
+    "config/options/table/ConfigTable.java",
+    "config/value/BaseOptionListConfigValue.java",
+    "config/value/OptionListConfigValue.java",
+    "event/InputEventHandler.java",
+    "event/RenderEventHandler.java",
+    "gui/ConfigInfoProviderSimple.java",
+    "gui/GuiBase.java",
+    "gui/GuiBlockStateEditor.java",
+    "gui/GuiBlockStateListEdit.java",
+    "gui/GuiColorEditorHSV.java",
+    "gui/GuiColorListEdit.java",
+    "gui/GuiConfigsBase.java",
+    "gui/GuiConfirmAction.java",
+    "gui/GuiDialogBase.java",
+    "gui/GuiDialogSplitBase.java",
+    "gui/GuiKeybindSettings.java",
+    "gui/GuiListBase.java",
+    "gui/GuiLockedListEdit.java",
+    "gui/GuiRenderLayerEditBase.java",
+    "gui/GuiScrollBar.java",
+    "gui/GuiStringListEdit.java",
+    "gui/GuiStringListSelection.java",
+    "gui/GuiTableEdit.java",
+    "gui/GuiTextDualInput.java",
+    "gui/GuiTextDualInputBase.java",
+    "gui/GuiTextDualInputFeedback.java",
+    "gui/GuiTextFieldDouble.java",
+    "gui/GuiTextFieldGeneric.java",
+    "gui/GuiTextFieldInteger.java",
+    "gui/GuiTextFieldMultiLine.java",
+    "gui/GuiTextInput.java",
+    "gui/GuiTextInputBase.java",
+    "gui/GuiTextInputFeedback.java",
+    "gui/GuiTextInputMultiLine.java",
+    "gui/GuiTextInputMultiLineBase.java",
+    "gui/GuiTextInputMultiLineFeedback.java",
+    "gui/GuiTextInputStackedMultiLine.java",
+    "gui/GuiTextInputStackedMultiLineBase.java",
+    "gui/GuiTextInputStackedMultiLineFeedback.java",
+    "gui/button/ConfigButtonBlockStateList.java",
+    "gui/button/ConfigButtonBoolean.java",
+    "gui/button/ConfigButtonColorList.java",
+    "gui/button/ConfigButtonKeybind.java",
+    "gui/button/ConfigButtonLockedList.java",
+    "gui/button/ConfigButtonOptionList.java",
+    "gui/button/ConfigButtonOptionValues.java",
+    "gui/button/ConfigButtonStringList.java",
+    "gui/button/ConfigButtonTable.java",
+    "gui/config/registry/ConfigScreenRegistry.java",
+    "gui/interfaces/IConfigGui.java",
+    "gui/interfaces/IConfigGuiAllTab.java",
+    "gui/interfaces/IConfigInfoProvider.java",
+    "gui/interfaces/IGuiIcon.java",
+    "gui/interfaces/IKeybindConfigGui.java",
+    "gui/widgets/WidgetConfigOption.java",
+    "gui/widgets/WidgetConfigOptionBase.java",
+    "gui/widgets/WidgetKeybindSettings.java",
+    "gui/widgets/WidgetListConfigOptions.java",
+    "gui/widgets/WidgetListConfigOptionsBase.java",
+    "gui/widgets/WidgetSearchBarConfigs.java",
+    "hotkeys/IInputManager.java",
+    "hotkeys/IKeybind.java",
+    "hotkeys/IKeybindManager.java",
+    "hotkeys/IKeybindProvider.java",
+    "hotkeys/IKeyboardInputHandler.java",
+    "hotkeys/IMouseInputHandler.java",
+    "hotkeys/KeyCallbackToggleBooleanConfigWithMessage.java",
+    "hotkeys/KeybindCategory.java",
+    "hotkeys/KeybindMulti.java",
+    "hotkeys/KeybindSettings.java",
+    "interfaces/IGuiRendererInvoker.java",
+    "interfaces/IInventoryOverlayHandler.java",
+    "interfaces/IOnDemandRenderManager.java",
+    "interfaces/IOnDemandRenderState.java",
+    "interfaces/IOnDemandRenderer.java",
+    "interfaces/IRenderDispatcher.java",
+    "interfaces/IRenderer.java",
+    "mixin/gui/IMixinGuiRenderer.java",
+    "mixin/gui/MixinGui.java",
+    "mixin/gui/MixinGuiGraphicsExtractor.java",
+    "mixin/gui/MixinGuiRenderer.java",
+    "mixin/input/IMixinKeyBinding.java",
+    "mixin/network/MixinClientConfigurationPacketListenerImpl.java",
+    "mixin/render/IMixinEntityRenderDispatcher.java",
+    "mixin/render/IMixinGameRenderer.java",
+    "mixin/render/IMixinLevelRenderer.java",
+    "mixin/render/MixinGameRenderer.java",
+    "mixin/render/MixinLevelRenderer.java",
+    "mixin/render/MixinRenderPipelines.java",
+    "mixin/screen/MixinAbstractContainerScreen_renderTooltip.java",
+    "mixin/screen/MixinInventoryScreen.java",
+    "render/GuiContext.java",
+    "render/InventoryOverlay.java",
+    "render/InventoryOverlayContext.java",
+    "render/InventoryOverlayRefresher.java",
+    "render/InventoryOverlayScreen.java",
+    "render/InventoryOverlayType.java",
+    "render/MessageRenderer.java",
+    "render/OnDemandRenderer.java",
+    "render/RenderContext.java",
+    "render/RenderUtils.java",
+    "render/element/MaLiLibBasicRectGuiElement.java",
+    "render/element/MaLiLibGradientRectGuiElement.java",
+    "render/element/MaLiLibHSV1ColorIndicatorGuiElement.java",
+    "render/element/MaLiLibHSV2ColorGradientGuiElement.java",
+    "render/element/MaLiLibHSV2ColorSegmentedHueGuiElement.java",
+    "render/element/MaLiLibHSV4ColorGradientGuiElement.java",
+    "render/element/MaLiLibHSVColorHorizontalBarMarkerGuiElement.java",
+    "render/element/MaLiLibHSVColorSelectorGuiElement.java",
+    "render/element/MaLiLibHSVColorVerticalBarMarkerGuiElement.java",
+    "render/element/MaLiLibLightTexturedGuiElement.java",
+    "render/element/MaLiLibTexturedGuiElement.java",
+    "render/element/MaLiLibTexturedRectGuiElement.java",
+    "render/on_demand/BlockTargetingOverlayRenderer.java",
+    "render/on_demand/SelectionBoxRenderer.java",
+    "render/on_demand/SimpleBlockTargetingOverlayRenderer.java",
+    "render/on_demand/TextPlateRenderer.java",
+    "render/on_demand/WallOverlayRenderer.java",
+    "render/on_demand/state/AbstractBlockTargetingOverlayRenderState.java",
+    "render/on_demand/state/AbstractSelectionBoxRenderState.java",
+    "render/on_demand/state/AbstractTextPlateRenderState.java",
+    "render/on_demand/state/AbstractWallOverlayRenderState.java",
+    "render/on_demand/state/AreaOutlineNoCornersRenderState.java",
+    "render/on_demand/state/AreaSidesRenderState.java",
+    "render/on_demand/state/BlockOutlineOverlappingRenderState.java",
+    "render/on_demand/state/BlockOutlineRenderState.java",
+    "render/on_demand/state/BlockTargetingOverlayCenterRenderState.java",
+    "render/on_demand/state/BlockTargetingOverlayEdgesRenderState.java",
+    "render/on_demand/state/BlockTargetingOverlaySideRenderState.java",
+    "render/on_demand/state/BoxWallOutlinesOverlayRenderState.java",
+    "render/on_demand/state/BoxWallQuadsOverlayRenderState.java",
+    "render/on_demand/state/CenterRangeWallOutlinesOverlayRenderState.java",
+    "render/on_demand/state/CenterRangeWallQuadsOverlayRenderState.java",
+    "render/on_demand/state/SimpleBlockTargetingOverlayLinesRenderState.java",
+    "render/on_demand/state/SimpleBlockTargetingOverlayQuadsRenderState.java",
+    "render/on_demand/state/TextPlateRenderState.java",
+    "render/special/MaLiLibBlockStateGuiElement.java",
+    "render/special/MaLiLibBlockStateGuiElementRenderer.java",
+    "render/text/MaLiLibWorldTextRenderer.java",
+    "test/config/ConfigTestEnum.java",
+    "test/config/ConfigTestLockedList.java",
+    "test/config/ConfigTestOptList.java",
+    "test/config/options/TestConfig.java",
+    "test/gui/GuiTestBlockStateList.java",
+    "test/gui/GuiTestFileBrowser.java",
+    "test/gui/GuiTestPosEditor.java",
+    "test/gui/GuiTestTextFields.java",
+    "test/input/TestInputHandler.java",
+    "test/render/TestInventoryOverlayHandler.java",
+    "test/render/TestRenderHandler.java",
+    "test/render/TestRenderUtils.java",
+    "test/render/TestRenderWalls.java",
+    "test/render/TestTextPlateRenderer.java",
+    "util/FileCopierDualInput.java",
+    "util/FileRenamerDualInput.java",
+    "util/GuiUtils.java",
+    "util/InputUtils.java",
+    "util/InventoryUtils.java",
+    "util/game/IEntityOwnedInventory.java",
+    "util/i18n/i18nConfig.java",
+    "util/nbt/NbtInventory.java"
+  ]
+}

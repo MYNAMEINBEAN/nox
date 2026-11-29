@@ -11,6 +11,8 @@ public abstract class Module {
     public final Category category;
     public final List<Setting<?>> settings = new ArrayList<>();
     private boolean enabled;
+    /** Suite folder this module hides inside (anchor module name), null = top-level card. */
+    public String group;
     public boolean premium; // set in ctor for paid modules
     public boolean risky;   // ban-bait on DonutSMP's AC — needs a confirm press
     /** Modules confirmed this session — the warn-and-arm ask happens once. */

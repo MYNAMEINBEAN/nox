@@ -98,7 +98,30 @@ public final class MoveGuard {
         appliedYaw = snapRot(pendYaw, cy);
         appliedPitch = net.minecraft.util.Mth.clamp(snapRot(pendPitch, cp), -89f, 89f);
         appliedRot = true;
+        lastRotApplied = System.nanoTime();
     }
+    private static volatile long lastRotApplied;
+
+    /** True when a rewritten rotation actually left on a packet within the
+     *  last ~150ms — place/use packets may go out safely now (server-side
+     *  ray sees our aim). */
+    public static boolean rotAppliedRecently() {
+        return System.nanoTime() - lastRotApplied < 150_000_000L;
+    }
+
+    /** Fresh rot AND pointing within tolDeg of (yaw,pitch) — the gate for
+     *  attacks/places that must match a specific aim, not just "some rot". */
+    public static boolean rotAppliedNear(float yaw, float pitch, float tolDeg) {
+        if (!rotAppliedRecently()) return false;
+        float dy = Math.abs(net.minecraft.util.Mth.wrapDegrees(yaw - appliedYaw));
+        float dp = Math.abs(net.minecraft.util.Mth.wrapDegrees(pitch - appliedPitch));
+        return dy <= tolDeg && dp <= tolDeg;
+    }
+
+    /** A position packet already left in the current TickEnd window — Grim's
+     *  PacketOrderB ("pre-attack") flags any interact/attack that arrives
+     *  before this tick's pos update. Gate every interaction on this. */
+    public static boolean posSentThisWindow() { return windowHasPos; }
 
     /** True when a vanilla position packet left within ~2 windows. */
     public static boolean vanillaPosRecently() {
