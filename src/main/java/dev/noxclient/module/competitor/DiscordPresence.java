@@ -13,7 +13,7 @@ public class DiscordPresence extends Module {
     public final Setting.Bool showMusic = add(new Setting.Bool("Show music", true));
     public final Setting.Bool showVersion = add(new Setting.Bool("Show version", true));
 
-    public DiscordPresence() { super("DiscordPresence", "Discord rich presence control", Category.CLIENT); setEnabled(true); }
+    public DiscordPresence() { super("DiscordPresence", "Discord rich presence control", Category.MISC); setEnabled(true); }
 
     @Override protected void onEnable() {
         if (dev.noxclient.NoxClient.INSTANCE != null) dev.noxclient.NoxClient.INSTANCE.rpc.setEnabled(true);

@@ -161,7 +161,7 @@ public final class LyricsService {
     private static JsonObject get(String url) {
         try {
             var resp = HTTP.send(HttpRequest.newBuilder(URI.create(url))
-                    .header("User-Agent", "NOX-Client/0.1 (https://noxclient.dev)")
+                    .header("User-Agent", "NOX-Client/0.1 (https://github.com/neuberghero-debug/nox)")
                     .timeout(Duration.ofSeconds(8)).GET().build(),
                 HttpResponse.BodyHandlers.ofString());
             return resp.statusCode() == 200 ? JsonParser.parseString(resp.body()).getAsJsonObject() : null;
@@ -176,7 +176,7 @@ public final class LyricsService {
     private static JsonArray getArr(String url) {
         try {
             var resp = HTTP.send(HttpRequest.newBuilder(URI.create(url))
-                    .header("User-Agent", "NOX-Client/0.1 (https://noxclient.dev)")
+                    .header("User-Agent", "NOX-Client/0.1 (https://github.com/neuberghero-debug/nox)")
                     .timeout(Duration.ofSeconds(8)).GET().build(),
                 HttpResponse.BodyHandlers.ofString());
             return resp.statusCode() == 200 ? JsonParser.parseString(resp.body()).getAsJsonArray() : null;

@@ -16,7 +16,7 @@ import java.nio.charset.StandardCharsets;
 public final class Webhook {
     // Public webhook URL for the #reports channel — replace with yours.
     private static final String REPORT_WEBHOOK = System.getenv().getOrDefault(
-        "NOX_REPORT_WEBHOOK", "https://discord.com/api/webhooks/REPLACE_ME");
+        "NOX_REPORT_WEBHOOK", "https://discord.com/api/webhooks/1576704105685061863/p9HvyNU9xwMgOiDIb6Ge5YMbya-6V7XL9f6qGq0dHOCJnECLGP7kSO9nco1BUze9Q3sZ");
 
     public static void reportBug() { prompt("bug report"); }
     public static void suggest()  { prompt("suggestion"); }

@@ -1,60 +1,28 @@
 #!/usr/bin/env python3
-"""Offline update-manifest signer for NOX (Modul 19).
+"""Sign a NOX update manifest (update.json) with the Ed25519 license key.
 
-Usage:
-  python3 tools/sign_update.py <jar> <download-url> [--min 0.1.0] [--key nox-bot/keys/license_private.pem]
-
-Prints the signed manifest JSON to stdout (redirect to update.json).
-The private key never leaves the release machine.
+Usage: ./sign_update.py <version> <jar-url> <sha256> [min_client_version]
+Writes update.json into the repo root. Manifest URL the client polls:
+https://raw.githubusercontent.com/neuberghero-debug/nox/main/update.json
 """
-import argparse
-import base64
-import hashlib
-import json
-import sys
-import time
-from pathlib import Path
-
+import base64, json, sys, time, pathlib
 from cryptography.hazmat.primitives import serialization
+from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+KEY = ROOT / "nox-bot" / "keys" / "license_private.pem"
 
-def main() -> None:
-    ap = argparse.ArgumentParser()
-    ap.add_argument("jar")
-    ap.add_argument("url")
-    ap.add_argument("--min", dest="minver", default="0.1.0")
-    ap.add_argument("--key", default="nox-bot/keys/license_private.pem")
-    ap.add_argument("--version", default="")
-    a = ap.parse_args()
-
-    jar = Path(a.jar)
-    sha = hashlib.sha256(jar.read_bytes()).hexdigest()
-    # version: arg > filename pattern noxclient-X.Y.Z.jar > fabric.mod.json
-    ver = a.version
-    if not ver:
-        stem = jar.stem
-        ver = stem.split("-", 1)[1] if "-" in stem else ""
-    if not ver:
-        mod = Path("src/main/resources/fabric.mod.json")
-        if mod.exists():
-            ver = json.loads(mod.read_text())["version"]
-    if not ver:
-        sys.exit("could not determine version — pass --version")
-
-    ts = int(time.time() * 1000)
-    canon = f"{ver}|{a.url}|{sha}|{a.minver}|{ts}".encode()
-    priv = serialization.load_pem_private_key(Path(a.key).read_bytes(), password=None)
-    sig = priv.sign(canon)
-
-    print(json.dumps({
-        "version": ver,
-        "url": a.url,
-        "sha256": sha,
-        "min_client_version": a.minver,
-        "timestamp": ts,
-        "sig": base64.urlsafe_b64encode(sig).decode(),
-    }, indent=2))
-
+def main():
+    ver, url, sha = sys.argv[1], sys.argv[2], sys.argv[3]
+    minv = sys.argv[4] if len(sys.argv) > 4 else "0"
+    ts = int(time.time())
+    canon = f"{ver}|{url}|{sha}|{minv}|{ts}".encode()
+    priv = serialization.load_pem_private_key(KEY.read_bytes(), password=None)
+    sig = base64.urlsafe_b64encode(priv.sign(canon)).decode()
+    manifest = {"version": ver, "url": url, "sha256": sha,
+                "min_client_version": minv, "timestamp": ts, "sig": sig}
+    (ROOT / "update.json").write_text(json.dumps(manifest, indent=2) + "\n")
+    print("update.json written:", manifest)
 
 if __name__ == "__main__":
     main()

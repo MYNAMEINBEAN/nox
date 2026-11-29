@@ -48,7 +48,7 @@ public final class MediaService {
         + "$i=$s.GetPlaybackInfo();$tl=$s.GetTimelineProperties();"
         + "Write-Output ($p.Artist+\"`t\"+$p.Title+\"`t\"+[int]$i.PlaybackStatus+\"`t\"+[int]$tl.Position.TotalSeconds+\"`t\"+[int]$tl.EndTime.TotalSeconds)"
         + "}catch{Write-Output ''}}else{Write-Output ''};"
-        + "Start-Sleep -Seconds 2}"
+        + "Start-Sleep -Seconds 2}";
 
     public static synchronized void start(Consumer consumer) {
         consumers.add(consumer);

@@ -80,6 +80,12 @@ module.exports = [
     "premium": false
   },
   {
+    "name": "MusicHud",
+    "desc": "Now playing + synced lyrics",
+    "cat": "RENDER",
+    "premium": false
+  },
+  {
     "name": "PlayerWallhack",
     "desc": "Highlights players through walls",
     "cat": "RENDER",
@@ -179,6 +185,12 @@ module.exports = [
     "name": "XpGrinder",
     "desc": "Human-paced XP bottle throwing",
     "cat": "DONUTSMP",
+    "premium": false
+  },
+  {
+    "name": "DiscordPresence",
+    "desc": "Discord rich presence control",
+    "cat": "MISC",
     "premium": false
   },
 ];

@@ -49,7 +49,7 @@ public final class UpdateManager {
 
     private static final String MANIFEST_URL = System.getProperty("nox.update.url",
         System.getenv().getOrDefault("NOX_UPDATE_URL",
-            "https://nox-client.vercel.app/api/update.json"));
+            "https://raw.githubusercontent.com/neuberghero-debug/nox/main/update.json"));
     private static final long CHECK_MS = 6 * 3_600_000L;
     private static final HttpClient HTTP = HttpClient.newBuilder()
         .connectTimeout(Duration.ofSeconds(5)).followRedirects(HttpClient.Redirect.NORMAL).build();
