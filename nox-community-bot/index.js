@@ -39,6 +39,7 @@ const {
 
 const config = require('./config.json');
 const community = require('./community.js');
+const serverlayout = require('./serverlayout.js');
 const guideData = require('./guide-data.js');
 // env overrides config.json — keeps secrets out of the repo
 config.token = process.env.DISCORD_TOKEN || config.token;
@@ -284,35 +285,59 @@ function licenseFor(order) {
 function walletLines(order) {
   const ws = wallets();
   if (!ws.length) return '_No payment methods configured — staff will assist manually._';
-  return ws.map((w) => {
+  if (order.coin != null && ws[order.coin]) {
+    const w = ws[order.coin];
     const total = Math.round(order.base * (1 + w.fee / 100)) + order.uniqueCents;
-    const net = w.network ? ` — **${w.network}**` : '';
-    return `**${w.coin}**${net}\n\`${w.addr}\`\nAmount: **${eur(total)}** worth of ${w.asset}`;
-  }).join('\n\n');
+    const net = w.network ? ` (${w.network})` : '';
+    return `Send **exactly ${eur(total)}** worth of **${w.coin}**${net} to:` +
+      `\n\`\`\`${w.addr}\`\`\`` +
+      `\n\u2139\ufe0f The extra ${order.uniqueCents}\u00a2 makes your payment unique to this order — any other amount cannot be matched.`;
+  }
+  return '_Pick a payment method below._';
 }
 
 function orderEmbed(order, note) {
   const statusColor = { open: 0xf59e0b, review: 0x3b82f6, paid: 0x22c55e, cancelled: 0x6b7280, expired: 0x6b7280 }[order.status] ?? NEUTRAL;
+  const head = `**${order.product}** — ${eur(order.base)}\nBuyer: <@${order.userId}> · expires <t:${Math.floor(order.expires / 1000)}:R>\n\n`;
+  const tail = (order.status === 'open' && order.coin != null
+    ? '\n\nPaid? Press **Submit TXID** — staff verifies on-chain, your license arrives by DM.'
+    : '') +
+    (order.txRef ? `\n\nTX ref: \`${order.txRef}\`` : '') +
+    (note ? `\n\n${note}` : '');
   const e = new EmbedBuilder()
-    .setTitle(`Order ${order.id} — ${order.product}`)
+    .setTitle(`Order ${order.id}`)
     .setColor(statusColor)
-    .setDescription(
-      `Buyer: <@${order.userId}>\n` +
-      `Total: **${eur(order.base)}** +${order.uniqueCents}¢ unique → send the **exact** amount shown below\n\n` +
-      walletLines(order) +
-      `\n\nSend payment, then press **Submit TXID**. Order expires <t:${Math.floor(order.expires / 1000)}:R>.` +
-      (order.txRef ? `\n\nTX ref: \`${order.txRef}\`` : '') +
-      (note ? `\n\n${note}` : ''))
+    .setDescription(head + walletLines(order) + tail)
     .setFooter({ text: 'NOX · Store' });
   return e;
 }
 
 function orderRows(order) {
   if (order.status === 'paid' || order.status === 'cancelled' || order.status === 'expired') return [];
+  const rows = [];
+  const ws = wallets();
+  if (order.status === 'open' && order.coin == null && ws.length) {
+    for (let i = 0; i < ws.length && rows.length < 2; i += 5) {
+      const row = new ActionRowBuilder();
+      for (let j = i; j < Math.min(i + 5, ws.length); j++) {
+        row.addComponents(new ButtonBuilder()
+          .setCustomId(`order:coin:${order.id}:${j}`).setLabel(ws[j].coin)
+          .setStyle(ButtonStyle.Secondary));
+      }
+      rows.push(row);
+    }
+    rows.push(new ActionRowBuilder().addComponents(
+      new ButtonBuilder().setCustomId(`order:cancel:${order.id}`).setLabel('Cancel').setStyle(ButtonStyle.Danger),
+    ));
+    return rows;
+  }
   const buyer = new ActionRowBuilder().addComponents(
     new ButtonBuilder().setCustomId(`order:tx:${order.id}`).setLabel('Submit TXID').setStyle(ButtonStyle.Primary),
-    new ButtonBuilder().setCustomId(`order:cancel:${order.id}`).setLabel('Cancel').setStyle(ButtonStyle.Secondary),
   );
+  if (order.status === 'open' && ws.length > 1) {
+    buyer.addComponents(new ButtonBuilder().setCustomId(`order:back:${order.id}`).setLabel('Change coin').setStyle(ButtonStyle.Secondary));
+  }
+  buyer.addComponents(new ButtonBuilder().setCustomId(`order:cancel:${order.id}`).setLabel('Cancel').setStyle(ButtonStyle.Secondary));
   const staff = new ActionRowBuilder().addComponents(
     new ButtonBuilder().setCustomId(`order:paid:${order.id}`).setLabel('Mark paid (staff)').setStyle(ButtonStyle.Success),
     new ButtonBuilder().setCustomId(`order:refund:${order.id}`).setLabel('Close (staff)').setStyle(ButtonStyle.Danger),
@@ -346,15 +371,20 @@ async function buyChannel(guild) {
 }
 
 function buyPayload() {
-  const list = (config.products || [])
-    .map((p) => `**${p.name}** — ${p.price}\n${p.description}`).join('\n\n') || '_No products configured._';
-  return withBanner('buy',
-    baseEmbed('Store',
-      `${ce('noxdot')}${list}\n\n` +
-      `${ce('noxarrow')}Crypto accepted — press **Buy** to get your payment details. A private order channel opens for you.`),
-    [new ActionRowBuilder().addComponents(
-      new ButtonBuilder().setCustomId('buy:start').setLabel('Buy').setEmoji('🛒').setStyle(ButtonStyle.Success),
-    )]);
+  const products = config.products || [];
+  const embed = baseEmbed('NOX Store',
+    `${ce('noxdot')}Lifetime access · crypto accepted · license delivered automatically by DM.\n` +
+    `${ce('noxarrow')}Tap a product below — a private order channel opens for you.`);
+  for (const p of products) {
+    embed.addFields({ name: `${p.name} — ${p.price}`, value: String(p.description || '\u200b') });
+  }
+  const row = new ActionRowBuilder();
+  products.slice(0, 5).forEach((p, i) => {
+    row.addComponents(new ButtonBuilder()
+      .setCustomId(`buy:${i}`).setLabel(p.name.slice(0, 40))
+      .setEmoji('🛒').setStyle(ButtonStyle.Success));
+  });
+  return withBanner('buy', embed, products.length ? [row] : []);
 }
 
 async function openOrder(interaction, product) {
@@ -387,7 +417,7 @@ async function openOrder(interaction, product) {
   order.channelId = channel.id;
   save();
   await channel.send({
-    content: `<@${interaction.user.id}> <@&${config.roles.support}>`,
+    content: `<@${interaction.user.id}>`,
     embeds: [orderEmbed(order)], components: orderRows(order),
   });
   await interaction.reply({ content: `Order \`${order.id}\` created: <#${channel.id}>`, flags: MessageFlags.Ephemeral });
@@ -396,9 +426,7 @@ async function openOrder(interaction, product) {
 async function finishOrder(interaction, order, ok) {
   order.status = ok ? 'paid' : 'cancelled';
   if (ok) {
-    order.license = licenseFor(order);
-    save();
-    const buyer = await client.users.fetch(order.userId).catch(() => null);
+    order.license = licenseFor(order);    save();    const buyer = await client.users.fetch(order.userId).catch(() => null);
     if (buyer) {
       await buyer.send({
         embeds: [baseEmbed('Your NOX license',
@@ -797,9 +825,7 @@ async function handleCommand(interaction) {
     ticket.claimedBy = interaction.user.id;
     save();
     await channel.setTopic(`${ticket.label} · ${interaction.user.tag} · claimed by ${interaction.user.tag}`).catch(() => {});
-    return interaction.reply({ content: `${ce('noxcheck')}Claimed by <@${interaction.user.id}>.` });
-  }
-
+    return interaction.reply({ content: `${ce('noxcheck')}Claimed by <@${interaction.user.id}>.` });  }
   if (sub === 'add' || sub === 'remove') {
     if (!staff) return interaction.reply({ content: 'Only staff can change ticket members.', flags: MessageFlags.Ephemeral });
     const user = interaction.options.getUser('user', true);
@@ -1033,6 +1059,7 @@ client.once(Events.ClientReady, async () => {
     }
     await dumpTickets(guild).catch((e) => console.warn('[dump]', e.message));
     await ensurePanels(guild);
+    await serverlayout.apply(guild, state, save, config).catch((e) => console.warn('[layout]', e.message));
     await rehydrateOrders(guild).catch((e) => console.warn('[order]', e.message));
     await syncStickers(guild);
     // Discord attachment URLs expire after 24h – refresh the banners every 6h.
@@ -1041,7 +1068,7 @@ client.once(Events.ClientReady, async () => {
       syncStickers(guild).catch(console.error);
     }, 6 * 60 * 60 * 1000);
     try {
-      await guild.commands.set([...COMMANDS, ...community.commands].map((c) => c.toJSON()));
+      await guild.commands.set([...COMMANDS, ...community.commands, ...serverlayout.commands].map((c) => c.toJSON()));
       console.log('[commands] registered', COMMANDS.length);
     } catch (err) {
       console.error('[commands]', err.message);
@@ -1055,6 +1082,11 @@ client.once(Events.ClientReady, async () => {
 
 client.on(Events.MessageCreate, async (m) => {
   try { await community.onMessage(m, { config, state, save }); } catch {}
+  try { await serverlayout.onMessage(m, { config, state, save }); } catch {}
+});
+
+client.on(Events.VoiceStateUpdate, async (oldS, newS) => {
+  try { await serverlayout.onVoiceState(oldS, newS, state, save); } catch (e) { console.warn('[j2c]', e.message); }
 });
 
 client.on(Events.GuildMemberAdd, async (member) => {
@@ -1070,6 +1102,8 @@ client.on(Events.InteractionCreate, async (interaction) => {
     if (interaction.isChatInputCommand()) {
       if (community.handles.has(interaction.commandName))
         return await community.handle(interaction, { config, state, save });
+      if (serverlayout.handles.has(interaction.commandName))
+        return await serverlayout.handle(interaction, { config, state, save });
       return await handleCommand(interaction);
     }
 
@@ -1128,6 +1162,12 @@ client.on(Events.InteractionCreate, async (interaction) => {
         return closeTicket(interaction);
       }
 
+      if (scope === 'buy' && /^\d+$/.test(action)) {
+        const product = (config.products || [])[Number(action)];
+        if (!product) return interaction.reply({ content: 'Unknown product.', flags: MessageFlags.Ephemeral });
+        return openOrder(interaction, product);
+      }
+
       if (scope === 'buy' && action === 'start') {
         const products = config.products || [];
         if (!products.length) return interaction.reply({ content: 'Nothing for sale right now.', flags: MessageFlags.Ephemeral });
@@ -1161,6 +1201,20 @@ client.on(Events.InteractionCreate, async (interaction) => {
           ));
           return interaction.showModal(modal);
         }
+        if (action === 'coin' || action === 'back') {
+          if (!mine) return interaction.reply({ content: 'This is not your order.', flags: MessageFlags.Ephemeral });
+          if (order.status !== 'open') return interaction.reply({ content: `Order is ${order.status}.`, flags: MessageFlags.Ephemeral });
+          if (action === 'coin') {
+            const idx = Number(interaction.customId.split(':')[3]);
+            if (!wallets()[idx]) return interaction.reply({ content: 'Unknown payment method.', flags: MessageFlags.Ephemeral });
+            order.coin = idx;
+          } else {
+            order.coin = null;
+          }
+          save();
+          return interaction.update({ embeds: [orderEmbed(order)], components: orderRows(order) });
+        }
+
         if (action === 'cancel') {
           if (!mine && !staff) return interaction.reply({ content: 'Not your order.', flags: MessageFlags.Ephemeral });
           if (order.status !== 'open' && order.status !== 'review') {
@@ -1190,15 +1244,13 @@ client.on(Events.InteractionCreate, async (interaction) => {
       order.txRef = interaction.fields.getTextInputValue('txref').slice(0, 200);
       // one TXID must not pay for two orders — flag re-use to staff
       const dupe = Object.values(state.orders).find(
-        (o) => o.id !== order.id && o.txRef && o.txRef === order.txRef);
-      order.status = 'review';
+        (o) => o.id !== order.id && o.txRef && o.txRef === order.txRef);      order.status = 'review';
       save();
       await interaction.reply({ content: `${ce('noxcheck')}Payment proof submitted — staff will verify on-chain and mark the order paid.`, flags: MessageFlags.Ephemeral });
       await interaction.channel.send({
         content: `<@&${config.roles.support}>`,
         embeds: [orderEmbed(order,
-          (dupe ? `⚠️ **TXID already used on order \`${dupe.id}\`** — do NOT mark paid without on-chain check.\n\n` : '') +
-          `🔎 **Payment proof submitted** by <@${order.userId}> — verify on-chain, then press **Mark paid**.`)],
+          (dupe ? `⚠️ **TXID already used on order \`${dupe.id}\`** — do NOT mark paid without on-chain check.\n\n` : '') +          `🔎 **Payment proof submitted** by <@${order.userId}> — verify on-chain, then press **Mark paid**.`)],
         components: orderRows(order),
       });
       return;
