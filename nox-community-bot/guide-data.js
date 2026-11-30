@@ -199,4 +199,10 @@ module.exports = [
     "cat": "MISC",
     "premium": false
   },
+  {
+    "name": "InventoryPresets",
+    "desc": "Named inventory loadouts — save/restore with paced clicks",
+    "cat": "MISC",
+    "premium": false
+  },
 ];

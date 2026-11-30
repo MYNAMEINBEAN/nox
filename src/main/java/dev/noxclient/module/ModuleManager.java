@@ -30,6 +30,7 @@ public class ModuleManager {
         reg(new StaffWatch());
         reg(new ClipPrivacy());
         reg(new ClipStudio());
+        reg(new InventoryPresets());
         reg(new GrowthChunkScan());
         reg(new BaseLightRadar());
         reg(new RemotePresenceRadar());
