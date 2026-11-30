@@ -16,10 +16,10 @@ public class DiscordPresence extends Module {
     public DiscordPresence() { super("DiscordPresence", "Discord rich presence control", Category.MISC); setEnabled(true); }
 
     @Override protected void onEnable() {
-        if (dev.noxclient.NoxClient.INSTANCE != null) dev.noxclient.NoxClient.INSTANCE.rpc.setEnabled(true);
+        if (dev.noxclient.NoxClient.INSTANCE != null && dev.noxclient.NoxClient.INSTANCE.rpc != null) dev.noxclient.NoxClient.INSTANCE.rpc.setEnabled(true);
     }
     @Override protected void onDisable() {
-        if (dev.noxclient.NoxClient.INSTANCE != null) dev.noxclient.NoxClient.INSTANCE.rpc.setEnabled(false);
+        if (dev.noxclient.NoxClient.INSTANCE != null && dev.noxclient.NoxClient.INSTANCE.rpc != null) dev.noxclient.NoxClient.INSTANCE.rpc.setEnabled(false);
     }
 
     public static DiscordPresence get() {

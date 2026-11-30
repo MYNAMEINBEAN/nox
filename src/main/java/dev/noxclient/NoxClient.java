@@ -35,6 +35,8 @@ public class NoxClient implements ClientModInitializer {
         modules.registerAll();
         config = new ConfigManager();
         rpc = new NoxRPC();
+        var dp = modules.get("DiscordPresence");
+        rpc.setEnabled(dp == null || dp.isEnabled());
         rpc.start();
         if (!dev.noxclient.util.TamperGuard.compromised()) {
             dev.noxclient.premium.LicenseManager.init();
