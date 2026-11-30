@@ -145,6 +145,14 @@ public class NoxOverlay implements HudElement {
             Gui.text(g, mc.font, mc.player.getDirection().getName(), 7, y, 0xFFA0A0B8); y += 10;
         }
         rep("info", 4, 4, 80, y);
+        if (NoxClient.INSTANCE.modules.get("ClipStudio") instanceof ClipStudio clip
+                && clip.isEnabled() && clip.fakeBalance.on()) {
+            int bx = w - 7, bw = Math.max(mc.font.width(clip.balanceText()) + 20, 96);
+            Gui.roundBorder(g, bx - bw, y + 2, bw, 28, 7, 0x40FFFFFF, 0xB314141C);
+            Gui.text(g, mc.font, clip.balanceLabel(), bx - bw + 10, y + 9, 0xFF9A9AB0);
+            Gui.textBold(g, mc.font, clip.balanceText(), bx - bw + 10, y + 19, 0xFF7DFFB0);
+            rep("clipstudio-balance", bx - bw, y + 2, bw, 28);
+        }
         if (!hud.arrayList.on()) return;
         int ay = 8;
         var mods = new java.util.ArrayList<dev.noxclient.module.Module>();

@@ -29,6 +29,7 @@ public class ModuleManager {
         reg(new DonutRegionMap());
         reg(new StaffWatch());
         reg(new ClipPrivacy());
+        reg(new ClipStudio());
         reg(new GrowthChunkScan());
         reg(new BaseLightRadar());
         reg(new RemotePresenceRadar());

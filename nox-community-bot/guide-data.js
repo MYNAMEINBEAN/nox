@@ -188,6 +188,12 @@ module.exports = [
     "premium": false
   },
   {
+    "name": "ClipStudio",
+    "desc": "Staged screenshot/clip dressing — client-side only",
+    "cat": "MISC",
+    "premium": false
+  },
+  {
     "name": "DiscordPresence",
     "desc": "Discord rich presence control",
     "cat": "MISC",
