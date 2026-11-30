@@ -371,20 +371,21 @@ async function buyChannel(guild) {
 }
 
 function buyPayload() {
-  const products = config.products || [];
+  const SHOP = 'https://jailbreakgen.vercel.app/shop';
   const embed = baseEmbed('NOX Store',
-    `${ce('noxdot')}Lifetime access · crypto accepted · license delivered automatically by DM.\n` +
-    `${ce('noxarrow')}Tap a product below — a private order channel opens for you.`);
-  for (const p of products) {
-    embed.addFields({ name: `${p.name} — ${p.price}`, value: String(p.description || '\u200b') });
-  }
-  const row = new ActionRowBuilder();
-  products.slice(0, 5).forEach((p, i) => {
-    row.addComponents(new ButtonBuilder()
-      .setCustomId(`buy:${i}`).setLabel(p.name.slice(0, 40))
-      .setEmoji('🛒').setStyle(ButtonStyle.Success));
-  });
-  return withBanner('buy', embed, products.length ? [row] : []);
+    `${ce('noxdot')}Lifetime access \u00b7 license delivered automatically by bot DM\n` +
+    `${ce('noxdot')}Crypto + vouchers accepted \u00b7 payment reviewed by the team\n\n` +
+    `${ce('noxarrow')}Checkout runs on our storefront \u2014 sign in with Discord, pay, and the license lands in your DMs.`)
+    .addFields(
+      { name: 'NOX Client \u2014 $5.99', value: 'DonutSMP utility client \u00b7 lifetime license, all updates included' },
+      { name: 'Custom Cape \u2014 $2.49', value: 'One-time unlock \u2014 upload your own cape PNG in the client' },
+    );
+  const row = new ActionRowBuilder().addComponents(
+    new ButtonBuilder().setLabel('NOX Client \u2014 $5.99').setEmoji('\ud83d\uded2').setStyle(ButtonStyle.Link).setURL(`${SHOP}?buy=nox:client`),
+    new ButtonBuilder().setLabel('Custom Cape \u2014 $2.49').setEmoji('\ud83e\udee3').setStyle(ButtonStyle.Link).setURL(`${SHOP}?buy=nox:cape`),
+    new ButtonBuilder().setCustomId('buy:info').setLabel('How it works').setEmoji('\u2139\ufe0f').setStyle(ButtonStyle.Secondary),
+  );
+  return withBanner('buy', embed, [row]);
 }
 
 async function openOrder(interaction, product) {
@@ -1160,6 +1161,21 @@ client.on(Events.InteractionCreate, async (interaction) => {
 
       if (scope === 'ticket' && action === 'close') {
         return closeTicket(interaction);
+      }
+
+      if (scope === 'buy' && action === 'info') {
+        return interaction.reply({
+          content: [
+            '**How buying works**',
+            '1. Tap a product \u2014 our storefront opens with the item in your cart',
+            '2. Sign in with Discord (that\u2019s where your license gets delivered)',
+            '3. Pay \u2014 crypto or voucher, exact amount shown at checkout',
+            '4. Payment is reviewed, then the license key lands **in your DMs** automatically',
+            '',
+            `Questions or payment issues \u2014 open a ticket in <#${config.channels.openTicket}> or ask in <#${config.channels.general}>.`,
+          ].join('\n'),
+          flags: MessageFlags.Ephemeral,
+        });
       }
 
       if (scope === 'buy' && /^\d+$/.test(action)) {
