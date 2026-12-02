@@ -30,7 +30,8 @@ public abstract class GuiSetScreenMixin {
      * (disconnects, world exit, options back) lands on the NOX menu instead. */
     @ModifyVariable(method = "setScreen", at = @At("HEAD"), argsOnly = true)
     private Screen nox$menuSwap(Screen s) {
-        if (s instanceof TitleScreen) return new NoxMenuScreen();
+        if (s instanceof TitleScreen && !dev.noxclient.gui.nvg.NvgOverlay.failed())
+            return new NoxMenuScreen();
         return s;
     }
 
@@ -41,7 +42,8 @@ public abstract class GuiSetScreenMixin {
     private Screen nox$menuSwapNull(Screen s) {
         if (TamperGuard.compromised() && !(s instanceof TamperBlockScreen))
             return new TamperBlockScreen();
-        if (s instanceof TitleScreen) return new NoxMenuScreen();
+        if (s instanceof TitleScreen && !dev.noxclient.gui.nvg.NvgOverlay.failed())
+            return new NoxMenuScreen();
         return s;
     }
 }

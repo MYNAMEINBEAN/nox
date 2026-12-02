@@ -31,10 +31,10 @@ public class NoxClient implements ClientModInitializer {
         INSTANCE = this;
         dev.noxclient.util.TamperGuard.verifySync();   // FIRST: compromised jar
         // gets flagged before any license key / alt token is ever touched
+        rpc = new NoxRPC();
         modules = new ModuleManager();
         modules.registerAll();
         config = new ConfigManager();
-        rpc = new NoxRPC();
         var dp = modules.get("DiscordPresence");
         rpc.setEnabled(dp == null || dp.isEnabled());
         rpc.start();
@@ -112,6 +112,10 @@ public class NoxClient implements ClientModInitializer {
     }
 
     private void onTick(Minecraft mc) {
+        if (dev.noxclient.gui.nvg.NvgOverlay.failed()
+            && mc.gui.screen() instanceof dev.noxclient.gui.NoxMenuScreen) {
+            mc.setScreenAndShow(new net.minecraft.client.gui.screens.TitleScreen());
+        }
         // open is re-derived every tick — ShopScreen/PremiumScreen can replace
         // the window without calling onClose(), which used to wedge the flag
         // (RShift then closed a null screen and keybinds stayed dead).
@@ -157,6 +161,8 @@ public class NoxClient implements ClientModInitializer {
      * Panels/Hub) so the style picker actually changes what you get.
      */
     private static net.minecraft.client.gui.screens.Screen openClickGui() {
+        if (dev.noxclient.gui.nvg.NvgOverlay.failed())
+            return new dev.noxclient.gui.NoxWindowScreen();
         return "Studio".equals(dev.noxclient.gui.UICustom.clickStyle)
             ? new dev.noxclient.gui.NoxClickGui()
             : new dev.noxclient.gui.NoxWindowScreen();

@@ -882,6 +882,10 @@ public class NoxWindowScreen extends Screen {
     private int studioButtonX() { return winX + winW - STUDIO_W - 34; }
 
     private void openStudio() {
+        if (dev.noxclient.gui.nvg.NvgOverlay.failed()) {
+            dev.noxclient.gui.Toasts.warn("Studio needs OpenGL; using the native-rendered GUI");
+            return;
+        }
         UICustom.selectClickStyle("Studio");
         minecraft.setScreenAndShow(new NoxClickGui());
     }

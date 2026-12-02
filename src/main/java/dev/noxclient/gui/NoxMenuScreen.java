@@ -145,7 +145,8 @@ public class NoxMenuScreen extends Screen {
     }
 
     private void openGui() {
-        open("Studio".equals(UICustom.clickStyle) ? new NoxClickGui() : new NoxWindowScreen());
+        open(!NvgOverlay.failed() && "Studio".equals(UICustom.clickStyle)
+            ? new NoxClickGui() : new NoxWindowScreen());
     }
 
     private void open(Screen s) {

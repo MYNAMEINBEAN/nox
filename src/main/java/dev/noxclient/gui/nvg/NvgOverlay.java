@@ -32,7 +32,7 @@ import static org.lwjgl.nanovg.NanoVGGL3.*;
 public final class NvgOverlay {
 
     private static long ctx = 0;
-    private static boolean failed = false;
+    private static volatile boolean failed = false;
 
     private static final int OP_GLOW = 0, OP_SHEEN = 1, OP_VIGNETTE = 2,
             OP_GSTROKE = 3, OP_COMET = 4, OP_GLASS = 5, OP_INNERTOP = 6, OP_WASH = 7;
@@ -46,6 +46,7 @@ public final class NvgOverlay {
     private NvgOverlay() {}
 
     public static long ctx() { return ctx; }
+    public static boolean failed() { return failed; }
     public static float time() { return t; }
 
     /** Queue a generic NVG draw — executed inside nvgBeginFrame/EndFrame.

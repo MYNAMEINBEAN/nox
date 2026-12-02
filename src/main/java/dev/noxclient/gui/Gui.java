@@ -19,45 +19,86 @@ import dev.noxclient.gui.nvg.NvgOverlay;
 public final class Gui {
     private Gui() {}
 
+    private static boolean fallback() { return NvgOverlay.failed(); }
+
+    private static int mix(int a, int b, float t) {
+        int aa = (a >>> 24) + (int) (((b >>> 24) - (a >>> 24)) * t);
+        int ar = ((a >>> 16) & 0xFF) + (int) ((((b >>> 16) & 0xFF) - ((a >>> 16) & 0xFF)) * t);
+        int ag = ((a >>> 8) & 0xFF) + (int) ((((b >>> 8) & 0xFF) - ((a >>> 8) & 0xFF)) * t);
+        int ab = (a & 0xFF) + (int) (((b & 0xFF) - (a & 0xFF)) * t);
+        return (aa << 24) | (ar << 16) | (ag << 8) | ab;
+    }
+
     /** Rounded rectangle. */
     public static void round(GuiGraphicsExtractor g, int x, int y, int w, int h, int r, int color) {
+        if (fallback()) { g.fill(x, y, x + w, y + h, color); return; }
         NvgOverlay.op((c, st) -> Nvg.round(c, st, x, y, w, h, r, color));
     }
 
     /** Rounded rect with a 1px border: inner fill + border stroke. */
     public static void roundBorder(GuiGraphicsExtractor g, int x, int y, int w, int h,
                                    int r, int borderColor, int fillColor) {
+        if (fallback()) {
+            g.fill(x, y, x + w, y + h, borderColor);
+            if (w > 2 && h > 2) g.fill(x + 1, y + 1, x + w - 1, y + h - 1, fillColor);
+            return;
+        }
         NvgOverlay.op((c, st) -> Nvg.roundB(c, st, x, y, w, h, r, fillColor, borderColor));
     }
 
     /** Pill — fully rounded capsule. */
     public static void pill(GuiGraphicsExtractor g, int x, int y, int w, int h, int color) {
+        if (fallback()) { g.fill(x, y, x + w, y + h, color); return; }
         NvgOverlay.op((c, st) -> Nvg.round(c, st, x, y, w, h, h / 2f, color));
     }
 
     /* ---- float variants for vector icon drawing (icons live on a float grid) ---- */
     public static void round(GuiGraphicsExtractor g, float x, float y, float w, float h,
                              float r, int color) {
+        if (fallback()) { g.fill((int) x, (int) y, (int) (x + w), (int) (y + h), color); return; }
         NvgOverlay.op((c, st) -> Nvg.round(c, st, x, y, w, h, r, color));
     }
     public static void roundBorder(GuiGraphicsExtractor g, float x, float y, float w, float h,
                                    float r, int borderColor, int fillColor) {
+        if (fallback()) {
+            int ix = (int) x, iy = (int) y, iw = (int) (x + w), ih = (int) (y + h);
+            g.fill(ix, iy, iw, ih, borderColor);
+            if (iw - ix > 2 && ih - iy > 2) g.fill(ix + 1, iy + 1, iw - 1, ih - 1, fillColor);
+            return;
+        }
         NvgOverlay.op((c, st) -> Nvg.roundB(c, st, x, y, w, h, r, fillColor, borderColor));
     }
     public static void pill(GuiGraphicsExtractor g, float x, float y, float w, float h, int color) {
+        if (fallback()) { g.fill((int) x, (int) y, (int) (x + w), (int) (y + h), color); return; }
         NvgOverlay.op((c, st) -> Nvg.round(c, st, x, y, w, h, h / 2f, color));
     }
     public static void circle(GuiGraphicsExtractor g, float cx, float cy, float r, int color) {
+        if (fallback()) {
+            int radius = Math.max(1, (int) Math.ceil(r));
+            for (int dy = -radius; dy <= radius; dy++) {
+                int dx = (int) Math.floor(Math.sqrt(Math.max(0, r * r - dy * dy)));
+                g.fill((int) cx - dx, (int) cy + dy, (int) cx + dx + 1, (int) cy + dy + 1, color);
+            }
+            return;
+        }
         NvgOverlay.op((c, st) -> Nvg.circle(c, st, cx, cy, r, color));
     }
 
     /** Filled circle. */
     public static void circle(GuiGraphicsExtractor g, int cx, int cy, int r, int color) {
+        if (fallback()) {
+            for (int dy = -r; dy <= r; dy++) {
+                int dx = (int) Math.floor(Math.sqrt(Math.max(0, r * r - dy * dy)));
+                g.fill(cx - dx, cy + dy, cx + dx + 1, cy + dy + 1, color);
+            }
+            return;
+        }
         NvgOverlay.op((c, st) -> Nvg.circle(c, st, cx, cy, r, color));
     }
 
     /** Soft drop shadow — real box-gradient blur. */
     public static void shadow(GuiGraphicsExtractor g, int x, int y, int w, int h, int r) {
+        if (fallback()) { g.fill(x + 2, y + 3, x + w + 3, y + h + 4, 0x50000000); return; }
         NvgOverlay.op((c, st) -> Nvg.shadow(c, st, x, y, w, h, r, 9f, 0x50000000));
     }
 
@@ -82,6 +123,15 @@ public final class Gui {
         final int line = mulA(DS.line(), fade);
         final int hi = ((int) (0x14 * fade) << 24) | 0xFFFFFF;
         final int sh = (int) (0x50 * fade) << 24;
+        if (fallback()) {
+            g.fill(x, y, x + w, y + h, bot);
+            g.fill(x, y, x + w, y + 1, line);
+            g.fill(x, y + h - 1, x + w, y + h, line);
+            g.fill(x, y + 1, x + 1, y + h - 1, line);
+            g.fill(x + w - 1, y + 1, x + w, y + h - 1, line);
+            g.fill(x + 2, y + 2, x + 4, y + h - 2, edge);
+            return;
+        }
         NvgOverlay.op((c, st) -> {
             Nvg.shadow(c, st, x, y, w, h, r, 9f, sh);
             Nvg.vgrad(c, st, x, y, w, h, r, top, bot);
@@ -98,11 +148,13 @@ public final class Gui {
 
     /** Plain axis-aligned fill (separators, scissor bars). */
     public static void rect(GuiGraphicsExtractor g, int x, int y, int w, int h, int color) {
+        if (fallback()) { g.fill(x, y, x + w, y + h, color); return; }
         NvgOverlay.op((c, st) -> Nvg.rect(c, st, x, y, w, h, color));
     }
 
     /** Drop-in for {@code g.fill(x0,y0,x1,y1,color)} — same END coords. */
     public static void fill(GuiGraphicsExtractor g, int x0, int y0, int x1, int y1, int color) {
+        if (fallback()) { g.fill(x0, y0, x1, y1, color); return; }
         NvgOverlay.op((c, st) -> Nvg.rect(c, st, x0, y0, x1 - x0, y1 - y0, color));
     }
 
@@ -146,6 +198,7 @@ public final class Gui {
     /** JetBrains Mono text — for numeric values (spec: all numbers in mono). */
     public static void mono(GuiGraphicsExtractor g, Font f, String s, int x, int y, int color) {
         if (s == null || s.isEmpty()) return;
+        if (fallback()) { g.text(f, s, x, y, color); return; }
         NvgOverlay.op((c, st) -> Nvg.text(c, st, "mono", 9f, x, y, s, color));
     }
     public static int monoWidth(Font f, String s) { return f.width(monoStyled(s)); }
@@ -162,12 +215,18 @@ public final class Gui {
 
     public static void text(GuiGraphicsExtractor g, Font f, String s, int x, int y, int color) {
         if (s == null || s.isEmpty()) return;
+        if (fallback()) { g.text(f, s, x, y, color); return; }
         NvgOverlay.op((c, st) -> Nvg.text(c, st, "inter", 9.5f, x, y, s, color));
     }
 
     /** Text with a soft drop shadow — the modern HUD look. */
     public static void textShadow(GuiGraphicsExtractor g, Font f, String s, int x, int y, int color) {
         if (s == null || s.isEmpty()) return;
+        if (fallback()) {
+            g.text(f, s, x + 1, y + 1, 0x88000000);
+            g.text(f, s, x, y, color);
+            return;
+        }
         NvgOverlay.op((c, st) -> {
             Nvg.text(c, st, "inter", 9.5f, x + 1, y + 1, s, 0x88000000);
             Nvg.text(c, st, "inter", 9.5f, x, y, s, color);
@@ -176,17 +235,20 @@ public final class Gui {
 
     public static void textBold(GuiGraphicsExtractor g, Font f, String s, int x, int y, int color) {
         if (s == null || s.isEmpty()) return;
+        if (fallback()) { g.text(f, s, x, y, color); return; }
         NvgOverlay.op((c, st) -> Nvg.text(c, st, "inter_b", 9.5f, x, y, s, color));
     }
 
     public static void textCenter(GuiGraphicsExtractor g, Font f, String s, int cx, int y, int color) {
         if (s == null || s.isEmpty()) return;
+        if (fallback()) { g.centeredText(f, s, cx, y, color); return; }
         NvgOverlay.op((c, st) -> Nvg.text(c, st, "inter", 9.5f, cx, y, s, color,
             org.lwjgl.nanovg.NanoVG.NVG_ALIGN_CENTER | org.lwjgl.nanovg.NanoVG.NVG_ALIGN_TOP));
     }
 
     public static void textCenterBold(GuiGraphicsExtractor g, Font f, String s, int cx, int y, int color) {
         if (s == null || s.isEmpty()) return;
+        if (fallback()) { g.centeredText(f, s, cx, y, color); return; }
         NvgOverlay.op((c, st) -> Nvg.text(c, st, "inter_b", 9.5f, cx, y, s, color,
             org.lwjgl.nanovg.NanoVG.NVG_ALIGN_CENTER | org.lwjgl.nanovg.NanoVG.NVG_ALIGN_TOP));
     }
@@ -198,6 +260,14 @@ public final class Gui {
     /** Vertical gradient with rounded corners. */
     public static void vgrad(GuiGraphicsExtractor g, int x, int y, int w, int h, int r,
                              int top, int bottom) {
+        if (fallback()) {
+            int steps = Math.max(1, Math.min(h, 24));
+            for (int i = 0; i < steps; i++) {
+                int y0 = y + h * i / steps, y1 = y + h * (i + 1) / steps;
+                g.fill(x, y0, x + w, y1, mix(top, bottom, (i + 0.5f) / steps));
+            }
+            return;
+        }
         NvgOverlay.op((c, st) -> Nvg.vgrad(c, st, x, y, w, h, r, top, bottom));
     }
 
@@ -248,6 +318,14 @@ public final class Gui {
     }
     public static void hgrad(GuiGraphicsExtractor g, int x, int y, int w, int h,
             int left, int right) {
+        if (fallback()) {
+            int steps = Math.max(1, Math.min(w, 24));
+            for (int i = 0; i < steps; i++) {
+                int x0 = x + w * i / steps, x1 = x + w * (i + 1) / steps;
+                g.fill(x0, y, x1, y + h, mix(left, right, (i + 0.5f) / steps));
+            }
+            return;
+        }
         NvgOverlay.op((c, st) -> Nvg.hgrad(c, st, x, y, w, h, 0, left, right));
     }
     /** Per-window specular border FX for Prism mode. */
